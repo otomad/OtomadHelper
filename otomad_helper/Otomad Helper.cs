@@ -43786,7 +43786,7 @@ namespace Otomad.VegasScripts.OtomadHelper.V4 {
 				RestrictKeyframesLengthBox.Enabled = !UnrestrictKeyframesLengthRadio.Checked;
 			}
 			MidiProjectBpmCheck.Text = Lang.str.midi_project_bpm + Lang.str.colon + ProcessBpmDouble(parent.ProjectBpm);
-			MidiCustomBpmBox.Value = (decimal)Math.Round(Math.Max(parent.ProjectBpm, (double)MidiCustomBpmBox.Minimum), 3);
+			if (!MidiCustomBpmCheck.Checked) MidiCustomBpmBox.Value = (decimal)Math.Round(Math.Max(parent.ProjectBpm, (double)MidiCustomBpmBox.Minimum), 3);
 			GenerateAtBeginRadio.Text = Lang.str.generate_at_begin + Lang.str.colon + Timecode.FromMilliseconds(0).ToPositionString();
 			GenerateAtCursorRadio.Text = Lang.str.generate_at_cursor + Lang.str.colon + vegas.Transport.CursorPosition.ToPositionString();
 			{
@@ -44103,7 +44103,6 @@ namespace Otomad.VegasScripts.OtomadHelper.V4 {
 
 			#region 素材配置
 			configIni.StartSection("Source");
-			bool requireReadCustomValues = configIni.Read("LastProjectPath", "") == (vegas.Project.FilePath ?? "");
 			GenerateAt = (GenerateAt)configIni.Read("GenerateAt", 0);
 			GenerateAtCustomText.Text = configIni.Read("GenerateAtCustomValue", Timecode.FromMilliseconds(0).ToPositionString());
 			GenerateAtCustomText_Leave(null, null);
@@ -44125,8 +44124,8 @@ namespace Otomad.VegasScripts.OtomadHelper.V4 {
 			} else RemoveLastMidiConfig();
 			if (MidiTrackListView.CheckedItems.Count == 1) MidiTrackSingleSelectRadio.Checked = true;
 			MidiDynamicMidiBpmFormCombo.SetIndex(configIni.Read("DynamicMidiBpmForm", 0), 0);
-			MidiUseBpm_int = configIni.Read("MidiUseBpm", 0);
-			if (requireReadCustomValues) MidiCustomBpmBox.SetValue(configIni.Read("MidiCustomBpm", -1m), -1m);
+			MidiUseBpm = configIni.Read("MidiUseBpm", MidiUseBpm.VARIABLE_MIDI);
+			if (MidiCustomBpmCheck.Checked) MidiCustomBpmBox.SetValue(configIni.Read("MidiCustomBpm", 120), 120);
 			else configIni.DeleteKey("MidiCustomBpm");
 			if (BelowTopAdjustmentTrackCheck.Enabled)
 				BelowTopAdjustmentTrackCheck.Checked = configIni.Read("BelowTopAdjustmentTracks", true);
@@ -44403,7 +44402,7 @@ namespace Otomad.VegasScripts.OtomadHelper.V4 {
 				configIni.Write("LastMidiTrackCheckedAndSorted", SerializeMidiTrackListViewItems());
 			} else RemoveLastMidiConfig();
 			configIni.Write("DynamicMidiBpmForm", MidiDynamicMidiBpmFormCombo.SelectedIndex);
-			configIni.Write("MidiUseBpm", MidiUseBpm_int);
+			configIni.Write("MidiUseBpm", MidiUseBpm);
 			if (MidiCustomBpmCheck.Checked)
 				configIni.Write("MidiCustomBpm", MidiCustomBpmBox.Value);
 			configIni.Write("BelowTopAdjustmentTracks", BelowTopAdjustmentTrackCheck.Checked);
@@ -46544,11 +46543,6 @@ namespace Otomad.VegasScripts.OtomadHelper.V4 {
 					value == MidiUseBpm.PROJECT ? MidiProjectBpmCheck :
 					value == MidiUseBpm.CUSTOM ? MidiCustomBpmCheck : MidiDynamicMidiBpmCheck;
 			}
-		}
-
-		private int MidiUseBpm_int {
-			get { return (int)MidiUseBpm; }
-			set { MidiUseBpm = (MidiUseBpm)value; }
 		}
 
 		public ConstrainLengthModeType RestrictLengthMode {
