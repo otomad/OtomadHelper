@@ -44178,7 +44178,9 @@ namespace Otomad.VegasScripts.OtomadHelper.V4 {
 			MatchCutSustainCheck.Checked = configIni.Read("SyncopatorSustain", false);
 			MatchCutSustainCacheCapacityBox.Value = configIni.Read("SyncopatorSustainCacheCapacity", 4m);
 			LinearMapReuseCheck.UserChecked = configIni.Read("OrchestraReuse", true);
+			isEnhanceSelectCheckInternalChecked = true;
 			EnhanceSelectCheck.UserChecked = configIni.Read("EnhanceSelect", false);
+			isEnhanceSelectCheckInternalChecked = false;
 			AffixAsPitch = configIni.Read("AffixAsPitch", AffixAsPitch.OFF);
 			if (configIni.Read("TartarRatherThanShupelunker", false)) TartarRadio.Checked = true;
 			else ShupelunkerRadio.Checked = true;
@@ -48112,8 +48114,9 @@ namespace Otomad.VegasScripts.OtomadHelper.V4 {
 			AudioBusTrackReuseCheck.Enabled = AudioBusTrackByTrackRadio.Checked || AudioBusTrackBySessionRadio.Checked;
 		}
 
+		private bool isEnhanceSelectCheckInternalChecked = false;
 		private void EnhanceSelectCheck_CheckedChanged(object sender, EventArgs e) {
-			if (EnhanceSelectCheck.Checked) AudioAutoBasePitchCheck.Checked = true;
+			if (EnhanceSelectCheck.Checked && !isEnhanceSelectCheckInternalChecked) AudioAutoBasePitchCheck.Checked = true;
 		}
 
 		private void TartarRadio_CheckedChanged(object sender, EventArgs e) {
