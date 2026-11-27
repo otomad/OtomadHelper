@@ -331,10 +331,12 @@ namespace Otomad.VegasScripts.OtomadHelper.V4 {
 			this.AudioFadeSetAsTimecodeRadio = new System.Windows.Forms.RadioButton();
 			this.AudioTuneGroup = new System.Windows.Forms.GroupBox();
 			this.AudioTuneTablePanel = new System.Windows.Forms.TableLayoutPanel();
-			this.flowLayoutPanel19 = new System.Windows.Forms.FlowLayoutPanel();
-			this.AudioOverallShiftCombo = new System.Windows.Forms.ComboBox();
-			this.AudioOverallShiftUnitLbl = new System.Windows.Forms.Label();
-			this.AudioOverallShiftLbl = new System.Windows.Forms.Label();
+			this.AudioDrumKitsChannelLbl = new System.Windows.Forms.Label();
+			this.flowLayoutPanel7 = new System.Windows.Forms.FlowLayoutPanel();
+			this.AudioDrumKitsTuningRadio = new Otomad.VegasScripts.OtomadHelper.V4.GroupedRadioButton();
+			this.AudioDrumKitsNoTuningRadio = new Otomad.VegasScripts.OtomadHelper.V4.GroupedRadioButton();
+			this.AudioDrumKitsMuteRadio = new Otomad.VegasScripts.OtomadHelper.V4.GroupedRadioButton();
+			this.AudioDrumKitsEnhanceSelectOnlyRadio = new Otomad.VegasScripts.OtomadHelper.V4.GroupedRadioButton();
 			this.AudioStretchMethodCombo = new Otomad.VegasScripts.OtomadHelper.V4.RememberedComboBox();
 			this.AudioStretchMethodLbl = new System.Windows.Forms.Label();
 			this.AudioAltMethodCombo = new Otomad.VegasScripts.OtomadHelper.V4.RememberedComboBox();
@@ -353,6 +355,10 @@ namespace Otomad.VegasScripts.OtomadHelper.V4 {
 			this.AudioMainOctaveCombo = new System.Windows.Forms.ComboBox();
 			this.AudioBasePitchIntervalLbl = new System.Windows.Forms.Label();
 			this.AudioAutoBasePitchCheck = new System.Windows.Forms.CheckBox();
+			this.flowLayoutPanel19 = new System.Windows.Forms.FlowLayoutPanel();
+			this.AudioOverallShiftLbl = new System.Windows.Forms.Label();
+			this.AudioOverallShiftCombo = new System.Windows.Forms.ComboBox();
+			this.AudioOverallShiftUnitLbl = new System.Windows.Forms.Label();
 			this.AudioPreviewLbl = new System.Windows.Forms.Label();
 			this.tableLayoutPanel17 = new System.Windows.Forms.TableLayoutPanel();
 			this.PreviewAudioBtn = new System.Windows.Forms.Button();
@@ -694,12 +700,6 @@ namespace Otomad.VegasScripts.OtomadHelper.V4 {
 			this.reverseDirectionToolStripMenuItem = new System.Windows.Forms.ToolStripMenuItem();
 			this.trackLegatoSelectInfoToolStripMenuItem = new System.Windows.Forms.ToolStripMenuItem();
 			this.OverflowToolTip = new System.Windows.Forms.ToolTip(this.components);
-			this.flowLayoutPanel7 = new System.Windows.Forms.FlowLayoutPanel();
-			this.AudioDrumKitsChannelLbl = new System.Windows.Forms.Label();
-			this.AudioDrumKitsTuningRadio = new Otomad.VegasScripts.OtomadHelper.V4.GroupedRadioButton();
-			this.AudioDrumKitsNoTuningRadio = new Otomad.VegasScripts.OtomadHelper.V4.GroupedRadioButton();
-			this.AudioDrumKitsMuteRadio = new Otomad.VegasScripts.OtomadHelper.V4.GroupedRadioButton();
-			this.AudioDrumKitsEnhanceSelectOnlyRadio = new Otomad.VegasScripts.OtomadHelper.V4.GroupedRadioButton();
 			this.tableLayoutPanel1.SuspendLayout();
 			this.menu.SuspendLayout();
 			this.panel1.SuspendLayout();
@@ -781,9 +781,10 @@ namespace Otomad.VegasScripts.OtomadHelper.V4 {
 			this.tableLayoutPanel20.SuspendLayout();
 			this.AudioTuneGroup.SuspendLayout();
 			this.AudioTuneTablePanel.SuspendLayout();
-			this.flowLayoutPanel19.SuspendLayout();
+			this.flowLayoutPanel7.SuspendLayout();
 			this.flowLayoutPanel10.SuspendLayout();
 			this.flowLayoutPanel6.SuspendLayout();
+			this.flowLayoutPanel19.SuspendLayout();
 			this.tableLayoutPanel17.SuspendLayout();
 			this.AudioPreviewAttrLayoutPanel.SuspendLayout();
 			((System.ComponentModel.ISupportInitialize)(this.PreviewBeepDurationBox)).BeginInit();
@@ -881,7 +882,6 @@ namespace Otomad.VegasScripts.OtomadHelper.V4 {
 			this.AutoLayoutTracksClearButtons.SuspendLayout();
 			this.tableLayoutPanel19.SuspendLayout();
 			this.TrackLegatoMenu.SuspendLayout();
-			this.flowLayoutPanel7.SuspendLayout();
 			this.SuspendLayout();
 			//
 			// tableLayoutPanel1
@@ -1177,14 +1177,14 @@ namespace Otomad.VegasScripts.OtomadHelper.V4 {
 			// loadPresetsToolStripMenuItem
 			//
 			this.loadPresetsToolStripMenuItem.Name = "loadPresetsToolStripMenuItem";
-			this.loadPresetsToolStripMenuItem.Size = new System.Drawing.Size(359, 44);
+			this.loadPresetsToolStripMenuItem.Size = new System.Drawing.Size(288, 44);
 			this.loadPresetsToolStripMenuItem.Text = "加载预设(&L)...";
 			this.loadPresetsToolStripMenuItem.Click += new System.EventHandler(this.LoadPresetsToolStripMenuItem_Click);
 			//
 			// unloadPresetsToolStripMenuItem
 			//
 			this.unloadPresetsToolStripMenuItem.Name = "unloadPresetsToolStripMenuItem";
-			this.unloadPresetsToolStripMenuItem.Size = new System.Drawing.Size(359, 44);
+			this.unloadPresetsToolStripMenuItem.Size = new System.Drawing.Size(288, 44);
 			this.unloadPresetsToolStripMenuItem.Text = "卸载预设(&U)...";
 			this.unloadPresetsToolStripMenuItem.Click += new System.EventHandler(this.LoadPresetsToolStripMenuItem_Click);
 			//
@@ -1245,7 +1245,7 @@ namespace Otomad.VegasScripts.OtomadHelper.V4 {
 			this.lightAcrylicMaterialToolStripMenuItem.CheckOnClick = true;
 			this.lightAcrylicMaterialToolStripMenuItem.CheckState = System.Windows.Forms.CheckState.Checked;
 			this.lightAcrylicMaterialToolStripMenuItem.Name = "lightAcrylicMaterialToolStripMenuItem";
-			this.lightAcrylicMaterialToolStripMenuItem.Size = new System.Drawing.Size(359, 44);
+			this.lightAcrylicMaterialToolStripMenuItem.Size = new System.Drawing.Size(315, 44);
 			this.lightAcrylicMaterialToolStripMenuItem.Tag = "3,1";
 			this.lightAcrylicMaterialToolStripMenuItem.Text = "浅色 - 亚克力";
 			this.lightAcrylicMaterialToolStripMenuItem.Click += new System.EventHandler(this.SetMaterialToolStripMenuItem_CheckedChanged);
@@ -1254,7 +1254,7 @@ namespace Otomad.VegasScripts.OtomadHelper.V4 {
 			//
 			this.lightMicaMaterialToolStripMenuItem.CheckOnClick = true;
 			this.lightMicaMaterialToolStripMenuItem.Name = "lightMicaMaterialToolStripMenuItem";
-			this.lightMicaMaterialToolStripMenuItem.Size = new System.Drawing.Size(359, 44);
+			this.lightMicaMaterialToolStripMenuItem.Size = new System.Drawing.Size(315, 44);
 			this.lightMicaMaterialToolStripMenuItem.Tag = "2,1";
 			this.lightMicaMaterialToolStripMenuItem.Text = "浅色 - 云母";
 			this.lightMicaMaterialToolStripMenuItem.Click += new System.EventHandler(this.SetMaterialToolStripMenuItem_CheckedChanged);
@@ -1263,7 +1263,7 @@ namespace Otomad.VegasScripts.OtomadHelper.V4 {
 			//
 			this.lightMicaAltMaterialToolStripMenuItem.CheckOnClick = true;
 			this.lightMicaAltMaterialToolStripMenuItem.Name = "lightMicaAltMaterialToolStripMenuItem";
-			this.lightMicaAltMaterialToolStripMenuItem.Size = new System.Drawing.Size(359, 44);
+			this.lightMicaAltMaterialToolStripMenuItem.Size = new System.Drawing.Size(315, 44);
 			this.lightMicaAltMaterialToolStripMenuItem.Tag = "4,1";
 			this.lightMicaAltMaterialToolStripMenuItem.Text = "浅色 - 云母平替";
 			this.lightMicaAltMaterialToolStripMenuItem.Click += new System.EventHandler(this.SetMaterialToolStripMenuItem_CheckedChanged);
@@ -1272,7 +1272,7 @@ namespace Otomad.VegasScripts.OtomadHelper.V4 {
 			//
 			this.lightSolidMaterialToolStripMenuItem.CheckOnClick = true;
 			this.lightSolidMaterialToolStripMenuItem.Name = "lightSolidMaterialToolStripMenuItem";
-			this.lightSolidMaterialToolStripMenuItem.Size = new System.Drawing.Size(359, 44);
+			this.lightSolidMaterialToolStripMenuItem.Size = new System.Drawing.Size(315, 44);
 			this.lightSolidMaterialToolStripMenuItem.Tag = "1,1";
 			this.lightSolidMaterialToolStripMenuItem.Text = "浅色 - 纯色";
 			this.lightSolidMaterialToolStripMenuItem.Click += new System.EventHandler(this.SetMaterialToolStripMenuItem_CheckedChanged);
@@ -1280,13 +1280,13 @@ namespace Otomad.VegasScripts.OtomadHelper.V4 {
 			// toolStripSeparator13
 			//
 			this.toolStripSeparator13.Name = "toolStripSeparator13";
-			this.toolStripSeparator13.Size = new System.Drawing.Size(356, 6);
+			this.toolStripSeparator13.Size = new System.Drawing.Size(312, 6);
 			//
 			// darkAcrylicMaterialToolStripMenuItem
 			//
 			this.darkAcrylicMaterialToolStripMenuItem.CheckOnClick = true;
 			this.darkAcrylicMaterialToolStripMenuItem.Name = "darkAcrylicMaterialToolStripMenuItem";
-			this.darkAcrylicMaterialToolStripMenuItem.Size = new System.Drawing.Size(359, 44);
+			this.darkAcrylicMaterialToolStripMenuItem.Size = new System.Drawing.Size(315, 44);
 			this.darkAcrylicMaterialToolStripMenuItem.Tag = "3,0";
 			this.darkAcrylicMaterialToolStripMenuItem.Text = "深色 - 亚克力";
 			this.darkAcrylicMaterialToolStripMenuItem.Click += new System.EventHandler(this.SetMaterialToolStripMenuItem_CheckedChanged);
@@ -1295,7 +1295,7 @@ namespace Otomad.VegasScripts.OtomadHelper.V4 {
 			//
 			this.darkMicaMaterialToolStripMenuItem.CheckOnClick = true;
 			this.darkMicaMaterialToolStripMenuItem.Name = "darkMicaMaterialToolStripMenuItem";
-			this.darkMicaMaterialToolStripMenuItem.Size = new System.Drawing.Size(359, 44);
+			this.darkMicaMaterialToolStripMenuItem.Size = new System.Drawing.Size(315, 44);
 			this.darkMicaMaterialToolStripMenuItem.Tag = "2,0";
 			this.darkMicaMaterialToolStripMenuItem.Text = "深色 - 云母";
 			this.darkMicaMaterialToolStripMenuItem.Click += new System.EventHandler(this.SetMaterialToolStripMenuItem_CheckedChanged);
@@ -1304,7 +1304,7 @@ namespace Otomad.VegasScripts.OtomadHelper.V4 {
 			//
 			this.darkMicaAltMaterialToolStripMenuItem.CheckOnClick = true;
 			this.darkMicaAltMaterialToolStripMenuItem.Name = "darkMicaAltMaterialToolStripMenuItem";
-			this.darkMicaAltMaterialToolStripMenuItem.Size = new System.Drawing.Size(359, 44);
+			this.darkMicaAltMaterialToolStripMenuItem.Size = new System.Drawing.Size(315, 44);
 			this.darkMicaAltMaterialToolStripMenuItem.Tag = "4,0";
 			this.darkMicaAltMaterialToolStripMenuItem.Text = "深色 - 云母平替";
 			this.darkMicaAltMaterialToolStripMenuItem.Click += new System.EventHandler(this.SetMaterialToolStripMenuItem_CheckedChanged);
@@ -1313,7 +1313,7 @@ namespace Otomad.VegasScripts.OtomadHelper.V4 {
 			//
 			this.darkSolidMaterialToolStripMenuItem.CheckOnClick = true;
 			this.darkSolidMaterialToolStripMenuItem.Name = "darkSolidMaterialToolStripMenuItem";
-			this.darkSolidMaterialToolStripMenuItem.Size = new System.Drawing.Size(359, 44);
+			this.darkSolidMaterialToolStripMenuItem.Size = new System.Drawing.Size(315, 44);
 			this.darkSolidMaterialToolStripMenuItem.Tag = "1,0";
 			this.darkSolidMaterialToolStripMenuItem.Text = "深色 - 纯色";
 			this.darkSolidMaterialToolStripMenuItem.Click += new System.EventHandler(this.SetMaterialToolStripMenuItem_CheckedChanged);
@@ -2415,6 +2415,7 @@ namespace Otomad.VegasScripts.OtomadHelper.V4 {
 			this.ShupelunkerExclusiveTrackCheck.TabIndex = 18;
 			this.ShupelunkerExclusiveTrackCheck.Text = "独占轨道";
 			this.ShupelunkerExclusiveTrackCheck.UseVisualStyleBackColor = true;
+			this.ShupelunkerExclusiveTrackCheck.Visible = false;
 			//
 			// TartarReuseCheck
 			//
@@ -4793,74 +4794,81 @@ namespace Otomad.VegasScripts.OtomadHelper.V4 {
 			this.AudioTuneTablePanel.Size = new System.Drawing.Size(1060, 490);
 			this.AudioTuneTablePanel.TabIndex = 2;
 			//
-			// flowLayoutPanel19
+			// AudioDrumKitsChannelLbl
 			//
-			this.flowLayoutPanel19.AutoSize = true;
-			this.flowLayoutPanel19.Controls.Add(this.AudioOverallShiftLbl);
-			this.flowLayoutPanel19.Controls.Add(this.AudioOverallShiftCombo);
-			this.flowLayoutPanel19.Controls.Add(this.AudioOverallShiftUnitLbl);
-			this.flowLayoutPanel19.Dock = System.Windows.Forms.DockStyle.Fill;
-			this.flowLayoutPanel19.Location = new System.Drawing.Point(493, 0);
-			this.flowLayoutPanel19.Margin = new System.Windows.Forms.Padding(0);
-			this.flowLayoutPanel19.Name = "flowLayoutPanel19";
-			this.flowLayoutPanel19.Size = new System.Drawing.Size(349, 54);
-			this.flowLayoutPanel19.TabIndex = 18;
+			this.AudioDrumKitsChannelLbl.AutoSize = true;
+			this.AudioDrumKitsChannelLbl.Dock = System.Windows.Forms.DockStyle.Fill;
+			this.AudioDrumKitsChannelLbl.Location = new System.Drawing.Point(3, 436);
+			this.AudioDrumKitsChannelLbl.MinimumSize = new System.Drawing.Size(0, 54);
+			this.AudioDrumKitsChannelLbl.Name = "AudioDrumKitsChannelLbl";
+			this.AudioDrumKitsChannelLbl.Size = new System.Drawing.Size(110, 54);
+			this.AudioDrumKitsChannelLbl.TabIndex = 19;
+			this.AudioDrumKitsChannelLbl.Text = "鼓组通道";
+			this.AudioDrumKitsChannelLbl.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
 			//
-			// AudioOverallShiftCombo
+			// flowLayoutPanel7
 			//
-			this.AudioOverallShiftCombo.Dock = System.Windows.Forms.DockStyle.Left;
-			this.AudioOverallShiftCombo.FormattingEnabled = true;
-			this.AudioOverallShiftCombo.Items.AddRange(new object[] {
-			"−96",
-			"−84",
-			"−72",
-			"−60",
-			"−48",
-			"−36",
-			"−24",
-			"−12",
-			"±0",
-			"+12",
-			"+24",
-			"+36",
-			"+48",
-			"+60",
-			"+72",
-			"+84",
-			"+96"});
-			this.AudioOverallShiftCombo.Location = new System.Drawing.Point(113, 3);
-			this.AudioOverallShiftCombo.Margin = new System.Windows.Forms.Padding(0, 3, 0, 3);
-			this.AudioOverallShiftCombo.Name = "AudioOverallShiftCombo";
-			this.AudioOverallShiftCombo.Size = new System.Drawing.Size(174, 40);
-			this.AudioOverallShiftCombo.TabIndex = 4;
-			this.AudioOverallShiftCombo.DropDown += new System.EventHandler(this.PitchOffsetCombo_Leave);
-			this.AudioOverallShiftCombo.Leave += new System.EventHandler(this.PitchOffsetCombo_Leave);
+			this.flowLayoutPanel7.AutoSize = true;
+			this.flowLayoutPanel7.Controls.Add(this.AudioDrumKitsTuningRadio);
+			this.flowLayoutPanel7.Controls.Add(this.AudioDrumKitsNoTuningRadio);
+			this.flowLayoutPanel7.Controls.Add(this.AudioDrumKitsMuteRadio);
+			this.flowLayoutPanel7.Controls.Add(this.AudioDrumKitsEnhanceSelectOnlyRadio);
+			this.flowLayoutPanel7.Dock = System.Windows.Forms.DockStyle.Fill;
+			this.flowLayoutPanel7.Location = new System.Drawing.Point(116, 436);
+			this.flowLayoutPanel7.Margin = new System.Windows.Forms.Padding(0);
+			this.flowLayoutPanel7.Name = "flowLayoutPanel7";
+			this.flowLayoutPanel7.Size = new System.Drawing.Size(944, 54);
+			this.flowLayoutPanel7.TabIndex = 18;
 			//
-			// AudioOverallShiftUnitLbl
+			// AudioDrumKitsTuningRadio
 			//
-			this.AudioOverallShiftUnitLbl.AutoSize = true;
-			this.AudioOverallShiftUnitLbl.Dock = System.Windows.Forms.DockStyle.Fill;
-			this.AudioOverallShiftUnitLbl.Location = new System.Drawing.Point(287, 0);
-			this.AudioOverallShiftUnitLbl.Margin = new System.Windows.Forms.Padding(0);
-			this.AudioOverallShiftUnitLbl.MaximumSize = new System.Drawing.Size(0, 54);
-			this.AudioOverallShiftUnitLbl.Name = "AudioOverallShiftUnitLbl";
-			this.AudioOverallShiftUnitLbl.Size = new System.Drawing.Size(62, 54);
-			this.AudioOverallShiftUnitLbl.TabIndex = 18;
-			this.AudioOverallShiftUnitLbl.Text = "半音";
-			this.AudioOverallShiftUnitLbl.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
+			this.AudioDrumKitsTuningRadio.AutoSize = true;
+			this.AudioDrumKitsTuningRadio.Group = "AudioDrumKitsChannel";
+			this.AudioDrumKitsTuningRadio.Location = new System.Drawing.Point(3, 3);
+			this.AudioDrumKitsTuningRadio.MinimumSize = new System.Drawing.Size(0, 48);
+			this.AudioDrumKitsTuningRadio.Name = "AudioDrumKitsTuningRadio";
+			this.AudioDrumKitsTuningRadio.Size = new System.Drawing.Size(213, 48);
+			this.AudioDrumKitsTuningRadio.TabIndex = 4;
+			this.AudioDrumKitsTuningRadio.Text = "视为乐音而调音";
+			this.AudioDrumKitsTuningRadio.UseVisualStyleBackColor = true;
 			//
-			// AudioOverallShiftLbl
+			// AudioDrumKitsNoTuningRadio
 			//
-			this.AudioOverallShiftLbl.AutoSize = true;
-			this.AudioOverallShiftLbl.Dock = System.Windows.Forms.DockStyle.Fill;
-			this.AudioOverallShiftLbl.Location = new System.Drawing.Point(3, 0);
-			this.AudioOverallShiftLbl.Margin = new System.Windows.Forms.Padding(3, 0, 0, 0);
-			this.AudioOverallShiftLbl.MinimumSize = new System.Drawing.Size(0, 54);
-			this.AudioOverallShiftLbl.Name = "AudioOverallShiftLbl";
-			this.AudioOverallShiftLbl.Size = new System.Drawing.Size(110, 54);
-			this.AudioOverallShiftLbl.TabIndex = 17;
-			this.AudioOverallShiftLbl.Text = "整体偏移";
-			this.AudioOverallShiftLbl.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
+			this.AudioDrumKitsNoTuningRadio.AutoSize = true;
+			this.AudioDrumKitsNoTuningRadio.Group = "AudioDrumKitsChannel";
+			this.AudioDrumKitsNoTuningRadio.Location = new System.Drawing.Point(222, 3);
+			this.AudioDrumKitsNoTuningRadio.MinimumSize = new System.Drawing.Size(0, 48);
+			this.AudioDrumKitsNoTuningRadio.Name = "AudioDrumKitsNoTuningRadio";
+			this.AudioDrumKitsNoTuningRadio.Size = new System.Drawing.Size(117, 48);
+			this.AudioDrumKitsNoTuningRadio.TabIndex = 5;
+			this.AudioDrumKitsNoTuningRadio.Text = "不调音";
+			this.AudioDrumKitsNoTuningRadio.UseVisualStyleBackColor = true;
+			//
+			// AudioDrumKitsMuteRadio
+			//
+			this.AudioDrumKitsMuteRadio.AutoSize = true;
+			this.AudioDrumKitsMuteRadio.Group = "AudioDrumKitsChannel";
+			this.AudioDrumKitsMuteRadio.Location = new System.Drawing.Point(345, 3);
+			this.AudioDrumKitsMuteRadio.MinimumSize = new System.Drawing.Size(0, 48);
+			this.AudioDrumKitsMuteRadio.Name = "AudioDrumKitsMuteRadio";
+			this.AudioDrumKitsMuteRadio.Size = new System.Drawing.Size(117, 48);
+			this.AudioDrumKitsMuteRadio.TabIndex = 6;
+			this.AudioDrumKitsMuteRadio.Text = "不发声";
+			this.AudioDrumKitsMuteRadio.UseVisualStyleBackColor = true;
+			//
+			// AudioDrumKitsEnhanceSelectOnlyRadio
+			//
+			this.AudioDrumKitsEnhanceSelectOnlyRadio.AutoSize = true;
+			this.AudioDrumKitsEnhanceSelectOnlyRadio.Checked = true;
+			this.AudioDrumKitsEnhanceSelectOnlyRadio.Group = "AudioDrumKitsChannel";
+			this.AudioDrumKitsEnhanceSelectOnlyRadio.Location = new System.Drawing.Point(468, 3);
+			this.AudioDrumKitsEnhanceSelectOnlyRadio.MinimumSize = new System.Drawing.Size(0, 48);
+			this.AudioDrumKitsEnhanceSelectOnlyRadio.Name = "AudioDrumKitsEnhanceSelectOnlyRadio";
+			this.AudioDrumKitsEnhanceSelectOnlyRadio.Size = new System.Drawing.Size(237, 48);
+			this.AudioDrumKitsEnhanceSelectOnlyRadio.TabIndex = 7;
+			this.AudioDrumKitsEnhanceSelectOnlyRadio.TabStop = true;
+			this.AudioDrumKitsEnhanceSelectOnlyRadio.Text = "仅强化选择下发声";
+			this.AudioDrumKitsEnhanceSelectOnlyRadio.UseVisualStyleBackColor = true;
 			//
 			// AudioStretchMethodCombo
 			//
@@ -5113,6 +5121,75 @@ namespace Otomad.VegasScripts.OtomadHelper.V4 {
 			this.AudioAutoBasePitchCheck.Text = "自动校音 (实验性)";
 			this.AudioAutoBasePitchCheck.UseVisualStyleBackColor = true;
 			this.AudioAutoBasePitchCheck.CheckedChanged += new System.EventHandler(this.AudioAutoBasePitchCheck_CheckedChanged);
+			//
+			// flowLayoutPanel19
+			//
+			this.flowLayoutPanel19.AutoSize = true;
+			this.flowLayoutPanel19.Controls.Add(this.AudioOverallShiftLbl);
+			this.flowLayoutPanel19.Controls.Add(this.AudioOverallShiftCombo);
+			this.flowLayoutPanel19.Controls.Add(this.AudioOverallShiftUnitLbl);
+			this.flowLayoutPanel19.Dock = System.Windows.Forms.DockStyle.Fill;
+			this.flowLayoutPanel19.Location = new System.Drawing.Point(493, 0);
+			this.flowLayoutPanel19.Margin = new System.Windows.Forms.Padding(0);
+			this.flowLayoutPanel19.Name = "flowLayoutPanel19";
+			this.flowLayoutPanel19.Size = new System.Drawing.Size(349, 54);
+			this.flowLayoutPanel19.TabIndex = 18;
+			//
+			// AudioOverallShiftLbl
+			//
+			this.AudioOverallShiftLbl.AutoSize = true;
+			this.AudioOverallShiftLbl.Dock = System.Windows.Forms.DockStyle.Fill;
+			this.AudioOverallShiftLbl.Location = new System.Drawing.Point(3, 0);
+			this.AudioOverallShiftLbl.Margin = new System.Windows.Forms.Padding(3, 0, 0, 0);
+			this.AudioOverallShiftLbl.MinimumSize = new System.Drawing.Size(0, 54);
+			this.AudioOverallShiftLbl.Name = "AudioOverallShiftLbl";
+			this.AudioOverallShiftLbl.Size = new System.Drawing.Size(110, 54);
+			this.AudioOverallShiftLbl.TabIndex = 17;
+			this.AudioOverallShiftLbl.Text = "整体偏移";
+			this.AudioOverallShiftLbl.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
+			//
+			// AudioOverallShiftCombo
+			//
+			this.AudioOverallShiftCombo.Dock = System.Windows.Forms.DockStyle.Left;
+			this.AudioOverallShiftCombo.FormattingEnabled = true;
+			this.AudioOverallShiftCombo.Items.AddRange(new object[] {
+			"−96",
+			"−84",
+			"−72",
+			"−60",
+			"−48",
+			"−36",
+			"−24",
+			"−12",
+			"±0",
+			"+12",
+			"+24",
+			"+36",
+			"+48",
+			"+60",
+			"+72",
+			"+84",
+			"+96"});
+			this.AudioOverallShiftCombo.Location = new System.Drawing.Point(113, 3);
+			this.AudioOverallShiftCombo.Margin = new System.Windows.Forms.Padding(0, 3, 0, 3);
+			this.AudioOverallShiftCombo.Name = "AudioOverallShiftCombo";
+			this.AudioOverallShiftCombo.Size = new System.Drawing.Size(174, 40);
+			this.AudioOverallShiftCombo.TabIndex = 4;
+			this.AudioOverallShiftCombo.DropDown += new System.EventHandler(this.PitchOffsetCombo_Leave);
+			this.AudioOverallShiftCombo.Leave += new System.EventHandler(this.PitchOffsetCombo_Leave);
+			//
+			// AudioOverallShiftUnitLbl
+			//
+			this.AudioOverallShiftUnitLbl.AutoSize = true;
+			this.AudioOverallShiftUnitLbl.Dock = System.Windows.Forms.DockStyle.Fill;
+			this.AudioOverallShiftUnitLbl.Location = new System.Drawing.Point(287, 0);
+			this.AudioOverallShiftUnitLbl.Margin = new System.Windows.Forms.Padding(0);
+			this.AudioOverallShiftUnitLbl.MaximumSize = new System.Drawing.Size(0, 54);
+			this.AudioOverallShiftUnitLbl.Name = "AudioOverallShiftUnitLbl";
+			this.AudioOverallShiftUnitLbl.Size = new System.Drawing.Size(62, 54);
+			this.AudioOverallShiftUnitLbl.TabIndex = 18;
+			this.AudioOverallShiftUnitLbl.Text = "半音";
+			this.AudioOverallShiftUnitLbl.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
 			//
 			// AudioPreviewLbl
 			//
@@ -10031,6 +10108,7 @@ namespace Otomad.VegasScripts.OtomadHelper.V4 {
 			//
 			// DatamoshBtn
 			//
+			this.DatamoshBtn.BackColor = System.Drawing.SystemColors.Control;
 			this.DatamoshBtn.CommandLink = true;
 			this.DatamoshBtn.CommandLinkNote = "快速自动地对视频选中区域进行数据抹失。";
 			this.DatamoshBtn.Dock = System.Windows.Forms.DockStyle.Fill;
@@ -10039,10 +10117,12 @@ namespace Otomad.VegasScripts.OtomadHelper.V4 {
 			this.DatamoshBtn.Size = new System.Drawing.Size(1080, 138);
 			this.DatamoshBtn.TabIndex = 11;
 			this.DatamoshBtn.Text = "数据抹失";
+			this.DatamoshBtn.UseVisualStyleBackColor = false;
 			this.DatamoshBtn.Click += new System.EventHandler(this.DatamoshBtn_Click);
 			//
 			// DatamixBtn
 			//
+			this.DatamixBtn.BackColor = System.Drawing.SystemColors.Control;
 			this.DatamixBtn.CommandLink = true;
 			this.DatamixBtn.CommandLinkNote = "快速自动地对视频选中区域进行数据抹失（将一个剪辑抹入另一个剪辑）。";
 			this.DatamixBtn.Dock = System.Windows.Forms.DockStyle.Fill;
@@ -10056,6 +10136,7 @@ namespace Otomad.VegasScripts.OtomadHelper.V4 {
 			//
 			// LayeringBtn
 			//
+			this.LayeringBtn.BackColor = System.Drawing.SystemColors.Control;
 			this.LayeringBtn.CommandLink = true;
 			this.LayeringBtn.CommandLinkNote = "快速自动地对选中剪辑进行多层叠化。";
 			this.LayeringBtn.Dock = System.Windows.Forms.DockStyle.Fill;
@@ -10069,6 +10150,7 @@ namespace Otomad.VegasScripts.OtomadHelper.V4 {
 			//
 			// RenderingBtn
 			//
+			this.RenderingBtn.BackColor = System.Drawing.SystemColors.Control;
 			this.RenderingBtn.CommandLink = true;
 			this.RenderingBtn.CommandLinkNote = "快速自动地对视频选中区域进行渲染。";
 			this.RenderingBtn.Dock = System.Windows.Forms.DockStyle.Fill;
@@ -10082,6 +10164,7 @@ namespace Otomad.VegasScripts.OtomadHelper.V4 {
 			//
 			// ScrambleBtn
 			//
+			this.ScrambleBtn.BackColor = System.Drawing.SystemColors.Control;
 			this.ScrambleBtn.CommandLink = true;
 			this.ScrambleBtn.CommandLinkNote = "快速自动地对选中剪辑进行打乱。";
 			this.ScrambleBtn.Dock = System.Windows.Forms.DockStyle.Fill;
@@ -10095,6 +10178,7 @@ namespace Otomad.VegasScripts.OtomadHelper.V4 {
 			//
 			// AutomatorBtn
 			//
+			this.AutomatorBtn.BackColor = System.Drawing.SystemColors.Control;
 			this.AutomatorBtn.CommandLink = true;
 			this.AutomatorBtn.CommandLinkNote = "快速自动地为选中视频效果设定随机值。";
 			this.AutomatorBtn.Dock = System.Windows.Forms.DockStyle.Fill;
@@ -10108,6 +10192,7 @@ namespace Otomad.VegasScripts.OtomadHelper.V4 {
 			//
 			// StutterBtn
 			//
+			this.StutterBtn.BackColor = System.Drawing.SystemColors.Control;
 			this.StutterBtn.CommandLink = true;
 			this.StutterBtn.CommandLinkNote = "口吃剪辑（向前向后播放）。";
 			this.StutterBtn.Dock = System.Windows.Forms.DockStyle.Fill;
@@ -10121,6 +10206,7 @@ namespace Otomad.VegasScripts.OtomadHelper.V4 {
 			//
 			// CameraShakeBtn
 			//
+			this.CameraShakeBtn.BackColor = System.Drawing.SystemColors.Control;
 			this.CameraShakeBtn.CommandLink = true;
 			this.CameraShakeBtn.CommandLinkNote = "使用平移/裁切来摇晃选中剪辑。";
 			this.CameraShakeBtn.Dock = System.Windows.Forms.DockStyle.Fill;
@@ -10256,6 +10342,7 @@ namespace Otomad.VegasScripts.OtomadHelper.V4 {
 			//
 			// ExportMidiFileBtn
 			//
+			this.ExportMidiFileBtn.BackColor = System.Drawing.SystemColors.Control;
 			this.ExportMidiFileBtn.CommandLink = true;
 			this.ExportMidiFileBtn.CommandLinkNote = "依照轨道中的事件来导出 MIDI 文件。";
 			this.ExportMidiFileBtn.Dock = System.Windows.Forms.DockStyle.Fill;
@@ -10466,6 +10553,7 @@ namespace Otomad.VegasScripts.OtomadHelper.V4 {
 			//
 			// QuickSelectIntervalBtn
 			//
+			this.QuickSelectIntervalBtn.BackColor = System.Drawing.SystemColors.Control;
 			this.QuickSelectIntervalBtn.CommandLink = true;
 			this.QuickSelectIntervalBtn.CommandLinkNote = "本功能旨在辅助用户每隔一个或几个选中一个素材，然后可以执行“粘贴事件属性”等操作。\r\n已选中 0 个轨道剪辑。";
 			this.QuickSelectIntervalBtn.Dock = System.Windows.Forms.DockStyle.Fill;
@@ -10479,6 +10567,7 @@ namespace Otomad.VegasScripts.OtomadHelper.V4 {
 			//
 			// QuickConfigPropertiesBtn
 			//
+			this.QuickConfigPropertiesBtn.BackColor = System.Drawing.SystemColors.Control;
 			this.QuickConfigPropertiesBtn.CommandLink = true;
 			this.QuickConfigPropertiesBtn.CommandLinkNote = "批量为所有选中剪辑设置属性（如规范化音量、拉伸）。\r\n已选中 0 个轨道剪辑。";
 			this.QuickConfigPropertiesBtn.Dock = System.Windows.Forms.DockStyle.Fill;
@@ -10492,6 +10581,7 @@ namespace Otomad.VegasScripts.OtomadHelper.V4 {
 			//
 			// ReplaceClipsBtn
 			//
+			this.ReplaceClipsBtn.BackColor = System.Drawing.SystemColors.Control;
 			this.ReplaceClipsBtn.CommandLink = true;
 			this.ReplaceClipsBtn.CommandLinkNote = "将多个轨道剪辑替换为指定的新轨道剪辑。\r\n已选中 0 个轨道剪辑。";
 			this.ReplaceClipsBtn.Dock = System.Windows.Forms.DockStyle.Fill;
@@ -10505,6 +10595,7 @@ namespace Otomad.VegasScripts.OtomadHelper.V4 {
 			//
 			// ChangeTuneMethodBtn
 			//
+			this.ChangeTuneMethodBtn.BackColor = System.Drawing.SystemColors.Control;
 			this.ChangeTuneMethodBtn.CommandLink = true;
 			this.ChangeTuneMethodBtn.CommandLinkNote = "将多个音频轨道剪辑统一更改为指定的调音算法。\r\n已选中 0 个音频轨道剪辑。";
 			this.ChangeTuneMethodBtn.Dock = System.Windows.Forms.DockStyle.Fill;
@@ -10518,6 +10609,7 @@ namespace Otomad.VegasScripts.OtomadHelper.V4 {
 			//
 			// BatchSubtitleGenerationBtn
 			//
+			this.BatchSubtitleGenerationBtn.BackColor = System.Drawing.SystemColors.Control;
 			this.BatchSubtitleGenerationBtn.CommandLink = true;
 			this.BatchSubtitleGenerationBtn.CommandLinkNote = "预先设定好“字幕和文字”的预设，然后在此添加多行文本。";
 			this.BatchSubtitleGenerationBtn.Dock = System.Windows.Forms.DockStyle.Fill;
@@ -10531,6 +10623,7 @@ namespace Otomad.VegasScripts.OtomadHelper.V4 {
 			//
 			// FindClipsBtn
 			//
+			this.FindClipsBtn.BackColor = System.Drawing.SystemColors.Control;
 			this.FindClipsBtn.CommandLink = true;
 			this.FindClipsBtn.CommandLinkNote = "根据指定的条件（如剪辑名称、与选中剪辑相同的素材等）选中符合条件的所有轨道剪辑。";
 			this.FindClipsBtn.Dock = System.Windows.Forms.DockStyle.Fill;
@@ -10544,6 +10637,7 @@ namespace Otomad.VegasScripts.OtomadHelper.V4 {
 			//
 			// ApplyVisualEffectBtn
 			//
+			this.ApplyVisualEffectBtn.BackColor = System.Drawing.SystemColors.Control;
 			this.ApplyVisualEffectBtn.CommandLink = true;
 			this.ApplyVisualEffectBtn.CommandLinkNote = "将指定的视频轨道剪辑应用映像节奏视觉效果。\r\n已选中 0 个视频轨道剪辑。";
 			this.ApplyVisualEffectBtn.Dock = System.Windows.Forms.DockStyle.Fill;
@@ -10557,6 +10651,7 @@ namespace Otomad.VegasScripts.OtomadHelper.V4 {
 			//
 			// ConvertMusicBeatsBtn
 			//
+			this.ConvertMusicBeatsBtn.BackColor = System.Drawing.SystemColors.Control;
 			this.ConvertMusicBeatsBtn.CommandLink = true;
 			this.ConvertMusicBeatsBtn.CommandLinkNote = "将指定的音乐的节拍在四四拍、四三拍、八六拍等之间进行转换。\r\n必须恰好选择 1 个音频轨道剪辑，不得多选或少选。";
 			this.ConvertMusicBeatsBtn.Dock = System.Windows.Forms.DockStyle.Fill;
@@ -10570,6 +10665,7 @@ namespace Otomad.VegasScripts.OtomadHelper.V4 {
 			//
 			// CustomFadeGainBtn
 			//
+			this.CustomFadeGainBtn.BackColor = System.Drawing.SystemColors.Control;
 			this.CustomFadeGainBtn.CommandLink = true;
 			this.CustomFadeGainBtn.CommandLinkNote = "将多个轨道剪辑根据指定的规则来更改增益值。\r\n已选中 0 个轨道剪辑。";
 			this.CustomFadeGainBtn.Dock = System.Windows.Forms.DockStyle.Fill;
@@ -10730,82 +10826,6 @@ namespace Otomad.VegasScripts.OtomadHelper.V4 {
 			this.OverflowToolTip.AutoPopDelay = 60000;
 			this.OverflowToolTip.InitialDelay = 0;
 			this.OverflowToolTip.ReshowDelay = 0;
-			//
-			// flowLayoutPanel7
-			//
-			this.flowLayoutPanel7.AutoSize = true;
-			this.flowLayoutPanel7.Controls.Add(this.AudioDrumKitsTuningRadio);
-			this.flowLayoutPanel7.Controls.Add(this.AudioDrumKitsNoTuningRadio);
-			this.flowLayoutPanel7.Controls.Add(this.AudioDrumKitsMuteRadio);
-			this.flowLayoutPanel7.Controls.Add(this.AudioDrumKitsEnhanceSelectOnlyRadio);
-			this.flowLayoutPanel7.Dock = System.Windows.Forms.DockStyle.Fill;
-			this.flowLayoutPanel7.Location = new System.Drawing.Point(116, 436);
-			this.flowLayoutPanel7.Margin = new System.Windows.Forms.Padding(0);
-			this.flowLayoutPanel7.Name = "flowLayoutPanel7";
-			this.flowLayoutPanel7.Size = new System.Drawing.Size(944, 54);
-			this.flowLayoutPanel7.TabIndex = 18;
-			//
-			// AudioDrumKitsChannelLbl
-			//
-			this.AudioDrumKitsChannelLbl.AutoSize = true;
-			this.AudioDrumKitsChannelLbl.Dock = System.Windows.Forms.DockStyle.Fill;
-			this.AudioDrumKitsChannelLbl.Location = new System.Drawing.Point(3, 436);
-			this.AudioDrumKitsChannelLbl.MinimumSize = new System.Drawing.Size(0, 54);
-			this.AudioDrumKitsChannelLbl.Name = "AudioDrumKitsChannelLbl";
-			this.AudioDrumKitsChannelLbl.Size = new System.Drawing.Size(110, 54);
-			this.AudioDrumKitsChannelLbl.TabIndex = 19;
-			this.AudioDrumKitsChannelLbl.Text = "鼓组通道";
-			this.AudioDrumKitsChannelLbl.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
-			//
-			// AudioDrumKitsTuningRadio
-			//
-			this.AudioDrumKitsTuningRadio.AutoSize = true;
-			this.AudioDrumKitsTuningRadio.Group = "AudioDrumKitsChannel";
-			this.AudioDrumKitsTuningRadio.Location = new System.Drawing.Point(3, 3);
-			this.AudioDrumKitsTuningRadio.MinimumSize = new System.Drawing.Size(0, 48);
-			this.AudioDrumKitsTuningRadio.Name = "AudioDrumKitsTuningRadio";
-			this.AudioDrumKitsTuningRadio.Size = new System.Drawing.Size(213, 48);
-			this.AudioDrumKitsTuningRadio.TabIndex = 4;
-			this.AudioDrumKitsTuningRadio.Text = "视为乐音而调音";
-			this.AudioDrumKitsTuningRadio.UseVisualStyleBackColor = true;
-			//
-			// AudioDrumKitsNoTuningRadio
-			//
-			this.AudioDrumKitsNoTuningRadio.AutoSize = true;
-			this.AudioDrumKitsNoTuningRadio.Group = "AudioDrumKitsChannel";
-			this.AudioDrumKitsNoTuningRadio.Location = new System.Drawing.Point(222, 3);
-			this.AudioDrumKitsNoTuningRadio.MinimumSize = new System.Drawing.Size(0, 48);
-			this.AudioDrumKitsNoTuningRadio.Name = "AudioDrumKitsNoTuningRadio";
-			this.AudioDrumKitsNoTuningRadio.Size = new System.Drawing.Size(117, 48);
-			this.AudioDrumKitsNoTuningRadio.TabIndex = 5;
-			this.AudioDrumKitsNoTuningRadio.Text = "不调音";
-			this.AudioDrumKitsNoTuningRadio.UseVisualStyleBackColor = true;
-			//
-			// AudioDrumKitsMuteRadio
-			//
-			this.AudioDrumKitsMuteRadio.AutoSize = true;
-			this.AudioDrumKitsMuteRadio.Group = "AudioDrumKitsChannel";
-			this.AudioDrumKitsMuteRadio.Location = new System.Drawing.Point(345, 3);
-			this.AudioDrumKitsMuteRadio.MinimumSize = new System.Drawing.Size(0, 48);
-			this.AudioDrumKitsMuteRadio.Name = "AudioDrumKitsMuteRadio";
-			this.AudioDrumKitsMuteRadio.Size = new System.Drawing.Size(117, 48);
-			this.AudioDrumKitsMuteRadio.TabIndex = 6;
-			this.AudioDrumKitsMuteRadio.Text = "不发声";
-			this.AudioDrumKitsMuteRadio.UseVisualStyleBackColor = true;
-			//
-			// AudioDrumKitsEnhanceSelectOnlyRadio
-			//
-			this.AudioDrumKitsEnhanceSelectOnlyRadio.AutoSize = true;
-			this.AudioDrumKitsEnhanceSelectOnlyRadio.Checked = true;
-			this.AudioDrumKitsEnhanceSelectOnlyRadio.Group = "AudioDrumKitsChannel";
-			this.AudioDrumKitsEnhanceSelectOnlyRadio.Location = new System.Drawing.Point(468, 3);
-			this.AudioDrumKitsEnhanceSelectOnlyRadio.MinimumSize = new System.Drawing.Size(0, 48);
-			this.AudioDrumKitsEnhanceSelectOnlyRadio.Name = "AudioDrumKitsEnhanceSelectOnlyRadio";
-			this.AudioDrumKitsEnhanceSelectOnlyRadio.Size = new System.Drawing.Size(237, 48);
-			this.AudioDrumKitsEnhanceSelectOnlyRadio.TabIndex = 7;
-			this.AudioDrumKitsEnhanceSelectOnlyRadio.TabStop = true;
-			this.AudioDrumKitsEnhanceSelectOnlyRadio.Text = "仅强化选择下发声";
-			this.AudioDrumKitsEnhanceSelectOnlyRadio.UseVisualStyleBackColor = true;
 			//
 			// ConfigForm
 			//
@@ -10979,12 +10999,14 @@ namespace Otomad.VegasScripts.OtomadHelper.V4 {
 			this.AudioTuneGroup.PerformLayout();
 			this.AudioTuneTablePanel.ResumeLayout(false);
 			this.AudioTuneTablePanel.PerformLayout();
-			this.flowLayoutPanel19.ResumeLayout(false);
-			this.flowLayoutPanel19.PerformLayout();
+			this.flowLayoutPanel7.ResumeLayout(false);
+			this.flowLayoutPanel7.PerformLayout();
 			this.flowLayoutPanel10.ResumeLayout(false);
 			this.flowLayoutPanel10.PerformLayout();
 			this.flowLayoutPanel6.ResumeLayout(false);
 			this.flowLayoutPanel6.PerformLayout();
+			this.flowLayoutPanel19.ResumeLayout(false);
+			this.flowLayoutPanel19.PerformLayout();
 			this.tableLayoutPanel17.ResumeLayout(false);
 			this.tableLayoutPanel17.PerformLayout();
 			this.AudioPreviewAttrLayoutPanel.ResumeLayout(false);
@@ -11137,8 +11159,6 @@ namespace Otomad.VegasScripts.OtomadHelper.V4 {
 			this.tableLayoutPanel19.ResumeLayout(false);
 			this.tableLayoutPanel19.PerformLayout();
 			this.TrackLegatoMenu.ResumeLayout(false);
-			this.flowLayoutPanel7.ResumeLayout(false);
-			this.flowLayoutPanel7.PerformLayout();
 			this.ResumeLayout(false);
 			this.PerformLayout();
 
