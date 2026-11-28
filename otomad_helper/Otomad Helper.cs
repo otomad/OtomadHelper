@@ -32439,7 +32439,7 @@ namespace Otomad.VegasScripts.OtomadHelper.V4 {
 			this.AudioMainKeyCombo = new System.Windows.Forms.ComboBox();
 			this.AudioMainOctaveCombo = new System.Windows.Forms.ComboBox();
 			this.AudioBasePitchIntervalLbl = new System.Windows.Forms.Label();
-			this.AudioAutoBasePitchCheck = new System.Windows.Forms.CheckBox();
+			this.AudioAutoBasePitchCheck = new Otomad.VegasScripts.OtomadHelper.V4.RememberedCheckBox();
 			this.flowLayoutPanel19 = new System.Windows.Forms.FlowLayoutPanel();
 			this.AudioOverallShiftLbl = new System.Windows.Forms.Label();
 			this.AudioOverallShiftCombo = new System.Windows.Forms.ComboBox();
@@ -34760,7 +34760,6 @@ namespace Otomad.VegasScripts.OtomadHelper.V4 {
 			this.MatchCutOrderSequentialRadio.TabStop = true;
 			this.MatchCutOrderSequentialRadio.Text = "顺序";
 			this.MatchCutOrderSequentialRadio.UseVisualStyleBackColor = true;
-			this.MatchCutOrderSequentialRadio.CheckedChanged += new System.EventHandler(this.SyncopatorOrderRadio_CheckedChanged);
 			//
 			// MatchCutOrderReversedRadio
 			//
@@ -34773,7 +34772,6 @@ namespace Otomad.VegasScripts.OtomadHelper.V4 {
 			this.MatchCutOrderReversedRadio.TabIndex = 1;
 			this.MatchCutOrderReversedRadio.Text = "逆序";
 			this.MatchCutOrderReversedRadio.UseVisualStyleBackColor = true;
-			this.MatchCutOrderReversedRadio.CheckedChanged += new System.EventHandler(this.SyncopatorOrderRadio_CheckedChanged);
 			//
 			// MatchCutOrderShuffleRadio
 			//
@@ -34786,7 +34784,6 @@ namespace Otomad.VegasScripts.OtomadHelper.V4 {
 			this.MatchCutOrderShuffleRadio.TabIndex = 2;
 			this.MatchCutOrderShuffleRadio.Text = "乱序";
 			this.MatchCutOrderShuffleRadio.UseVisualStyleBackColor = true;
-			this.MatchCutOrderShuffleRadio.CheckedChanged += new System.EventHandler(this.SyncopatorOrderRadio_CheckedChanged);
 			//
 			// AffixAsPitchLblPanel
 			//
@@ -43832,7 +43829,7 @@ namespace Otomad.VegasScripts.OtomadHelper.V4 {
 		public System.Windows.Forms.NumericUpDown MatchCutRepeatRoundBox;
 		public RememberedCheckBox LinearMapReuseCheck;
 		public System.Windows.Forms.Button PlaySelectedTrackBtn;
-		public System.Windows.Forms.CheckBox AudioAutoBasePitchCheck;
+		public RememberedCheckBox AudioAutoBasePitchCheck;
 		public System.Windows.Forms.GroupBox AudioPluckGroup;
 		public System.Windows.Forms.TableLayoutPanel AudioPluckTable;
 		public System.Windows.Forms.Label AudioPluckSpliceLbl;
@@ -43968,10 +43965,11 @@ namespace Otomad.VegasScripts.OtomadHelper.V4 {
 				control.Margin = new Padding(3);
 			// 让数字旋钮、组合框、文本框垂直居中
 			Control[] excludeFromVerticalAlignmentControls = { LuckyDipBarOrBeatPeriodUnitCombo, LuckyDipBarOrBeatPreparationUnitCombo, MidiEncodingCombo }; // 部分控件调整垂直居中后反而出现异常，因此排除它们。
+			Control[] leftVerticalAlignmentControls = { VideoEffectInitialValueCombo, VideoTransitionDurationTxt }; // 部分控件垂直居中后，水平方向要左对齐而非两端对齐。
 			foreach (Control control in this.GetChildrenOfType<Control>())
 				if (control is NumericUpDown || control is ComboBox || control is TextBox)
 					if (!excludeFromVerticalAlignmentControls.Contains(control))
-						control.Anchor = control == VideoEffectInitialValueCombo ? AnchorStyles.Left : AnchorStyles.Left | AnchorStyles.Right;
+						control.Anchor = leftVerticalAlignmentControls.Contains(control) ? AnchorStyles.Left : AnchorStyles.Left | AnchorStyles.Right;
 			float dpi = Dpi;
 			foreach (ListView listView in new ListView[] { MidiTrackListView, SonarList }) {
 				listView.BeginUpdate();
@@ -44342,7 +44340,7 @@ namespace Otomad.VegasScripts.OtomadHelper.V4 {
 			AudioStackCheck.Checked = configIni.Read("Stack", false);
 			AudioTimeUnremappingCheck.UserChecked = configIni.Read("TimeUnremapping", false);
 			CreateEventGroupInAudioCheck.Checked = configIni.Read("CreateEventGroup", true);
-			AudioAutoBasePitchCheck.Checked = configIni.Read("AutoBasePitch", false);
+			AudioAutoBasePitchCheck.UserChecked = configIni.Read("AutoBasePitch", false);
 			AudioStretchMethodCombo.SetIndex(configIni.Read("StretchMethod", 2), 2);
 			AudioTuningDrumKitsChannel = configIni.Read("TuningDrumKitsChannel", TuningDrumKitsChannel.ENHANCE_SELECT_ONLY);
 			AudioOverallShiftCombo.Text = EntryPoint.GetPitchOffsetDisplayText(configIni.Read("OverallShift", 0));
@@ -44492,9 +44490,7 @@ namespace Otomad.VegasScripts.OtomadHelper.V4 {
 			MatchCutSustainCheck.Checked = configIni.Read("SyncopatorSustain", false);
 			MatchCutSustainCacheCapacityBox.Value = configIni.Read("SyncopatorSustainCacheCapacity", 4m);
 			LinearMapReuseCheck.UserChecked = configIni.Read("OrchestraReuse", true);
-			isEnhanceSelectCheckInternalChecked = true;
 			EnhanceSelectCheck.UserChecked = configIni.Read("EnhanceSelect", false);
-			isEnhanceSelectCheckInternalChecked = false;
 			AffixAsPitch = configIni.Read("AffixAsPitch", AffixAsPitch.OFF);
 			if (configIni.Read("TartarRatherThanShupelunker", false)) TartarRadio.Checked = true;
 			else ShupelunkerRadio.Checked = true;
@@ -44636,7 +44632,7 @@ namespace Otomad.VegasScripts.OtomadHelper.V4 {
 			configIni.Write("Stack", AudioStackCheck.Checked);
 			configIni.Write("TimeUnremapping", AudioTimeUnremappingCheck.UserChecked);
 			configIni.Write("CreateEventGroup", CreateEventGroupInAudioCheck.Checked);
-			configIni.Write("AutoBasePitch", AudioAutoBasePitchCheck.Checked);
+			configIni.Write("AutoBasePitch", AudioAutoBasePitchCheck.UserChecked);
 			configIni.Write("StretchMethod", AudioStretchMethodCombo.UserSelectedIndex);
 			configIni.Write("TuningDrumKitsChannel", AudioTuningDrumKitsChannel);
 			configIni.Write("OverallShift", EntryPoint.ParsePitchOffset(AudioOverallShiftCombo.Text));
@@ -46030,8 +46026,9 @@ namespace Otomad.VegasScripts.OtomadHelper.V4 {
 			AudioScratchCombo.Unlock();
 			AudioAltMethodCombo.Unlock();
 			AudioMainKeyCombo.Enabled = AudioMainOctaveCombo.Enabled = PreviewBasePitchBtn.Enabled = AudioPreviewAttrLayoutPanel.Enabled
-				= AudioAutoBasePitchCheck.Enabled = AudioBasePitchIntervalLbl.Enabled = AudioOverallShiftCombo.Enabled = AudioDrumKitsTuningRadio.Enabled
+				= AudioBasePitchIntervalLbl.Enabled = AudioOverallShiftCombo.Enabled = AudioDrumKitsTuningRadio.Enabled
 				= isAConfigOn && method != AudioTuningMethod.NO_TUNING && method != AudioTuningMethod.FOOL_TUNING;
+			UpdateAudioAutoBasePitchCheckEnabled();
 			AudioFadeSetAsTimecodeRadio.Enabled = AudioFadeInCurveCombo.Enabled = AudioFadeOutCurveCombo.Enabled = method != AudioTuningMethod.OSCILLATOR;
 			AudioVocalFryCheck.Status = (isAConfigOn && method == AudioTuningMethod.OSCILLATOR) ? RememberedCheckBox.StatusType.Unlocked : RememberedCheckBox.StatusType.False;
 			if (method == AudioTuningMethod.OSCILLATOR) AudioFadeSetAsPercentRadio.Checked = true;
@@ -46108,19 +46105,11 @@ namespace Otomad.VegasScripts.OtomadHelper.V4 {
 			AudioAutoPanCurveCombo.Enabled = AudioAutoPanCheck.CheckedAndEnabled();
 			VideoGlissandoBox.Enabled = VideoGlissandoCheck.CheckedAndEnabled();
 
-			LuckyDipBarOrBeatPanel.Enabled = LuckyDipBarOrBeatCheck.Checked;
-			LuckyDipLotionBathIntervalPanel.Enabled = LuckyDipLotionBathCheck.Checked && !EnhanceSelectCheck.Checked;
-			MatchCutSustainCheck.Status = MultisourceCombPicker == MultisourceCombMode.MYSTERY_BOX && EnhanceSelectCheck.Checked == false ? RememberedCheckBox.StatusType.False : RememberedCheckBox.StatusType.Unlocked;
-			MatchCutSustainPanel.Enabled = MatchCutSustainCheck.Checked;
-			MatchCutRepeatPanel.Enabled = !MatchCutSustainCheck.Checked;
-			if (MatchCutSustainCheck.Checked) MatchCutRepeatBox.Value = 1;
-			LinearMapReuseCheck.Status = MultisourceCombPicker == MultisourceCombMode.MYSTERY_BOX ? RememberedCheckBox.StatusType.True : RememberedCheckBox.StatusType.Unlocked;
-			TartarReuseCheck.Status = TartarRadio.Checked ? RememberedCheckBox.StatusType.Unlocked : RememberedCheckBox.StatusType.True;
-			ShupelunkerUnallocatedPanel.Enabled = ShupelunkerOffsetPanel.Enabled = ShupelunkerRadio.Checked;
-			//UpdateMultiSourceConfigSelectedAsFirstCheckLockStatus();
+			SetCheckedEnabled_MultiSourceComb();
 
 			PreviewBeepWaveFormCombo.Enabled = PreviewBeepEngineCombo.SelectedIndex == 2;
 			SetStackAndTimeUnremappingEnabled();
+			ShupelunkerOffsetCombo.SelectionLength = 0;
 
 			#if !VER_GEQ_16
 			{
@@ -48207,17 +48196,30 @@ namespace Otomad.VegasScripts.OtomadHelper.V4 {
 			// 其它逻辑相关代码
 			SetStackAndTimeUnremappingEnabled();
 
-			/*MultiSourceConfigSelectedAsFirstCheck.Visible =*/ MultiSourceConfigSplitterWrapper.Visible = MultiSourceCombOrganizerTabs.Visible =
-				MultisourceCombPicker != MultisourceCombMode.OFF; // 注意不能改变这里对Visible赋值的等号先后顺序，否则会导致最终控件呈现的顺序错误。
-			MatchCutSustainCheck.Status = MultisourceCombPicker == MultisourceCombMode.MYSTERY_BOX && EnhanceSelectCheck.Checked == false ? RememberedCheckBox.StatusType.False : RememberedCheckBox.StatusType.Unlocked;
-			LinearMapReuseCheck.Status = MultisourceCombPicker == MultisourceCombMode.MYSTERY_BOX ? RememberedCheckBox.StatusType.True : RememberedCheckBox.StatusType.Unlocked;
-			LuckyDipLotionBathCheck.Status = MultisourceCombOrganizer == MultisourceCombMode.SHUPELUNKER ? RememberedCheckBox.StatusType.False : RememberedCheckBox.StatusType.Unlocked;
-			//UpdateMultiSourceConfigSelectedAsFirstCheckLockStatus();
+			SetCheckedEnabled_MultiSourceComb();
 			if (isLoaded && sender != this) SourceTabScrollPanel.AutoScrollPosition = new Point(0, ushort.MaxValue);
 			ShupelunkerOffsetCombo.SelectionLength = 0;
 		}
 
-		private void SyncopatorOrderRadio_CheckedChanged(object sender, EventArgs e) { /*UpdateMultiSourceConfigSelectedAsFirstCheckLockStatus();*/ }
+		private void SetCheckedEnabled_MultiSourceComb() {
+			LuckyDipBarOrBeatPanel.Enabled = LuckyDipBarOrBeatCheck.Checked;
+			EnhanceSelectCheck.Status = MultisourceCombOrganizer == MultisourceCombMode.SHUPELUNKER && ShupelunkerRadio.Checked ? RememberedCheckBox.StatusType.True : RememberedCheckBox.StatusType.Unlocked;
+			LuckyDipLotionBathCheck.Status = MultisourceCombOrganizer == MultisourceCombMode.SHUPELUNKER && ShupelunkerRadio.Checked ? RememberedCheckBox.StatusType.False : RememberedCheckBox.StatusType.Unlocked;
+			LuckyDipLotionBathIntervalPanel.Enabled = LuckyDipLotionBathCheck.Checked && !EnhanceSelectCheck.Checked;
+			MatchCutSustainCheck.Status = MultisourceCombPicker == MultisourceCombMode.MYSTERY_BOX && EnhanceSelectCheck.Checked == false ? RememberedCheckBox.StatusType.False : RememberedCheckBox.StatusType.Unlocked;
+			MatchCutSustainPanel.Enabled = MatchCutSustainCheck.Checked;
+			MatchCutRepeatPanel.Enabled = !MatchCutSustainCheck.Checked;
+			if (MatchCutSustainCheck.Checked) MatchCutRepeatBox.Value = 1;
+			LinearMapReuseCheck.Status = MultisourceCombPicker == MultisourceCombMode.MYSTERY_BOX ? RememberedCheckBox.StatusType.True : RememberedCheckBox.StatusType.Unlocked;
+			TartarReuseCheck.Status = TartarRadio.Checked ? RememberedCheckBox.StatusType.Unlocked : RememberedCheckBox.StatusType.True;
+			ShupelunkerUnallocatedPanel.Enabled = ShupelunkerOffsetPanel.Enabled = ShupelunkerRadio.Checked;
+			MatchCutOrderPanel.Enabled = !(MultisourceCombOrganizer == MultisourceCombMode.SHUPELUNKER && ShupelunkerRadio.Checked);
+			/*MultiSourceConfigSelectedAsFirstCheck.Visible =*/ MultiSourceConfigSplitterWrapper.Visible = MultiSourceCombOrganizerTabs.Visible =
+				MultisourceCombPicker != MultisourceCombMode.OFF; // 注意不能改变这里对Visible赋值的等号先后顺序，否则会导致最终控件呈现的顺序错误。
+			//UpdateMultiSourceConfigSelectedAsFirstCheckLockStatus();
+			UpdateAudioAutoBasePitchCheckEnabled();
+		}
+
 		private void UpdateMultiSourceConfigSelectedAsFirstCheckLockStatus() {
 			MultiSourceConfigSelectedAsFirstCheck.Status =
 				MultisourceCombPicker == MultisourceCombMode.MYSTERY_BOX && LuckyDipLotionBathCheck.Checked ||
@@ -48423,9 +48425,13 @@ namespace Otomad.VegasScripts.OtomadHelper.V4 {
 			AudioBusTrackReuseCheck.Enabled = AudioBusTrackByTrackRadio.Checked || AudioBusTrackBySessionRadio.Checked;
 		}
 
-		private bool isEnhanceSelectCheckInternalChecked = false;
 		private void EnhanceSelectCheck_CheckedChanged(object sender, EventArgs e) {
-			if (EnhanceSelectCheck.Checked && !isEnhanceSelectCheckInternalChecked) AudioAutoBasePitchCheck.Checked = true;
+			UpdateAudioAutoBasePitchCheckEnabled();
+		}
+
+		private void UpdateAudioAutoBasePitchCheckEnabled() {
+			AudioAutoBasePitchCheck.Status = EnhanceSelectCheck.Checked ? RememberedCheckBox.StatusType.True : RememberedCheckBox.StatusType.Unlocked;
+			if (AudioAutoBasePitchCheck.Status == RememberedCheckBox.StatusType.Unlocked) AudioAutoBasePitchCheck.Enabled = AudioMainKeyCombo.Enabled;
 		}
 
 		private void TartarRadio_CheckedChanged(object sender, EventArgs e) {
