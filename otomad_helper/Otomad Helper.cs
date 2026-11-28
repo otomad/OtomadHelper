@@ -298,6 +298,7 @@ namespace Otomad.VegasScripts.OtomadHelper.V4 {
 		#endregion
 		#region 原音系战法/鞑靼战法
 		/**<summary>启　　用</summary>*/ private bool CombConfigShupelunkerTartar { get { return CombConfigOn && configForm.ShupelunkerTab.IsSelected(); } }
+		/**<summary>原音系法</summary>*/ private bool CombConfigShupelunker { get { return CombConfigShupelunkerTartar && !configForm.TartarRadio.Checked; } }
 		/**<summary>鞑靼战法</summary>*/ private bool CombConfigTartar { get { return CombConfigShupelunkerTartar && configForm.TartarRadio.Checked; } }
 		/**<summary>八　　度</summary>*/ private bool CombConfigShupelunkerUnallocatedOctaves { get { return CombConfigShupelunkerTartar && configForm.ShupelunkerUnallocatedOctavesCheck.Checked; } }
 		/**<summary>向上填充</summary>*/ private bool CombConfigShupelunkerUnallocatedFillUp { get { return CombConfigShupelunkerTartar && configForm.ShupelunkerUnallocatedFillUpCheck.Checked; } }
@@ -8727,7 +8728,7 @@ namespace Otomad.VegasScripts.OtomadHelper.V4 {
 		private int minKey = int.MaxValue, maxKey = int.MinValue;
 
 		public bool ContainsKey(int key) { return dict.ContainsKey(key) && dict[key] != null; }
-		public bool TryGetValue(int key, out EntryPoint.EventSet value) { return dict.TryGetValue(key, out value); }
+		public bool TryGetValue(int key, out EntryPoint.EventSet value) { return (value = this[key]) != null; }
 		public IEnumerable<int> Keys { get { return dict.Keys; } }
 		public IEnumerable<EntryPoint.EventSet> Values { get { return dict.Values; } }
 		public IEnumerator<KeyValuePair<int, EntryPoint.EventSet>> GetEnumerator() { return dict.GetEnumerator(); }
@@ -8740,12 +8741,17 @@ namespace Otomad.VegasScripts.OtomadHelper.V4 {
 		public EntryPoint.EventSet this[int key] {
 			get {
 				EntryPoint.EventSet value;
-				return dict.TryGetValue(key, out value) ? value : null;
+				if (!IsTartar)
+					return dict.TryGetValue(key, out value) ? value : null;
+				else {
+					value = GetNextTartarSource();
+					if (value != null) dict[key] = value;
+					return value;
+				}
 			}
 			private set {
 				if (value != null) dict[key] = value;
 				else dict.Remove(key);
-				if (!SuspendUpdatingMinMaxKey) UpdateMinMaxKey();
 			}
 		}
 
@@ -8773,9 +8779,14 @@ namespace Otomad.VegasScripts.OtomadHelper.V4 {
 		private readonly bool ShupelunkerUnallocatedDefault;
 		private readonly bool TartarAllowReuse;
 
+		private readonly int ShupelunkerOffset;
+
+		private readonly Func<EntryPoint.EventSet> GetNextTartarSource;
+
 		public ShupelunkerTartarTacticsOrganizer(
 			EntryPoint.EventSets sources, bool isTartar, AffixAsPitch affixAsPitch, bool autoBasePitch,
-			bool shupelunkerUnallocatedOctaves, bool shupelunkerUnallocatedFillUp, bool shupelunkerUnallocatedFillDown, bool shupelunkerUnallocatedDefault, bool tartarAllowReuse
+			bool shupelunkerUnallocatedOctaves, bool shupelunkerUnallocatedFillUp, bool shupelunkerUnallocatedFillDown, bool shupelunkerUnallocatedDefault, bool tartarAllowReuse,
+			int shupelunkerOffset, Func<EntryPoint.EventSet> getNextTartarSource
 		) {
 			Sources = sources;
 			IsTartar = isTartar;
@@ -8786,15 +8797,8 @@ namespace Otomad.VegasScripts.OtomadHelper.V4 {
 			ShupelunkerUnallocatedFillDown = shupelunkerUnallocatedFillDown;
 			ShupelunkerUnallocatedDefault = shupelunkerUnallocatedDefault;
 			TartarAllowReuse = tartarAllowReuse;
-			///**<summary>启　　用</summary>*/ private bool CombConfigShupelunkerTartar { get { return CombConfigOn && configForm.ShupelunkerTab.IsSelected(); } }
-			///**<summary>鞑靼战法</summary>*/ private bool CombConfigTartar { get { return CombConfigShupelunkerTartar && configForm.TartarRadio.Checked; } }
-			///**<summary>八　　度</summary>*/ private bool CombConfigShupelunkerUnallocatedOctaves { get { return CombConfigShupelunkerTartar && configForm.ShupelunkerUnallocatedOctavesCheck.Checked; } }
-			///**<summary>向上填充</summary>*/ private bool CombConfigShupelunkerUnallocatedFillUp { get { return CombConfigShupelunkerTartar && configForm.ShupelunkerUnallocatedFillUpCheck.Checked; } }
-			///**<summary>向下填充</summary>*/ private bool CombConfigShupelunkerUnallocatedFillDown { get { return CombConfigShupelunkerTartar && configForm.ShupelunkerUnallocatedFillDownCheck.Checked; } }
-			///**<summary>缺省兜底</summary>*/ private bool CombConfigShupelunkerUnallocatedDefault { get { return CombConfigShupelunkerTartar && configForm.ShupelunkerUnallocatedDefaultCheck.Checked; } }
-			///**<summary>偏　　移</summary>*/ private int CombConfigShupelunkerOffset { get { return ParsePitchOffset(configForm.ShupelunkerOffsetCombo.Text); } }
-			///**<summary>独占轨道</summary>*/ private bool CombConfigShupelunkerExclusiveTrack { get { return CombConfigShupelunkerTartar && configForm.ShupelunkerExclusiveTrackCheck.Checked; } }
-			///**<summary>允许重用</summary>*/ private bool CombConfigTartarAllowReuse { get { return configForm.TartarReuseCheck.Checked; } }
+			ShupelunkerOffset = shupelunkerOffset;
+			GetNextTartarSource = getNextTartarSource;
 			if (!isTartar) InitSourceMapByShupelunker();
 		}
 
@@ -8803,12 +8807,6 @@ namespace Otomad.VegasScripts.OtomadHelper.V4 {
 
 		/// <summary>是否 MIDI 中能表示的所有音高键全部都安排有素材了？</summary>
 		public bool IsFulFilled { get { return AllKeys.All(ContainsKey); } }
-
-		private bool suspendUpdatingMinMaxKey = false;
-		private bool SuspendUpdatingMinMaxKey {
-			get { return suspendUpdatingMinMaxKey; }
-			set { suspendUpdatingMinMaxKey = value; if (!value) UpdateMinMaxKey(); }
-		}
 
 		private void UpdateMinMaxKey() {
 			if (Count == 0) {
@@ -8847,6 +8845,7 @@ namespace Otomad.VegasScripts.OtomadHelper.V4 {
 				allAvailableSources.Add(source);
 				source.KnownPitch = pitchOrNull;
 				int pitch = (int)Math.Round(pitchOrNull.Value, 0, MidpointRounding.AwayFromZero);
+				pitch += ShupelunkerOffset;
 				if (!ContainsKey(pitch) || GetSourceLength(source) > GetSourceLength(dict[pitch]))
 					dict[pitch] = source;
 			}
@@ -8855,8 +8854,8 @@ namespace Otomad.VegasScripts.OtomadHelper.V4 {
 				usedSources = new HashSet<EntryPoint.EventSet>(Values);
 				duplicateKeySources = allAvailableSources.ToExceptedWith(usedSources);
 			}
+			UpdateMinMaxKey();
 			if (!IsFulFilled && ShupelunkerUnallocatedOctaves) {
-				SuspendUpdatingMinMaxKey = true;
 				foreach (int i in AllKeys) {
 					if (ContainsKey(i)) continue;
 					foreach (int j in GetAlternatingEnumerable(i)) {
@@ -8866,28 +8865,21 @@ namespace Otomad.VegasScripts.OtomadHelper.V4 {
 						}
 					}
 				}
-				SuspendUpdatingMinMaxKey = false;
 			}
+			UpdateMinMaxKey();
 			if (!IsFulFilled && (ShupelunkerUnallocatedFillUp || ShupelunkerUnallocatedFillDown)) {
-				SuspendUpdatingMinMaxKey = true;
 				FillUpDownMissing();
-				SuspendUpdatingMinMaxKey = false;
 			}
-			if (!IsFulFilled && ShupelunkerUnallocatedDefault) {
-				SuspendUpdatingMinMaxKey = true;
-				FillUpDownMissing();
-				SuspendUpdatingMinMaxKey = false;
-			}
+			UpdateMinMaxKey();
 			if (!IsFulFilled && ShupelunkerUnallocatedDefault && (duplicateKeySources.Any() || usedSources.Any())) {
-				SuspendUpdatingMinMaxKey = true;
 				// .NET 6+ 以下版本不支持 `MaxBy` Linq 扩展方法。
 				EntryPoint.EventSet defaultSource = (duplicateKeySources.Any() ? duplicateKeySources : usedSources)
 					.Aggregate((max, current) => GetSourceLength(current) > GetSourceLength(max) ? current : max);
 				foreach (int i in AllKeys)
 					if (!ContainsKey(i))
 						this[i] = defaultSource;
-				SuspendUpdatingMinMaxKey = false;
 			}
+			UpdateMinMaxKey();
 		}
 
 		/// <summary>
