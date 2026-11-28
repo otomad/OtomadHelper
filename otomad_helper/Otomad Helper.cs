@@ -386,6 +386,8 @@ namespace Otomad.VegasScripts.OtomadHelper.V4 {
 		internal EventSet selectedEventSet { get; private set; }
 		internal EventSets eventSets;
 		internal PitchDetector.AnalysisResult enhancedAnalysis;
+		internal ShupelunkerTacticsOrganizer shupelunkerMap;
+		internal TartarTacticsOrganizer tartarMap;
 		public double ProjectBpm { get { return vegas.Project.Ruler.BeatsPerMinute; } }
 		private AutoLayoutTracksInfos LayoutInfos { get { return configForm.LayoutInfos; } }
 		private bool IsMultiMidiChannel { get { return MidiConfigTracks.IsMultiMidiChannel; } }
@@ -797,7 +799,7 @@ namespace Otomad.VegasScripts.OtomadHelper.V4 {
 		}
 
 		/// <summary>
-		/// 分别包含音视频事件的集合。
+		/// 一对音视频事件的集合。
 		/// </summary>
 		public class EventSet {
 			public AudioEvent audioEvent = null;
@@ -942,6 +944,21 @@ namespace Otomad.VegasScripts.OtomadHelper.V4 {
 			public PitchDetector.DrumCandidate DrumCandidate;
 		}
 
+		public class TrimmedEventSet {
+			public EventSet Source { get; private set; }
+			public double StartTime { get; private set; }
+			public double EndTime { get; private set; }
+			public TrimmedEventSet(EventSet source, double start, double end) {
+				Source = source; StartTime = start; EndTime = end;
+			}
+			public static implicit operator TrimmedEventSet(EventSet source) {
+				return new TrimmedEventSet(source, 0, 0);
+			}
+		}
+
+		/// <summary>
+		/// 包含“一对音视频事件的集合” (<see cref="EventSet" />) 的集合。
+		/// </summary>
 		public class EventSets : IReadOnlyList<EventSet>, IDisposable {
 			private readonly static EventSet[] emptyEventSets = new EventSet[0];
 			private readonly static TrackEvent[] emptyOriginalClips = new TrackEvent[0];
@@ -1624,21 +1641,19 @@ namespace Otomad.VegasScripts.OtomadHelper.V4 {
 				MessageBoxEx.Show(Lang.str.linear_map_allow_reuse_existed_warning, Lang.str.stop_generating_warning_title, MessageBoxButtons.OK, MessageBoxIcon.Warning);
 				return false;
 			}
-			if (CombConfigEnhanceSelect) {
-				if (enhancedAnalysis == null) {
-					try {
-						List<PitchDetector.MediaSegment> segments = eventSets.EnhancedSegement;
-						enhancedAnalysis = PitchDetector.AnalyzeMediaSegments(segments);
-					} catch (OperationCanceledException) {
-						return false;
-					}
-					if (enhancedAnalysis.PitchRegions.Count == 0 && (MidiConfigTracks.HasMelodicChannel || enhancedAnalysis.DrumCandidates.Count == 0)) {
-						progressForm.Close();
-						ShowError(!eventSets.HasAudioEvents ? (Exception)new Exceptions.NoAudioSourceForEnhanceSelectException() : new Exceptions.NoValidAudioSourceForEnhanceSelectException(), ShowErrorState.RESUME_NEXT);
-						return false;
-					}
-					eventSets = GetEnhancedSelectedSources(enhancedAnalysis, eventSets);
+			if (CombConfigEnhanceSelect && enhancedAnalysis == null) {
+				try {
+					List<PitchDetector.MediaSegment> segments = eventSets.EnhancedSegement;
+					enhancedAnalysis = PitchDetector.AnalyzeMediaSegments(segments);
+				} catch (OperationCanceledException) {
+					return false;
 				}
+				if (enhancedAnalysis.PitchRegions.Count == 0 && (MidiConfigTracks.HasMelodicChannel || enhancedAnalysis.DrumCandidates.Count == 0)) {
+					progressForm.Close();
+					ShowError(!eventSets.HasAudioEvents ? (Exception)new Exceptions.NoAudioSourceForEnhanceSelectException() : new Exceptions.NoValidAudioSourceForEnhanceSelectException(), ShowErrorState.RESUME_NEXT);
+					return false;
+				}
+				eventSets = GetEnhancedSelectedSources(enhancedAnalysis, eventSets);
 			}
 			PitchAnalyzedEventSets analyzedEventSets = eventSets as PitchAnalyzedEventSets;
 			#if TEST // 测试强化选择音频分析功能能否可靠识别。
@@ -1678,6 +1693,18 @@ namespace Otomad.VegasScripts.OtomadHelper.V4 {
 				return false;
 			}
 			#endif
+			if (CombConfigShupelunker && shupelunkerMap == null) {
+				shupelunkerMap = new ShupelunkerTacticsOrganizer(
+					sources: eventSets, affixAsPitch: CombConfigSyncopatorAffixAsPitch, autoBasePitch: AConfigAutoBasePitch,
+					shupelunkerUnallocatedOctaves: CombConfigShupelunkerUnallocatedOctaves,
+					shupelunkerUnallocatedFillUp: CombConfigShupelunkerUnallocatedFillUp,
+					shupelunkerUnallocatedFillDown: CombConfigShupelunkerUnallocatedFillDown,
+					shupelunkerUnallocatedDefault: CombConfigShupelunkerUnallocatedDefault,
+					shupelunkerOffset: CombConfigShupelunkerOffset
+				);
+			} else if (CombConfigTartar && tartarMap == null) {
+				tartarMap = new TartarTacticsOrganizer(tartarAllowReuse: CombConfigTartarAllowReuse);
+			}
 			#endregion
 
 			#region 可变速度、拍号处理
@@ -1690,7 +1717,7 @@ namespace Otomad.VegasScripts.OtomadHelper.V4 {
 			#region 如果修改了素材的入点和出点的时间
 			EventSet activeSource = eventSets.Primary;
 			double sourceStartTime = SourceConfigStartTime, sourceEndTime = SourceConfigEndTime;
-			bool adjustTime = sourceStartTime != 0 || sourceEndTime != 0 || CombConfigMysteryBoxPicker;
+			bool adjustTime = sourceStartTime > 0 && sourceEndTime > sourceStartTime || CombConfigMysteryBoxPicker && !CombConfigEnhanceSelect;
 			Action ResetSourceTrimTime = () => {
 				sourceStartTime = SourceConfigStartTime; sourceEndTime = SourceConfigEndTime;
 				if (adjustTime) while (sourceEndTime <= sourceStartTime) sourceEndTime += Math.Max(activeSource.audioLength, activeSource.videoLength);
@@ -1780,6 +1807,28 @@ namespace Otomad.VegasScripts.OtomadHelper.V4 {
 					}
 				} else if (!isFirstGeneratedTrack) // 素材盲盒
 					NextMysteryBoxSource(MidiConfigTracks.CurrentChannel);
+			#endregion
+
+			#region 鞑靼战法
+			int tartarIndex = -1;
+			if (CombConfigTartar && tartarMap != null)
+				tartarMap.GetNextTartarSource += () => {
+					tartarIndex++;
+					if (CombConfigSyncopatorPicker) { // 踩点
+						if (CombConfigSyncopatorOrder != SyncopatorOrder.SHUFFLED) {
+							int index = CombConfigSyncopatorOrder == SyncopatorOrder.SEQUENTIAL ? tartarIndex : eventSets.Count - 1 - tartarIndex;
+							return CombConfigTartarAllowReuse ? eventSets.ElementWrappedAt(index) : eventSets.ElementAtOrDefault(index);
+						} else {
+							long tartarRound = 0;
+							EventSet source = Randoms.SourceRandomSelector.GetRandomInPool(eventSets, tartarIndex, ref tartarRound, baseShuffledSeed);
+							return CombConfigTartarAllowReuse || tartarRound == 0 ? source : null;
+						}
+					} else if (!isFirstGeneratedTrack) { // 素材盲盒
+						NextMysteryBoxSource(tartarIndex);
+						return new TrimmedEventSet(activeSource, sourceStartTime, sourceEndTime);
+					} else // Plan B
+						return null;
+				};
 			#endregion
 
 			#region 规范化音频
@@ -1889,11 +1938,33 @@ namespace Otomad.VegasScripts.OtomadHelper.V4 {
 						}
 					}
 				} else {
-					if (CombConfigEnhanceSelect && isDrumKit && analyzedEventSets != null) {
+					#region 素材盲盒 - 强化选择（仅鼓组，且非鞑靼战法）
+					if (CombConfigEnhanceSelect && isDrumKit && analyzedEventSets != null && !CombConfigTartar) {
 						EventSet drumEventSet = analyzedEventSets.GetDrumSound(curDrumSound);
 						if (drumEventSet == null) continue;
 						else activeSource = drumEventSet;
 					}
+					#endregion
+
+					#region 原音系战法
+					else if (CombConfigShupelunker && shupelunkerMap != null) {
+						EventSet nextSource = shupelunkerMap[noteEvent.NoteNumber];
+						if (nextSource == null) continue;
+						else activeSource = nextSource;
+					}
+					#endregion
+
+					#region 鞑靼战法
+					else if (CombConfigTartar && tartarMap != null) {
+						TrimmedEventSet nextSource = shupelunkerMap[noteEvent.NoteNumber];
+						if (nextSource == null) continue;
+						else {
+							activeSource = nextSource.Source;
+							sourceStartTime = nextSource.StartTime;
+							sourceEndTime = nextSource.EndTime;
+						}
+					}
+					#endregion
 				}
 				prevNoteOnEvent = noteOnEvent;
 				#endregion
@@ -4124,7 +4195,7 @@ namespace Otomad.VegasScripts.OtomadHelper.V4 {
 			configForm.MidiPlayer_Stop();
 			bool succeed = true;
 			if (!YtpConfig) MidiConfigTracks.CompleteConfig();
-			if (!(CombConfigMysteryBoxTrack || CombConfigOrchestra && CombConfigSyncopatorPicker)) consistencyTracksSeed = NewSeed();
+			if (!(CombConfigMysteryBoxTrack || CombConfigOrchestra && CombConfigSyncopatorPicker || CombConfigTartar)) consistencyTracksSeed = NewSeed();
 			try {
 				if (YtpConfig || !IsMultiMidiChannel) {
 					succeed = succeed && GenerateOtomad();
@@ -8723,42 +8794,29 @@ namespace Otomad.VegasScripts.OtomadHelper.V4 {
 		}
 	}
 
-	public class ShupelunkerTartarTacticsOrganizer : IReadOnlyDictionary<int, EntryPoint.EventSet>, IReadOnlyList<EntryPoint.EventSet> {
-		private readonly Dictionary<int, EntryPoint.EventSet> dict = new Dictionary<int, EntryPoint.EventSet>();
-		private int minKey = int.MaxValue, maxKey = int.MinValue;
+	/// <summary>
+	/// 原音系战法与鞑靼战法的组织器映射字典基类。
+	/// </summary>
+	public abstract class BaseShupelunkerTartarTacticsOrganizer<T> : IReadOnlyDictionary<int, T>, IReadOnlyList<T> where T : class {
+		protected readonly Dictionary<int, T> dict = new Dictionary<int, T>();
 
 		public bool ContainsKey(int key) { return dict.ContainsKey(key) && dict[key] != null; }
-		public bool TryGetValue(int key, out EntryPoint.EventSet value) { return (value = this[key]) != null; }
+		public bool TryGetValue(int key, out T value) { return (value = this[key]) != null; }
 		public IEnumerable<int> Keys { get { return dict.Keys; } }
-		public IEnumerable<EntryPoint.EventSet> Values { get { return dict.Values; } }
-		public IEnumerator<KeyValuePair<int, EntryPoint.EventSet>> GetEnumerator() { return dict.GetEnumerator(); }
+		public IEnumerable<T> Values { get { return dict.Values; } }
+		public IEnumerator<KeyValuePair<int, T>> GetEnumerator() { return dict.GetEnumerator(); }
 		IEnumerator IEnumerable.GetEnumerator() { return dict.GetEnumerator(); }
-		IEnumerator<EntryPoint.EventSet> IEnumerable<EntryPoint.EventSet>.GetEnumerator() { return AllKeys.Select(key => this[key]).GetEnumerator(); }
-		int IReadOnlyCollection<EntryPoint.EventSet>.Count { get { return STANDARD_SIZE; } }
+		IEnumerator<T> IEnumerable<T>.GetEnumerator() { return AllKeys.Select(key => this[key]).GetEnumerator(); }
+		int IReadOnlyCollection<T>.Count { get { return STANDARD_SIZE; } }
 
 		/// <inheritdoc />
 		/// <remarks>当读取到不存在的键时会返回 <see langword="null" />，而不是去报错。</remarks>
-		public EntryPoint.EventSet this[int key] {
-			get {
-				EntryPoint.EventSet value;
-				if (!IsTartar)
-					return dict.TryGetValue(key, out value) ? value : null;
-				else {
-					value = GetNextTartarSource();
-					if (value != null) dict[key] = value;
-					return value;
-				}
-			}
-			private set {
-				if (value != null) dict[key] = value;
-				else dict.Remove(key);
-			}
-		}
+		public abstract T this[int key] { get; protected set; }
 
-		// 该 Count 属性实现了 int IReadOnlyCollection<KeyValuePair<int, EntryPoint.EventSet>>.Count，而不是 int IReadOnlyCollection<EntryPoint.EventSet>.Count
+		// 该 Count 属性实现了 int IReadOnlyCollection<KeyValuePair<int, T>>.Count，而不是 int IReadOnlyCollection<T>.Count
 		public int Count {
 			get {
-				int expectedCount = dict.Values.OfType<EntryPoint.EventSet>().Count();
+				int expectedCount = dict.Values.OfType<T>().Count();
 				if (expectedCount != dict.Count) RemoveNullValues();
 				return expectedCount;
 			}
@@ -8766,10 +8824,47 @@ namespace Otomad.VegasScripts.OtomadHelper.V4 {
 
 		public bool isEmpty { get { return Count == 0; } }
 
+		/// <inheritdoc cref="Dictionary{TKey, TValue}.Clear" />
+		public void Clear() { dict.Clear(); }
+
+		protected const int STANDARD_SIZE = 0x80;
+		protected static readonly IEnumerable<int> AllKeys = Enumerable.Range(0, STANDARD_SIZE);
+
+		/// <summary>是否 MIDI 中能表示的所有音高键全部都安排有素材了？</summary>
+		public bool IsFulFilled { get { return AllKeys.All(ContainsKey); } }
+
+		protected void RemoveNullValues() {
+			List<int> keysToRemove = dict
+				.Where(kvp => kvp.Value == null)
+				.Select(kvp => kvp.Key)
+				.ToList();
+
+			foreach (int key in keysToRemove)
+				dict.Remove(key);
+		}
+	}
+
+	/// <summary>
+	/// 原音系战法的组织器映射字典。
+	/// </summary>
+	public sealed class ShupelunkerTacticsOrganizer : BaseShupelunkerTartarTacticsOrganizer<EntryPoint.EventSet> {
+		private int minKey = int.MaxValue, maxKey = int.MinValue;
+
+		/// <inheritdoc />
+		/// <remarks>当读取到不存在的键时会返回 <see langword="null" />，而不是去报错。</remarks>
+		public override EntryPoint.EventSet this[int key] {
+			get {
+				EntryPoint.EventSet value;
+				return dict.TryGetValue(key, out value) ? value : null;
+			}
+			protected set {
+				if (value != null) dict[key] = value;
+				else dict.Remove(key);
+			}
+		}
+
 		private readonly EntryPoint.EventSets Sources;
 
-		/// <summary>是否是鞑靼战法而非原音系战法？</summary>
-		public bool IsTartar { get; private set; }
 		public AffixAsPitch AffixAsPitch { get; private set; }
 		public bool AutoBasePitch { get; private set; }
 
@@ -8777,36 +8872,24 @@ namespace Otomad.VegasScripts.OtomadHelper.V4 {
 		private readonly bool ShupelunkerUnallocatedFillUp;
 		private readonly bool ShupelunkerUnallocatedFillDown;
 		private readonly bool ShupelunkerUnallocatedDefault;
-		private readonly bool TartarAllowReuse;
 
 		private readonly int ShupelunkerOffset;
 
-		private readonly Func<EntryPoint.EventSet> GetNextTartarSource;
-
-		public ShupelunkerTartarTacticsOrganizer(
-			EntryPoint.EventSets sources, bool isTartar, AffixAsPitch affixAsPitch, bool autoBasePitch,
-			bool shupelunkerUnallocatedOctaves, bool shupelunkerUnallocatedFillUp, bool shupelunkerUnallocatedFillDown, bool shupelunkerUnallocatedDefault, bool tartarAllowReuse,
-			int shupelunkerOffset, Func<EntryPoint.EventSet> getNextTartarSource
+		public ShupelunkerTacticsOrganizer(
+			EntryPoint.EventSets sources, AffixAsPitch affixAsPitch, bool autoBasePitch,
+			bool shupelunkerUnallocatedOctaves, bool shupelunkerUnallocatedFillUp, bool shupelunkerUnallocatedFillDown, bool shupelunkerUnallocatedDefault,
+			int shupelunkerOffset
 		) {
 			Sources = sources;
-			IsTartar = isTartar;
 			AffixAsPitch = affixAsPitch;
 			AutoBasePitch = autoBasePitch;
 			ShupelunkerUnallocatedOctaves = shupelunkerUnallocatedOctaves;
 			ShupelunkerUnallocatedFillUp = shupelunkerUnallocatedFillUp;
 			ShupelunkerUnallocatedFillDown = shupelunkerUnallocatedFillDown;
 			ShupelunkerUnallocatedDefault = shupelunkerUnallocatedDefault;
-			TartarAllowReuse = tartarAllowReuse;
 			ShupelunkerOffset = shupelunkerOffset;
-			GetNextTartarSource = getNextTartarSource;
-			if (!isTartar) InitSourceMapByShupelunker();
+			InitSourceMapByShupelunker();
 		}
-
-		private const int STANDARD_SIZE = 0x80;
-		private static readonly IEnumerable<int> AllKeys = Enumerable.Range(0, STANDARD_SIZE);
-
-		/// <summary>是否 MIDI 中能表示的所有音高键全部都安排有素材了？</summary>
-		public bool IsFulFilled { get { return AllKeys.All(ContainsKey); } }
 
 		private void UpdateMinMaxKey() {
 			if (Count == 0) {
@@ -8818,22 +8901,11 @@ namespace Otomad.VegasScripts.OtomadHelper.V4 {
 			}
 		}
 
-		private void RemoveNullValues() {
-			List<int> keysToRemove = dict
-				.Where(kvp => kvp.Value == null)
-				.Select(kvp => kvp.Key)
-				.ToList();
-
-			foreach (int key in keysToRemove)
-				dict.Remove(key);
-		}
-
 		private static double GetSourceLength(EntryPoint.EventSet source) {
 			return Math.Max(source.audioLength, source.videoLength);
 		}
 
 		private void InitSourceMapByShupelunker() {
-			if (IsTartar) return;
 			HashSet<EntryPoint.EventSet> allAvailableSources = new HashSet<EntryPoint.EventSet>(), usedSources = null, duplicateKeySources = null;
 			foreach (EntryPoint.EventSet source in Sources) {
 				double? pitchOrNull = source.KnownPitch;
@@ -8887,7 +8959,7 @@ namespace Otomad.VegasScripts.OtomadHelper.V4 {
 		/// </summary>
 		/// <param name="value">初始值。</param>
 		/// <returns>符合条件的整数序列。</returns>
-		public IEnumerable<int> GetAlternatingEnumerable(int value) {
+		private IEnumerable<int> GetAlternatingEnumerable(int value) {
 			const int STEP = 12;
 			int offset = STEP;
 
@@ -8914,7 +8986,7 @@ namespace Otomad.VegasScripts.OtomadHelper.V4 {
 			}
 		}
 
-		public void FillUpDownMissing() {
+		private void FillUpDownMissing() {
 			bool fillUp = ShupelunkerUnallocatedFillUp, fillDown = ShupelunkerUnallocatedFillDown;
 
 			// 兩個參數同時為 false 時什麼也不做
@@ -8998,6 +9070,47 @@ namespace Otomad.VegasScripts.OtomadHelper.V4 {
 					}
 				}
 			}
+		}
+	}
+
+	/// <summary>
+	/// 鞑靼战法的组织器映射字典。
+	/// </summary>
+	public sealed class TartarTacticsOrganizer : BaseShupelunkerTartarTacticsOrganizer<EntryPoint.TrimmedEventSet> {
+		/// <inheritdoc />
+		/// <remarks>当读取到不存在的键时会返回 <see langword="null" />，而不是去报错。</remarks>
+		public override EntryPoint.TrimmedEventSet this[int key] {
+			get {
+				if (_getNextTartarSource == null) return null;
+				EntryPoint.TrimmedEventSet value = _getNextTartarSource();
+				if (value != null) dict[key] = value;
+				return value;
+			}
+			protected set {
+				if (value != null) dict[key] = value;
+				else dict.Remove(key);
+			}
+		}
+
+		private readonly bool TartarAllowReuse;
+
+		/// <summary>
+		/// 获取下一个鞑靼战法素材的事件。
+		/// </summary>
+		/// <remarks>
+		/// <list type="number">
+		/// <item>这是一个单一订阅者的事件，一次只会有最多一位订阅者监听到该事件，新订阅者订阅事件后旧订阅者会自动退订事件。</item>
+		/// <item>每次重新订阅事件，均会自动清空字典中的所有项目，避免“允许重用”功能被禁用后会失去作用的问题。</item>
+		/// </list>
+		/// </remarks>
+		public event Func<EntryPoint.TrimmedEventSet> GetNextTartarSource {
+			add { _getNextTartarSource = value; Clear(); }
+			remove { if (_getNextTartarSource == value) _getNextTartarSource = null; }
+		}
+		private Func<EntryPoint.TrimmedEventSet> _getNextTartarSource;
+
+		public TartarTacticsOrganizer(bool tartarAllowReuse) {
+			TartarAllowReuse = tartarAllowReuse;
 		}
 	}
 
@@ -9889,6 +10002,9 @@ namespace Otomad.VegasScripts.OtomadHelper.V4 {
 		bool ICollection.IsSynchronized { get { return ((ICollection)list).IsSynchronized; } }
 	}
 
+	/// <summary>
+	/// 音高曲线及音频特征分析的静态类。
+	/// </summary>
 	public static class PitchDetector {
 		// 完整音频音高曲线缓存（键为文件路径）
 		private static readonly Dictionary<string, Tuple<double[], double[]>> _fullPitchCurveCache = new Dictionary<string, Tuple<double[], double[]>>();
@@ -10418,8 +10534,17 @@ namespace Otomad.VegasScripts.OtomadHelper.V4 {
 			}
 		}
 
+		/// <summary>
+		/// 由 <see cref="Analyze" /> 分析音频得出音频所有的音高平直区域与鼓声区域。
+		/// </summary>
 		public class AnalysisResult {
+			/// <summary>
+			/// 音高平直区域。
+			/// </summary>
 			public List<PitchRegion> PitchRegions { get; set; }
+			/// <summary>
+			/// 鼓声区域。
+			/// </summary>
 			public DrumCandidates DrumCandidates { get; set; }
 
 			public AnalysisResult() {
@@ -34332,7 +34457,6 @@ namespace Otomad.VegasScripts.OtomadHelper.V4 {
 			this.ShupelunkerRadio.TabStop = true;
 			this.ShupelunkerRadio.Text = "原音系战法";
 			this.ShupelunkerRadio.UseVisualStyleBackColor = true;
-			this.ShupelunkerRadio.CheckedChanged += new System.EventHandler(this.TartarRadio_CheckedChanged);
 			//
 			// TartarRadio
 			//
@@ -34343,7 +34467,6 @@ namespace Otomad.VegasScripts.OtomadHelper.V4 {
 			this.TartarRadio.TabIndex = 3;
 			this.TartarRadio.Text = "鞑靼战法";
 			this.TartarRadio.UseVisualStyleBackColor = true;
-			this.TartarRadio.CheckedChanged += new System.EventHandler(this.TartarRadio_CheckedChanged);
 			//
 			// ShupelunkerUnallocatedPanel
 			//
@@ -48211,8 +48334,8 @@ namespace Otomad.VegasScripts.OtomadHelper.V4 {
 			MatchCutRepeatPanel.Enabled = !MatchCutSustainCheck.Checked;
 			if (MatchCutSustainCheck.Checked) MatchCutRepeatBox.Value = 1;
 			LinearMapReuseCheck.Status = MultisourceCombPicker == MultisourceCombMode.MYSTERY_BOX ? RememberedCheckBox.StatusType.True : RememberedCheckBox.StatusType.Unlocked;
-			TartarReuseCheck.Status = TartarRadio.Checked ? RememberedCheckBox.StatusType.Unlocked : RememberedCheckBox.StatusType.True;
-			ShupelunkerUnallocatedPanel.Enabled = ShupelunkerOffsetPanel.Enabled = ShupelunkerRadio.Checked;
+			TartarReuseCheck.Status = TartarRadio.Checked && MultisourceCombPicker != MultisourceCombMode.MYSTERY_BOX ? RememberedCheckBox.StatusType.Unlocked : RememberedCheckBox.StatusType.True;
+			ShupelunkerUnallocatedPanel.Enabled = ShupelunkerOffsetPanel.Enabled = !TartarRadio.Checked;
 			MatchCutOrderPanel.Enabled = !(MultisourceCombOrganizer == MultisourceCombMode.SHUPELUNKER && ShupelunkerRadio.Checked);
 			/*MultiSourceConfigSelectedAsFirstCheck.Visible =*/ MultiSourceConfigSplitterWrapper.Visible = MultiSourceCombOrganizerTabs.Visible =
 				MultisourceCombPicker != MultisourceCombMode.OFF; // 注意不能改变这里对Visible赋值的等号先后顺序，否则会导致最终控件呈现的顺序错误。
@@ -48432,11 +48555,6 @@ namespace Otomad.VegasScripts.OtomadHelper.V4 {
 		private void UpdateAudioAutoBasePitchCheckEnabled() {
 			AudioAutoBasePitchCheck.Status = EnhanceSelectCheck.Checked ? RememberedCheckBox.StatusType.True : RememberedCheckBox.StatusType.Unlocked;
 			if (AudioAutoBasePitchCheck.Status == RememberedCheckBox.StatusType.Unlocked) AudioAutoBasePitchCheck.Enabled = AudioMainKeyCombo.Enabled;
-		}
-
-		private void TartarRadio_CheckedChanged(object sender, EventArgs e) {
-			ShupelunkerUnallocatedPanel.Enabled = ShupelunkerOffsetPanel.Enabled = !TartarRadio.Checked;
-			TartarReuseCheck.Status = TartarRadio.Checked ? RememberedCheckBox.StatusType.Unlocked : RememberedCheckBox.StatusType.True;
 		}
 
 		private void PitchOffsetCombo_Leave(object sender, EventArgs e) {

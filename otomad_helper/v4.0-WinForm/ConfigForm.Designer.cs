@@ -2247,7 +2247,6 @@ namespace Otomad.VegasScripts.OtomadHelper.V4 {
 			this.ShupelunkerRadio.TabStop = true;
 			this.ShupelunkerRadio.Text = "原音系战法";
 			this.ShupelunkerRadio.UseVisualStyleBackColor = true;
-			this.ShupelunkerRadio.CheckedChanged += new System.EventHandler(this.TartarRadio_CheckedChanged);
 			//
 			// TartarRadio
 			//
@@ -2258,7 +2257,6 @@ namespace Otomad.VegasScripts.OtomadHelper.V4 {
 			this.TartarRadio.TabIndex = 3;
 			this.TartarRadio.Text = "鞑靼战法";
 			this.TartarRadio.UseVisualStyleBackColor = true;
-			this.TartarRadio.CheckedChanged += new System.EventHandler(this.TartarRadio_CheckedChanged);
 			//
 			// ShupelunkerUnallocatedPanel
 			//
