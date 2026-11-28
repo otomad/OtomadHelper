@@ -2618,11 +2618,14 @@ namespace Otomad.VegasScripts.OtomadHelper.V4 {
 
 		public static double? GetPitchFromAffix(TrackEvent trackEvent, AffixAsPitch affix) {
 			if (affix == AffixAsPitch.OFF) return null;
-			const string pattern = @"([A-G][#b]?)(10|\d)";
+			const string pattern = @"([A-G][#b]?)(-?\d+)";
 			Regex re = new Regex(affix == AffixAsPitch.PREFIX ? "^" + pattern : pattern + "$", RegexOptions.IgnoreCase);
 			GroupCollection groups = re.Match(trackEvent.ActiveTake.Name.Replace('♯', '#').Replace('♭', 'b')).Groups;
 			if (groups.Count != 3) return null;
 			string noteName = groups[1].Value, octave = groups[2].Value;
+			// 检查 octave 是否远小于或远大于音高所能表示的范围，甚至溢出 int 上下限。
+			int octave_int;
+			if (!int.TryParse(octave, out octave_int) || octave_int < -10 || octave_int > 21) return null;
 			return PitchMap(noteName, octave);
 		}
 
@@ -5234,6 +5237,19 @@ namespace Otomad.VegasScripts.OtomadHelper.V4 {
 		/// </summary>
 		public static bool isAuthentic(this NoteOnEvent noteOnEvent) {
 			return noteOnEvent != null && noteOnEvent.OffEvent != null && noteOnEvent.Velocity != 0;
+		}
+
+		/// <summary>
+		/// 从 <see cref="HashSet{T}" /> 对象中移除指定集合中的所有元素，并返回一个新的 <see cref="HashSet{T}" /> 对象。
+		/// </summary>
+		/// <remarks>
+		/// 相比于 <see cref="HashSet{T}.ExceptWith" />，该方法不会就地修改原始 <see cref="HashSet{T}" /> 对象。
+		/// </remarks>
+		/// <param name="setB">要从 <see cref="HashSet{T}" /> 对象中移除的项的集合。</param>
+		public static HashSet<T> ToExceptedWith<T>(this HashSet<T> one, IEnumerable<T> other) {
+			HashSet<T> result = new HashSet<T>(one);
+			result.ExceptWith(other);
+			return result;
 		}
 	}
 
@@ -8706,9 +8722,9 @@ namespace Otomad.VegasScripts.OtomadHelper.V4 {
 		}
 	}
 
-	public class ShupelunkerTartarTacticsOrganizer : IReadOnlyDictionary<int, EntryPoint.EventSet> {
-		private Dictionary<int, EntryPoint.EventSet> dict = new Dictionary<int, EntryPoint.EventSet>();
-		private int minKey = 0, maxKey = 0;
+	public class ShupelunkerTartarTacticsOrganizer : IReadOnlyDictionary<int, EntryPoint.EventSet>, IReadOnlyList<EntryPoint.EventSet> {
+		private readonly Dictionary<int, EntryPoint.EventSet> dict = new Dictionary<int, EntryPoint.EventSet>();
+		private int minKey = int.MaxValue, maxKey = int.MinValue;
 
 		public bool ContainsKey(int key) { return dict.ContainsKey(key) && dict[key] != null; }
 		public bool TryGetValue(int key, out EntryPoint.EventSet value) { return dict.TryGetValue(key, out value); }
@@ -8716,6 +8732,8 @@ namespace Otomad.VegasScripts.OtomadHelper.V4 {
 		public IEnumerable<EntryPoint.EventSet> Values { get { return dict.Values; } }
 		public IEnumerator<KeyValuePair<int, EntryPoint.EventSet>> GetEnumerator() { return dict.GetEnumerator(); }
 		IEnumerator IEnumerable.GetEnumerator() { return dict.GetEnumerator(); }
+		IEnumerator<EntryPoint.EventSet> IEnumerable<EntryPoint.EventSet>.GetEnumerator() { return AllKeys.Select(key => this[key]).GetEnumerator(); }
+		int IReadOnlyCollection<EntryPoint.EventSet>.Count { get { return STANDARD_SIZE; } }
 
 		/// <inheritdoc />
 		/// <remarks>当读取到不存在的键时会返回 <see langword="null" />，而不是去报错。</remarks>
@@ -8727,10 +8745,11 @@ namespace Otomad.VegasScripts.OtomadHelper.V4 {
 			private set {
 				if (value != null) dict[key] = value;
 				else dict.Remove(key);
-				UpdateMinMaxKey();
+				if (!SuspendUpdatingMinMaxKey) UpdateMinMaxKey();
 			}
 		}
 
+		// 该 Count 属性实现了 int IReadOnlyCollection<KeyValuePair<int, EntryPoint.EventSet>>.Count，而不是 int IReadOnlyCollection<EntryPoint.EventSet>.Count
 		public int Count {
 			get {
 				int expectedCount = dict.Values.OfType<EntryPoint.EventSet>().Count();
@@ -8739,22 +8758,26 @@ namespace Otomad.VegasScripts.OtomadHelper.V4 {
 			}
 		}
 
-		private EntryPoint.EventSets Sources;
+		public bool isEmpty { get { return Count == 0; } }
 
+		private readonly EntryPoint.EventSets Sources;
+
+		/// <summary>是否是鞑靼战法而非原音系战法？</summary>
 		public bool IsTartar { get; private set; }
 		public AffixAsPitch AffixAsPitch { get; private set; }
 		public bool AutoBasePitch { get; private set; }
 
-		private bool ShupelunkerUnallocatedOctaves;
-		private bool ShupelunkerUnallocatedFillUp;
-		private bool ShupelunkerUnallocatedFillDown;
-		private bool ShupelunkerUnallocatedDefault;
-		private bool TartarAllowReuse;
+		private readonly bool ShupelunkerUnallocatedOctaves;
+		private readonly bool ShupelunkerUnallocatedFillUp;
+		private readonly bool ShupelunkerUnallocatedFillDown;
+		private readonly bool ShupelunkerUnallocatedDefault;
+		private readonly bool TartarAllowReuse;
 
 		public ShupelunkerTartarTacticsOrganizer(
 			EntryPoint.EventSets sources, bool isTartar, AffixAsPitch affixAsPitch, bool autoBasePitch,
 			bool shupelunkerUnallocatedOctaves, bool shupelunkerUnallocatedFillUp, bool shupelunkerUnallocatedFillDown, bool shupelunkerUnallocatedDefault, bool tartarAllowReuse
 		) {
+			Sources = sources;
 			IsTartar = isTartar;
 			AffixAsPitch = affixAsPitch;
 			AutoBasePitch = autoBasePitch;
@@ -8775,9 +8798,23 @@ namespace Otomad.VegasScripts.OtomadHelper.V4 {
 			if (!isTartar) InitSourceMapByShupelunker();
 		}
 
+		private const int STANDARD_SIZE = 0x80;
+		private static readonly IEnumerable<int> AllKeys = Enumerable.Range(0, STANDARD_SIZE);
+
+		/// <summary>是否 MIDI 中能表示的所有音高键全部都安排有素材了？</summary>
+		public bool IsFulFilled { get { return AllKeys.All(ContainsKey); } }
+
+		private bool suspendUpdatingMinMaxKey = false;
+		private bool SuspendUpdatingMinMaxKey {
+			get { return suspendUpdatingMinMaxKey; }
+			set { suspendUpdatingMinMaxKey = value; if (!value) UpdateMinMaxKey(); }
+		}
+
 		private void UpdateMinMaxKey() {
-			if (Count == 0) minKey = maxKey = 0;
-			else {
+			if (Count == 0) {
+				minKey = int.MaxValue;
+				maxKey = int.MinValue;
+			} else {
 				minKey = Keys.Min();
 				maxKey = Keys.Max();
 			}
@@ -8794,13 +8831,12 @@ namespace Otomad.VegasScripts.OtomadHelper.V4 {
 		}
 
 		private static double GetSourceLength(EntryPoint.EventSet source) {
-			return Math.Max(
-				source.audioEvent != null ? source.audioEvent.Length.ToMilliseconds() : 0,
-				source.videoEvent != null ? source.videoEvent.Length.ToMilliseconds() : 0
-			);
+			return Math.Max(source.audioLength, source.videoLength);
 		}
 
 		private void InitSourceMapByShupelunker() {
+			if (IsTartar) return;
+			HashSet<EntryPoint.EventSet> allAvailableSources = new HashSet<EntryPoint.EventSet>(), usedSources = null, duplicateKeySources = null;
 			foreach (EntryPoint.EventSet source in Sources) {
 				double? pitchOrNull = source.KnownPitch;
 				if (pitchOrNull == null && AffixAsPitch != AffixAsPitch.OFF)
@@ -8808,14 +8844,20 @@ namespace Otomad.VegasScripts.OtomadHelper.V4 {
 				if (pitchOrNull == null && AutoBasePitch)
 					pitchOrNull = source.GetAutoBasePitch(0);
 				if (pitchOrNull == null) continue; // 依然不知道音高，此时视为废片。
+				allAvailableSources.Add(source);
 				source.KnownPitch = pitchOrNull;
-				int pitch = Math.Round(pitchOrNull.Value, 0, MidpointRounding.AwayFromZero);
+				int pitch = (int)Math.Round(pitchOrNull.Value, 0, MidpointRounding.AwayFromZero);
 				if (!ContainsKey(pitch) || GetSourceLength(source) > GetSourceLength(dict[pitch]))
 					dict[pitch] = source;
 			}
-			const int UPPER = 127;
-			if (ShupelunkerUnallocatedOctaves) {
-				for (int i = 0; i <= UPPER; i++) {
+			if (isEmpty) return;
+			if (ShupelunkerUnallocatedDefault) {
+				usedSources = new HashSet<EntryPoint.EventSet>(Values);
+				duplicateKeySources = allAvailableSources.ToExceptedWith(usedSources);
+			}
+			if (!IsFulFilled && ShupelunkerUnallocatedOctaves) {
+				SuspendUpdatingMinMaxKey = true;
+				foreach (int i in AllKeys) {
 					if (ContainsKey(i)) continue;
 					foreach (int j in GetAlternatingEnumerable(i)) {
 						if (ContainsKey(j)) {
@@ -8824,11 +8866,32 @@ namespace Otomad.VegasScripts.OtomadHelper.V4 {
 						}
 					}
 				}
+				SuspendUpdatingMinMaxKey = false;
+			}
+			if (!IsFulFilled && (ShupelunkerUnallocatedFillUp || ShupelunkerUnallocatedFillDown)) {
+				SuspendUpdatingMinMaxKey = true;
+				FillUpDownMissing();
+				SuspendUpdatingMinMaxKey = false;
+			}
+			if (!IsFulFilled && ShupelunkerUnallocatedDefault) {
+				SuspendUpdatingMinMaxKey = true;
+				FillUpDownMissing();
+				SuspendUpdatingMinMaxKey = false;
+			}
+			if (!IsFulFilled && ShupelunkerUnallocatedDefault && (duplicateKeySources.Any() || usedSources.Any())) {
+				SuspendUpdatingMinMaxKey = true;
+				// .NET 6+ 以下版本不支持 `MaxBy` Linq 扩展方法。
+				EntryPoint.EventSet defaultSource = (duplicateKeySources.Any() ? duplicateKeySources : usedSources)
+					.Aggregate((max, current) => GetSourceLength(current) > GetSourceLength(max) ? current : max);
+				foreach (int i in AllKeys)
+					if (!ContainsKey(i))
+						this[i] = defaultSource;
+				SuspendUpdatingMinMaxKey = false;
 			}
 		}
 
 		/// <summary>
-		/// 以初始值为中心，按 12 的倍数向左右交替生成在 [minKey, maxKey] 范围内的整数序列。
+		/// 以初始值为中心，按 12 的倍数向左右交替生成在 [<see cref="minKey" />, <see cref="maxKey" />] 范围内的整数序列。
 		/// </summary>
 		/// <param name="value">初始值。</param>
 		/// <returns>符合条件的整数序列。</returns>
@@ -8856,6 +8919,92 @@ namespace Otomad.VegasScripts.OtomadHelper.V4 {
 				if (offset > int.MaxValue - STEP) yield break;
 
 				offset += STEP;
+			}
+		}
+
+		public void FillUpDownMissing() {
+			bool fillUp = ShupelunkerUnallocatedFillUp, fillDown = ShupelunkerUnallocatedFillDown;
+
+			// 兩個參數同時為 false 時什麼也不做
+			if (!fillUp && !fillDown) return;
+
+			// 快速檢查：如果非 null 總數已經 >= 128，且minKey/maxKey檢查或逐一檢查無空缺，可提早結束
+			// 1. 尋找左側外部基準值 (若 index 0 為 null，往負數方向尋找最近的非 null 值)
+			EntryPoint.EventSet leftVal = null;
+			if (this[0] == null && Count > 0 && minKey < 0) {
+				// 從 -1 往下找，或是從 minKey 往上找；為了找「最近」的鍵，從 -1 往下找最快
+				for (int k = -1; k >= minKey; k--) {
+					EntryPoint.EventSet val = this[k];
+					if (val != null) {
+						leftVal = val;
+						break;
+					}
+				}
+			}
+
+			int i = 0;
+			while (i < STANDARD_SIZE) {
+				EntryPoint.EventSet current = this[i];
+				if (current != null) {
+					// 更新最新的左側基準值，繼續往前
+					leftVal = current;
+					i++;
+					continue;
+				}
+
+				// 發現連續 null 區間的起點
+				int gapStart = i;
+				while (i < STANDARD_SIZE && this[i] == null) i++;
+				int gapEnd = i - 1; // 連續 null 區間的終點 (包含)
+
+				// 尋找右側基準值
+				EntryPoint.EventSet rightVal = null;
+				if (i < STANDARD_SIZE) {
+					// 區間在 127 之前結束，下一個元素 i 就是右側基準值
+					rightVal = this[i];
+				} else if (Count > 0 && maxKey >= STANDARD_SIZE) {
+					// 區間一路延伸到 127 都是 null，往 >= 128 尋找最近的非 null 值
+					for (int k = STANDARD_SIZE; k <= maxKey; k++) {
+						EntryPoint.EventSet val = this[k];
+						if (val != null) {
+							rightVal = val;
+							break;
+						}
+					}
+				}
+
+				// 根據左右基準值與參數決定填補策略
+				if (leftVal == null && rightVal == null) {
+					// 整個集合完全沒有任何非 null 元素，無法填補
+					return;
+				} else if (leftVal == null) {
+					// 左端點空白（且負數鍵也無值）：強制由右側鄰近值向下填補
+					for (int k = gapStart; k <= gapEnd; k++) {
+						this[k] = rightVal;
+					}
+				} else if (rightVal == null) {
+					// 右端點空白（且 >= 128 鍵也無值）：強制由左側鄰近值向上填補
+					for (int k = gapStart; k <= gapEnd; k++) {
+						this[k] = leftVal;
+					}
+				} else {
+					// 左右兩側皆有有效基準值（包含來自負數鍵或 >= 128 鍵的基準值）
+					if (fillUp && fillDown) {
+						int len = gapEnd - gapStart + 1;
+						int mid = gapStart + (len - 1) / 2; // 奇數長度時，中間鍵歸 leftVal (fillUp 優先)
+
+						for (int k = gapStart; k <= mid; k++)
+							this[k] = leftVal;
+						for (int k = mid + 1; k <= gapEnd; k++)
+							this[k] = rightVal;
+					} else if (fillUp) {
+						for (int k = gapStart; k <= gapEnd; k++)
+							this[k] = leftVal;
+					} else { // fillDown
+						for (int k = gapStart; k <= gapEnd; k++)
+							this[k] = rightVal;
+					}
+				}
 			}
 		}
 	}
