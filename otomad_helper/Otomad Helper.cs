@@ -6155,7 +6155,7 @@ namespace Otomad.VegasScripts.OtomadHelper.V4 {
 		/// <param name="pitch">给定的音高值。</param>
 		/// <returns>给定的音高值是否与上一次音高值相等。</returns>
 		public bool EqualsLastPitch(object pitch) {
-			isPitchHold = lastPitch.Equals(pitch);
+			isPitchHold = lastPitch == null ? pitch == null : lastPitch.Equals(pitch);
 			lastPitch = pitch;
 			if (IsPitchHoldEffects || IsPitchNotHoldEffects) PitchHoldNext(IsPitchHoldEffects);
 			return isPitchHold;
