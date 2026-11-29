@@ -194,7 +194,7 @@ namespace Otomad.VegasScripts.OtomadHelper.V4 {
 		/**<summary>鼓组调音</summary>*/ private bool AConfigDrumKitsTuning { get { return configForm.AudioTuningDrumKitsChannel == TuningDrumKitsChannel.TUNING; } }
 		/**<summary>鼓组不调</summary>*/ private bool AConfigDrumKitsNoTuning { get { return configForm.AudioTuningDrumKitsChannel == TuningDrumKitsChannel.NO_TUNING; } }
 		/**<summary>鼓组静音</summary>*/ private bool AConfigDrumKitsMute { get { return configForm.AudioTuningDrumKitsChannel == TuningDrumKitsChannel.MUTE; } }
-		/**<summary>鼓组强化</summary>*/ private bool AConfigDrumKitsEnhanceSelect { get { return configForm.AudioTuningDrumKitsChannel == TuningDrumKitsChannel.ENHANCE_SELECT_ONLY; } }
+		/**<summary>鼓组预定</summary>*/ private bool AConfigDrumKitsDefault { get { return configForm.AudioTuningDrumKitsChannel == TuningDrumKitsChannel.DEFAULT; } }
 		/**<summary>整体偏移</summary>*/ private int AConfigOverallShift { get { return ParsePitchOffset(configForm.AudioOverallShiftCombo.Text); } }
 		#if VER_GEQ_16
 		/**<summary>弹性属性</summary>*/ private ElastiqueStretchAttributes? AConfigElastiqueAttr { get { return AConfigMethod == AudioTuningMethod.ELASTIQUE ?
@@ -269,11 +269,11 @@ namespace Otomad.VegasScripts.OtomadHelper.V4 {
 		/**<summary>启　　用</summary>*/ private bool CombConfigOn { get { return CombConfigMysteryBoxPicker || CombConfigSyncopatorPicker; } }
 		/**<summary>选区靠前</summary>*/ private bool CombConfigSelectedAsFirst { get { return CombConfigOn && configForm.MultiSourceConfigSelectedAsFirstCheck.Checked; } }
 		#region 素材盲盒
-		/**<summary>挑　　取</summary>*/ private bool CombConfigMysteryBoxPicker { get { return configForm.MysteryBoxTab.IsSelected(); } }
+		/**<summary>挑　　取</summary>*/ private bool CombConfigMysteryBoxPicker { get { return configForm.MultisourceCombPicker == MultisourceCombMode.MYSTERY_BOX; } }
 		/**<summary>强化选择</summary>*/ private bool CombConfigEnhanceSelect { get { return CombConfigMysteryBoxPicker && configForm.EnhanceSelectCheck.Checked; } }
 		/**<summary>润浴战法</summary>*/ private bool CombConfigMysteryBoxLotionBath { get { return CombConfigMysteryBoxPicker && configForm.LuckyDipLotionBathCheck.Checked; } }
 		/**<summary>间　　隔</summary>*/ private int? CombConfigMysteryBoxLotionBathInterval { get { return (!CombConfigMysteryBoxPicker || !CombConfigMysteryBoxLotionBath) ? null : (int?)configForm.LuckyDipLotionBathIntervalBox.Value; } }
-		/**<summary>启　　用</summary>*/ private bool CombConfigMysteryBox { get { return CombConfigOn && configForm.LuckyDipTab.IsSelected(); } }
+		/**<summary>启　　用</summary>*/ private bool CombConfigMysteryBox { get { return CombConfigOn && configForm.MultisourceCombOrganizer == MultisourceCombMode.MYSTERY_BOX; } }
 		/**<summary>音轨差异</summary>*/ private bool CombConfigMysteryBoxTrack { get { return CombConfigMysteryBox && configForm.LuckyDipTrackCheck.Checked; } }
 		/**<summary>小节或拍</summary>*/ private bool CombConfigMysteryBoxBarOrBeat { get { return CombConfigMysteryBox && configForm.LuckyDipBarOrBeatCheck.Checked; } }
 		/**<summary>周　　期</summary>*/ private BarOrBeat CombConfigMysteryBoxBarOrBeatPeriod { get { return new BarOrBeat(configForm.LuckyDipBarOrBeatPeriodBox.Value, configForm.LuckyDipBarOrBeatPeriodUnitCombo.SelectedIndex); } }
@@ -281,10 +281,10 @@ namespace Otomad.VegasScripts.OtomadHelper.V4 {
 		/**<summary>标　　记</summary>*/ private bool CombConfigMysteryBoxMarker { get { return CombConfigMysteryBox && configForm.LuckyDipMarkerCheck.Checked; } }
 		#endregion
 		#region 踩　　点
-		/**<summary>挑　　取</summary>*/ private bool CombConfigSyncopatorPicker { get { return configForm.SyncopatorTab.IsSelected(); } }
+		/**<summary>挑　　取</summary>*/ private bool CombConfigSyncopatorPicker { get { return configForm.MultisourceCombPicker == MultisourceCombMode.SYNCOPATOR; } }
 		/**<summary>次　　序</summary>*/ private SyncopatorOrder CombConfigSyncopatorOrder { get { return configForm.MatchCutOrder; } }
 		/**<summary>词缀音高</summary>*/ private AffixAsPitch CombConfigSyncopatorAffixAsPitch { get { return configForm.AffixAsPitch; } }
-		/**<summary>启　　用</summary>*/ private bool CombConfigSyncopator { get { return CombConfigOn && configForm.MatchCutTab.IsSelected(); } }
+		/**<summary>启　　用</summary>*/ private bool CombConfigSyncopator { get { return CombConfigOn && configForm.MultisourceCombOrganizer == MultisourceCombMode.SYNCOPATOR; } }
 		/**<summary>单个重复</summary>*/ private int CombConfigSyncopatorRepeatOneCount { get { return (int)configForm.MatchCutRepeatBox.Value; } }
 		/**<summary>总共重复</summary>*/ private int CombConfigSyncopatorRepeatRoundCount { get { return (int)configForm.MatchCutRepeatRoundBox.Value; } }
 		/**<summary>轮次效果</summary>*/ private bool CombConfigSyncopatorApplyEffectsByRound { get { return CombConfigSyncopator && configForm.MatchCutApplyEffectsByRoundCheck.Checked; } }
@@ -293,20 +293,22 @@ namespace Otomad.VegasScripts.OtomadHelper.V4 {
 		/**<summary>缓存容量</summary>*/ private int CombConfigSyncopatorSustainCacheCapacity { get { return (int)configForm.MatchCutSustainCacheCapacityBox.Value; } }
 		#endregion
 		#region 素材乐团
-		/**<summary>启　　用</summary>*/ private bool CombConfigOrchestra { get { return CombConfigOn && configForm.LinearMapTab.IsSelected(); } }
+		/**<summary>启　　用</summary>*/ private bool CombConfigOrchestra { get { return CombConfigOn && configForm.MultisourceCombOrganizer == MultisourceCombMode.ORCHESTRA; } }
 		/**<summary>允许重用</summary>*/ private bool CombConfigOrchestraAllowReuse { get { return configForm.LinearMapReuseCheck.Checked || CombConfigMysteryBoxPicker; } }
 		#endregion
-		#region 原音系战法/鞑靼战法
-		/**<summary>启　　用</summary>*/ private bool CombConfigShupelunkerTartar { get { return CombConfigOn && configForm.ShupelunkerTab.IsSelected(); } }
-		/**<summary>原音系法</summary>*/ private bool CombConfigShupelunker { get { return CombConfigShupelunkerTartar && !configForm.TartarRadio.Checked; } }
-		/**<summary>鞑靼战法</summary>*/ private bool CombConfigTartar { get { return CombConfigShupelunkerTartar && configForm.TartarRadio.Checked; } }
-		/**<summary>八　　度</summary>*/ private bool CombConfigShupelunkerUnallocatedOctaves { get { return CombConfigShupelunkerTartar && configForm.ShupelunkerUnallocatedOctavesCheck.Checked; } }
-		/**<summary>向上填充</summary>*/ private bool CombConfigShupelunkerUnallocatedFillUp { get { return CombConfigShupelunkerTartar && configForm.ShupelunkerUnallocatedFillUpCheck.Checked; } }
-		/**<summary>向下填充</summary>*/ private bool CombConfigShupelunkerUnallocatedFillDown { get { return CombConfigShupelunkerTartar && configForm.ShupelunkerUnallocatedFillDownCheck.Checked; } }
-		/**<summary>缺省兜底</summary>*/ private bool CombConfigShupelunkerUnallocatedDefault { get { return CombConfigShupelunkerTartar && configForm.ShupelunkerUnallocatedDefaultCheck.Checked; } }
+		#region 原音系战法
+		/**<summary>原音系法</summary>*/ private bool CombConfigShupelunker { get { return CombConfigOn && configForm.MultisourceCombOrganizer == MultisourceCombMode.SHUPELUNKER; } }
+		/**<summary>八　　度</summary>*/ private bool CombConfigShupelunkerUnallocatedOctaves { get { return CombConfigShupelunker && configForm.ShupelunkerUnallocatedOctavesCheck.Checked; } }
+		/**<summary>向上填充</summary>*/ private bool CombConfigShupelunkerUnallocatedFillUp { get { return CombConfigShupelunker && configForm.ShupelunkerUnallocatedFillUpCheck.Checked; } }
+		/**<summary>向下填充</summary>*/ private bool CombConfigShupelunkerUnallocatedFillDown { get { return CombConfigShupelunker && configForm.ShupelunkerUnallocatedFillDownCheck.Checked; } }
+		/**<summary>缺省兜底</summary>*/ private bool CombConfigShupelunkerUnallocatedDefault { get { return CombConfigShupelunker && configForm.ShupelunkerUnallocatedDefaultCheck.Checked; } }
 		/**<summary>偏　　移</summary>*/ private int CombConfigShupelunkerOffset { get { return ParsePitchOffset(configForm.ShupelunkerOffsetCombo.Text); } }
-		/**<summary>独占轨道</summary>*/ private bool CombConfigShupelunkerExclusiveTrack { get { return CombConfigShupelunkerTartar && configForm.ShupelunkerExclusiveTrackCheck.Checked; } }
+		/**<summary>独占轨道</summary>*/ private bool CombConfigShupelunkerExclusiveTrack { get { return CombConfigShupelunker && configForm.ShupelunkerExclusiveTrackCheck.Checked; } }
+		#endregion
+		#region 鞑靼战法
+		/**<summary>鞑靼战法</summary>*/ private bool CombConfigTartar { get { return CombConfigOn && configForm.MultisourceCombOrganizer == MultisourceCombMode.TARTAR; } }
 		/**<summary>允许重用</summary>*/ private bool CombConfigTartarAllowReuse { get { return configForm.TartarReuseCheck.Checked; } }
+		/**<summary>独占轨道</summary>*/ private bool CombConfigTartarExclusiveTrack { get { return CombConfigTartar && configForm.TartarExclusiveTrackCheck.Checked; } }
 		#endregion
 		#endregion
 
@@ -1872,11 +1874,10 @@ namespace Otomad.VegasScripts.OtomadHelper.V4 {
 							EventSet source = Randoms.SourceRandomSelector.GetRandomInPool(eventSets, tartarIndex, ref tartarRound, baseShuffledSeed);
 							return CombConfigTartarAllowReuse || tartarRound == 0 ? new TrimmedEventSet(source) : null;
 						}
-					} else if (!isFirstGeneratedTrack) { // 素材盲盒
+					} else { // 素材盲盒
 						NextMysteryBoxSource(tartarIndex);
 						return new TrimmedEventSet(activeSource, sourceStartTime, sourceEndTime);
-					} else // Plan B
-						return null;
+					}
 				};
 			#endregion
 
@@ -1919,9 +1920,13 @@ namespace Otomad.VegasScripts.OtomadHelper.V4 {
 				bool isHarmonicInChords = prevNoteOnEvent != null && noteOnEvent.AbsoluteTime == prevNoteOnEvent.AbsoluteTime;
 				if (!isHarmonicInChords) currentUpperNoteNumber = noteOnEvent.NoteNumber;
 				bool isDrumKit = noteEvent.Channel == 10;
-				bool directlyChangeActiveSource = CombConfigEnhanceSelect && isDrumKit || CombConfigShupelunkerTartar;
+				bool directlyChangeActiveSource = CombConfigEnhanceSelect && isDrumKit || CombConfigShupelunker || CombConfigTartar;
 				PitchDetector.DrumSound curDrumSound = PitchDetector.GetDrumSoundFromMidiNumber(noteOnEvent);
 				PvVisualEffect.LastPitchAllowedValue? activeShupelunkerTartarSource = null; // 仅原音系/鞑靼下有用，用于给视觉效果判断音高是否相等。该类型可能是 EventSet 或 TrimmedEventSet 两者之一，仅需判断引用是否相等即可，无需类型转换。
+				int pitch = noteEvent.NoteNumber; // 原始音符音高，不含偏移量。
+				int pitchWithOverallShift = pitch + AConfigOverallShift; // 音频整体偏移量。
+				int pitchWithSheetShift = pitchWithOverallShift + SheetConfigShift; // 五线谱音符偏移量。
+				int velocity = noteEvent.Velocity;
 
 				if (!directlyChangeActiveSource) {
 					#region 素材盲盒
@@ -1998,7 +2003,7 @@ namespace Otomad.VegasScripts.OtomadHelper.V4 {
 
 					#region 原音系战法
 					else if (CombConfigShupelunker && shupelunkerMap != null) {
-						EventSet nextSource = shupelunkerMap[noteEvent.NoteNumber];
+						EventSet nextSource = shupelunkerMap[pitchWithOverallShift];
 						if (nextSource == null) continue;
 						else activeShupelunkerTartarSource = activeSource = nextSource;
 					}
@@ -2006,7 +2011,7 @@ namespace Otomad.VegasScripts.OtomadHelper.V4 {
 
 					#region 鞑靼战法
 					else if (CombConfigTartar && tartarMap != null) {
-						TrimmedEventSet nextSource = tartarMap[noteEvent.NoteNumber];
+						TrimmedEventSet nextSource = tartarMap[pitchWithOverallShift];
 						if (nextSource == null) continue;
 						else {
 							activeShupelunkerTartarSource = nextSource;
@@ -2024,9 +2029,6 @@ namespace Otomad.VegasScripts.OtomadHelper.V4 {
 				double? staffVisualizedDuration = null; // 编译器很笨，不知道计算逻辑路径而强制要求初始化值，即便完全不会被用到。
 				MidiEventActualTime midiEventActualTime = MidiEventActualTime.GetActualTime(noteOnEvent, MidiUseVariableMidiBpm, bpmIntegrator, midi);
 				midiEventActualTime.Assign(out startTime, out duration);
-				int pitch = noteEvent.NoteNumber;
-				int _pitch = pitch + SheetConfigShift; // 五线谱音符偏移量。
-				int velocity = noteEvent.Velocity;
 				if (RestrictLengthMode == ConstrainLengthModeType.FIXED_LENGTH) duration = RestrictLengthValue;
 				else if (RestrictLengthMode == ConstrainLengthModeType.MAX_LENGTH) duration = Math.Min(duration, RestrictLengthValue);
 
@@ -2116,7 +2118,7 @@ namespace Otomad.VegasScripts.OtomadHelper.V4 {
 					double audioLength = activeSource.audioLength, videoLength = activeSource.videoLength;
 					#region 生成音频事件
 					if (AConfig) {
-						if ((AConfigDrumKitsMute || AConfigDrumKitsEnhanceSelect && !CombConfigEnhanceSelect) && isDrumKit) goto endAConfig;
+						if ((AConfigDrumKitsMute || AConfigDrumKitsDefault && !CombConfigEnhanceSelect && !CombConfigTartar) && isDrumKit) goto endAConfig;
 						int indexInAudioTracks;
 						AudioEvent audioEvent = trackHelper.AddEvent(activeSource.audioEvent, Timecode.FromMilliseconds(generateBeginTime + startTime), Timecode.FromMilliseconds(duration), out indexInAudioTracks);
 						if (audioEvent == null) goto endAConfig;
@@ -2176,7 +2178,7 @@ namespace Otomad.VegasScripts.OtomadHelper.V4 {
 
 						bool stillRequireTuningEvenIfEnhanceSelectAndAlsoDrumKit = false;
 						// 强化选择时微调鼓声音频。
-						if (CombConfigEnhanceSelect && isDrumKit) {
+						if (CombConfigEnhanceSelect && isDrumKit && !CombConfigTartar) {
 							double msPerQuarter = midi.MsPerQuarter != 0 ? midi.MsPerQuarter : 6e4 / 120;
 							// Crash 最长用四分音符，OHat 最长用八分音符，其它最长用十六分音符。
 							int divisor = curDrumSound == PitchDetector.DrumSound.Crash ? 1 : curDrumSound == PitchDetector.DrumSound.OHat ? 2 : 4;
@@ -2186,7 +2188,7 @@ namespace Otomad.VegasScripts.OtomadHelper.V4 {
 							if (AConfigSetFadeBy == SetFadeByType.TIMECODE ? AConfigFadeoutTimecode == TimecodeZero : AConfigFadeout == 0)
 								audioEvent.FadeOut.Length = audioEvent.Length;
 							skipLegatoAudioEvents.Add(audioEvent);
-							if (activeSource.DrumCandidate != null && !activeSource.DrumCandidate.IsHighCandidate && activeSource.KnownPitch.HasValue && activeSource.KnownPitch.Value > noteOnEvent.NoteNumber && (AConfigDrumKitsEnhanceSelect || AConfigDrumKitsTuning))
+							if (activeSource.DrumCandidate != null && !activeSource.DrumCandidate.IsHighCandidate && activeSource.KnownPitch.HasValue && activeSource.KnownPitch.Value > noteOnEvent.NoteNumber && (AConfigDrumKitsDefault || AConfigDrumKitsTuning))
 								// 注意：activeSource.KnownPitch.Value 的值可能会为 NaN。
 								stillRequireTuningEvenIfEnhanceSelectAndAlsoDrumKit = true;
 						}
@@ -2198,10 +2200,10 @@ namespace Otomad.VegasScripts.OtomadHelper.V4 {
 						if (basePitchOrNull == null && AConfigAutoBasePitch)
 							basePitchOrNull = activeSource.GetAutoBasePitch(adjustTime ? sourceStartTime : 0, CombConfigMysteryBoxPicker && !CombConfigEnhanceSelect);
 						double basePitch = basePitchOrNull ?? AConfigBasePitch;
-						double pitchDelta = stillRequireTuningEvenIfEnhanceSelectAndAlsoDrumKit ? -12 : pitch - basePitch + AConfigOverallShift;
+						double pitchDelta = stillRequireTuningEvenIfEnhanceSelectAndAlsoDrumKit ? -12 : pitchWithOverallShift - basePitch;
 						bool backToUsePlugin = false;
 					BackToUsePlugin:
-						if (method == AudioTuningMethod.NO_TUNING || (AConfigDrumKitsNoTuning || AConfigDrumKitsEnhanceSelect /*|| CombConfigEnhanceSelect*/) && isDrumKit && !stillRequireTuningEvenIfEnhanceSelectAndAlsoDrumKit) { } // 不调音。
+						if (method == AudioTuningMethod.NO_TUNING || (AConfigDrumKitsNoTuning || AConfigDrumKitsDefault /*|| CombConfigEnhanceSelect*/) && isDrumKit && !stillRequireTuningEvenIfEnhanceSelectAndAlsoDrumKit) { } // 不调音。
 						else if (method == AudioTuningMethod.PITCH_SHIFT || backToUsePlugin) { // 注意：Vegas 版本号 15 及以下仅能使用移调插件调音。
 							if (Plugin.pitchShift == null) { ShowError(new Exceptions.NoPluginPitchShiftException()); return false; }
 							int pitchDelta_int = (int)Math.Round(pitchDelta, MidpointRounding.AwayFromZero);
@@ -2305,7 +2307,7 @@ namespace Otomad.VegasScripts.OtomadHelper.V4 {
 						else if (!anims.TryGetValue(videoTrack, out anim))
 							anims.Add(videoTrack, anim = NewAnim());
 						bool pitchHold = anim.EqualsLastPitch(
-							CombConfigShupelunkerTartar ? activeShupelunkerTartarSource :
+							CombConfigShupelunker || CombConfigTartar ? activeShupelunkerTartarSource :
 							CombConfigSyncopator && CombConfigSyncopatorAccumulateHarmonics ? pitch :
 							currentUpperNoteNumber
 						);
@@ -2387,8 +2389,8 @@ namespace Otomad.VegasScripts.OtomadHelper.V4 {
 									keyFrame.Width = sheetConfigGap * 2 * projWidth / projHeight;
 									keyFrame.Height = sheetConfigGap * 2;
 									keyFrame.PositionX = -projWidth / 2 + sheetConfigPaddingLeft + sheetConfigWidth / barLength * (startQuarters - barStartQuarters);
-									int octave = _pitch / 12;
-									int line = StaffPitchMap[_pitch % 12];
+									int octave = pitchWithSheetShift / 12;
+									int line = StaffPitchMap[pitchWithSheetShift % 12];
 									keyFrame.PositionY = sheetConfigPosition - sheetConfigGap * 3 + (octave - 5) * sheetConfigGap * 3.5 + line * sheetConfigGap * 0.5 + SheetConfigCelf * 12;
 								} else {
 									double sheetConfigWidth = virtualWidth - SheetConfigPaddingLeft - SheetConfigPaddingRight;
@@ -2400,8 +2402,8 @@ namespace Otomad.VegasScripts.OtomadHelper.V4 {
 									if (scaleY != null) scaleY.Value = scale.Value;
 									OFXDouble2DParameter location = picInPic.OFXEffect.FindParameterByName("Location") as OFXDouble2DParameter;
 									double positionX = -virtualWidth / 2 + SheetConfigPaddingLeft + sheetConfigWidth / barLength * (startQuarters - barStartQuarters);
-									int octave = _pitch / 12;
-									int line = StaffPitchMap[_pitch % 12];
+									int octave = pitchWithSheetShift / 12;
+									int line = StaffPitchMap[pitchWithSheetShift % 12];
 									double positionY = SheetConfigPosition - SheetConfigGap * 3 + (octave - 5) * SheetConfigGap * 3.5 + line * SheetConfigGap * 0.5 + SheetConfigCelf * 12;
 									location.Value = new OFXDouble2D { X = positionX / virtualWidth + 0.5, Y = positionY / virtualHeight + 0.5 };
 								}
@@ -2931,7 +2933,7 @@ namespace Otomad.VegasScripts.OtomadHelper.V4 {
 		/// </summary>
 		/// <returns>处理是否成功。如果预设不存在并且脚本自己也无法自动生成预设，才会返回 false。</returns>
 		private bool ExaminePitchShiftPresetsExist() {
-			if (progressForm != null && !progressForm.IsDisposed) progressForm.Info = Lang.str.check_pitch_shift_presets;
+			if (progressForm != null && !progressForm.IsDisposed) progressForm.Info = Lang.str.checkpitchWithSheetShift_shift_presets;
 			if (Plugin.pitchShift == null) {
 				ShowError(new Exceptions.NoPluginPitchShiftException());
 				return false;
@@ -2949,15 +2951,15 @@ namespace Otomad.VegasScripts.OtomadHelper.V4 {
 				return presetOk;
 			});
 			if (checkPresets()) return true;
-			DialogResult result = TaskDialog.ShowWithCommandLinks(Lang.str.no_pitch_shift_presets_title, Lang.str.pitch_shift_plugin, Lang.str.no_pitch_shift_presets, MessageBoxButtons.YesNo, new string[] { Lang.str.yes_to_add_pitch_shift_presets, Lang.str.no_to_add_pitch_shift_presets }, TaskDialogIcon.Error);
+			DialogResult result = TaskDialog.ShowWithCommandLinks(Lang.str.nopitchWithSheetShift_shift_presets_title, Lang.str.pitch_shift_plugin, Lang.str.nopitchWithSheetShift_shift_presets, MessageBoxButtons.YesNo, new string[] { Lang.str.yes_to_addpitchWithSheetShift_shift_presets, Lang.str.no_to_addpitchWithSheetShift_shift_presets }, TaskDialogIcon.Error);
 			if (result == DialogResult.No) {
 				requestRestartScript = true;
 				return false;
 			}
 			LoadPitchShiftPresets();
-			if (checkPresets()) MessageBoxEx.Show(Lang.str.add_pitch_shift_presets_successful, "", MessageBoxButtons.OK, MessageBoxIcon.Information);
+			if (checkPresets()) MessageBoxEx.Show(Lang.str.addpitchWithSheetShift_shift_presets_successful, "", MessageBoxButtons.OK, MessageBoxIcon.Information);
 			else {
-				MessageBoxEx.Show(Lang.str.add_pitch_shift_presets_fail, Lang.str.add_pitch_shift_presets_fail_title, MessageBoxButtons.OK, MessageBoxIcon.Error);
+				MessageBoxEx.Show(Lang.str.addpitchWithSheetShift_shift_presets_fail, Lang.str.addpitchWithSheetShift_shift_presets_fail_title, MessageBoxButtons.OK, MessageBoxIcon.Error);
 				ShowError(new Exceptions.NoPluginPitchShiftException());
 				return false;
 			}
@@ -5711,8 +5713,10 @@ namespace Otomad.VegasScripts.OtomadHelper.V4 {
 		SYNCOPATOR,
 		/// <summary>素材乐团。</summary>
 		ORCHESTRA,
-		/// <summary>原音系战法 / 鞑靼战法。</summary>
+		/// <summary>原音系战法。</summary>
 		SHUPELUNKER,
+		/// <summary>鞑靼战法。</summary>
+		TARTAR,
 		/// <summary>辅音时间。</summary>
 		CONSONANT,
 	}
@@ -5793,8 +5797,8 @@ namespace Otomad.VegasScripts.OtomadHelper.V4 {
 		NO_TUNING,
 		/// <summary>不发声。</summary>
 		MUTE,
-		/// <summary>仅强化选择下发声。</summary>
-		ENHANCE_SELECT_ONLY,
+		/// <summary>仅强化选择和鞑靼战法下发声。</summary>
+		DEFAULT,
 	}
 
 	/// <summary>
@@ -7825,7 +7829,7 @@ namespace Otomad.VegasScripts.OtomadHelper.V4 {
 			/// <param name="audioEvent">音频轨道事件。</param>
 			/// <param name="pitchDelta">移调值。</param>
 			public static void SetPitchSemis_ForVersionsBelow16(AudioEvent audioEvent, int pitchDelta) {
-				if (pitchShift == null) { WarningMissingPlugin(Lang.str.no_plugin_pitch_shift_exception); return; }
+				if (pitchShift == null) { WarningMissingPlugin(Lang.str.no_pluginpitchWithSheetShift_shift_exception); return; }
 				int pitchDeltaTimes = pitchDelta > 0 ? 12 : -12;
 				const bool lockStretchPitch = false;
 				while (pitchDeltaTimes * pitchDelta > 0) { // pitchDeltaTimes > 0 ? pitchDelta > 0 : pitchDelta < 0
@@ -9235,7 +9239,7 @@ namespace Otomad.VegasScripts.OtomadHelper.V4 {
 			/// <summary>
 			/// 无法调用移调插件报错。
 			/// </summary>
-			public NoPluginPitchShiftException() : base(string.Format(Lang.str.no_plugin_pitch_shift_exception, ConfigForm.Links.DOCUMENTATION_V0_1)) { }
+			public NoPluginPitchShiftException() : base(string.Format(Lang.str.no_pluginpitchWithSheetShift_shift_exception, ConfigForm.Links.DOCUMENTATION_V0_1)) { }
 		}
 
 		public class NoPluginPresetsException : Exception {
@@ -9307,7 +9311,7 @@ namespace Otomad.VegasScripts.OtomadHelper.V4 {
 			/// <summary>
 			/// 音调转换方法设置为不调音的报错。
 			/// </summary>
-			public NoTimeStretchPitchShiftException() : base(Lang.str.no_time_stretch_pitch_shift_exception) { }
+			public NoTimeStretchPitchShiftException() : base(Lang.str.no_time_stretchpitchWithSheetShift_shift_exception) { }
 		}
 		public class ReadConfigFailException : Exception {
 			/// <summary>
@@ -16126,8 +16130,12 @@ namespace Otomad.VegasScripts.OtomadHelper.V4 {
 		public static Icon LoadIconFromLib(int index, string libName = "imageres.dll") {
 			IntPtr[] largeIcon = new IntPtr[1], smallIcon = new IntPtr[1];
 			ExtractIconEx(libName, index, largeIcon, smallIcon, 1);
-			Icon ic = Icon.FromHandle(largeIcon[0]);
-			return ic;
+			try {
+				Icon ic = Icon.FromHandle(largeIcon[0]);
+				return ic;
+			} catch {
+				return null;
+			}
 		}
 
 		private enum IconType {
@@ -19484,7 +19492,7 @@ namespace Otomad.VegasScripts.OtomadHelper.V4 {
 			OkBtn.Text = str.complete;
 			CancelBtn.Text = str.cancel;
 			InfoLbl.Text = str.change_tune_method_info;
-			TimeStretchPitchShiftGroup.Text = str.time_stretch_pitch_shift;
+			TimeStretchPitchShiftGroup.Text = str.time_stretchpitchWithSheetShift_shift;
 			FormantLockCheck.Text = str.reserve_formant;
 			FormantChangeLbl.Text = str.formant_change;
 			PitchChangeLbl.Text = str.pitch_change;
@@ -19495,7 +19503,7 @@ namespace Otomad.VegasScripts.OtomadHelper.V4 {
 				str.none, str.elastique, str.classic
 			});
 			PitchLockCheck.Text = str.pitch_lock;
-			LockPitchInsteadOfRateCheck.Text = str.lock_pitch_instead_of_rate;
+			LockPitchInsteadOfRateCheck.Text = str.lockpitchWithSheetShift_instead_of_rate;
 			Text = str.change_tune_method;
 		}
 
@@ -24445,7 +24453,7 @@ namespace Otomad.VegasScripts.OtomadHelper.V4 {
 			FilterAllRadio.Text = str.all_tracks;
 			FilterVideoRadio.Text = str.video_tracks;
 			FilterAudioRadio.Text = str.audio_tracks;
-			AudioBasePitchLbl.Text = str.base_pitch;
+			AudioBasePitchLbl.Text = str.basepitchWithSheetShift;
 			VegasTrackLbl.Text = str.vegas_track_list;
 			MidiTrackLbl.Text = str.midi_track_list;
 			MidiChannelLbl.Text = str.midi_channel_list;
@@ -32447,9 +32455,6 @@ namespace Otomad.VegasScripts.OtomadHelper.V4 {
 			this.LinearMapReuseCheck = new Otomad.VegasScripts.OtomadHelper.V4.RememberedCheckBox();
 			this.ShupelunkerTab = new System.Windows.Forms.TabPage();
 			this.ShupelunkerPanel = new System.Windows.Forms.FlowLayoutPanel();
-			this.ShupelunkerOrTartarPanel = new System.Windows.Forms.FlowLayoutPanel();
-			this.ShupelunkerRadio = new System.Windows.Forms.RadioButton();
-			this.TartarRadio = new System.Windows.Forms.RadioButton();
 			this.ShupelunkerUnallocatedPanel = new System.Windows.Forms.FlowLayoutPanel();
 			this.ShupelunkerUnallocatedLbl = new System.Windows.Forms.Label();
 			this.ShupelunkerUnallocatedOctavesCheck = new System.Windows.Forms.CheckBox();
@@ -32461,7 +32466,10 @@ namespace Otomad.VegasScripts.OtomadHelper.V4 {
 			this.ShupelunkerOffsetCombo = new System.Windows.Forms.ComboBox();
 			this.ShupelunkerOffsetUnitLbl = new System.Windows.Forms.Label();
 			this.ShupelunkerExclusiveTrackCheck = new System.Windows.Forms.CheckBox();
+			this.TartarTab = new System.Windows.Forms.TabPage();
+			this.TartarPanel = new System.Windows.Forms.FlowLayoutPanel();
 			this.TartarReuseCheck = new Otomad.VegasScripts.OtomadHelper.V4.RememberedCheckBox();
+			this.TartarExclusiveTrackCheck = new System.Windows.Forms.CheckBox();
 			this.ConsonantTab = new System.Windows.Forms.TabPage();
 			this.MultiSourceConfigSplitterWrapper = new System.Windows.Forms.Panel();
 			this.MultiSourceConfigSplitter = new System.Windows.Forms.Splitter();
@@ -33020,9 +33028,10 @@ namespace Otomad.VegasScripts.OtomadHelper.V4 {
 			this.LinearMapPanel.SuspendLayout();
 			this.ShupelunkerTab.SuspendLayout();
 			this.ShupelunkerPanel.SuspendLayout();
-			this.ShupelunkerOrTartarPanel.SuspendLayout();
 			this.ShupelunkerUnallocatedPanel.SuspendLayout();
 			this.ShupelunkerOffsetPanel.SuspendLayout();
+			this.TartarTab.SuspendLayout();
+			this.TartarPanel.SuspendLayout();
 			this.MultiSourceConfigSplitterWrapper.SuspendLayout();
 			this.MultiSourceCombPickerTabs.SuspendLayout();
 			this.MultiSourceOffTab.SuspendLayout();
@@ -34062,6 +34071,7 @@ namespace Otomad.VegasScripts.OtomadHelper.V4 {
 			this.MultiSourceCombOrganizerTabs.Controls.Add(this.MatchCutTab);
 			this.MultiSourceCombOrganizerTabs.Controls.Add(this.LinearMapTab);
 			this.MultiSourceCombOrganizerTabs.Controls.Add(this.ShupelunkerTab);
+			this.MultiSourceCombOrganizerTabs.Controls.Add(this.TartarTab);
 			this.MultiSourceCombOrganizerTabs.Controls.Add(this.ConsonantTab);
 			this.MultiSourceCombOrganizerTabs.Dock = System.Windows.Forms.DockStyle.Top;
 			this.MultiSourceCombOrganizerTabs.HeaderTitle = "组织器";
@@ -34497,7 +34507,7 @@ namespace Otomad.VegasScripts.OtomadHelper.V4 {
 			this.ShupelunkerTab.Name = "ShupelunkerTab";
 			this.ShupelunkerTab.Size = new System.Drawing.Size(1044, 276);
 			this.ShupelunkerTab.TabIndex = 5;
-			this.ShupelunkerTab.Text = "原音系战法/鞑靼战法";
+			this.ShupelunkerTab.Text = "原音系战法";
 			this.ShupelunkerTab.ToolTipText = "一种不调音的音MAD制作手法。它在不改变音高的情况下，通过使用与旋律音高相同的原素材片段来演奏旋律。";
 			this.ShupelunkerTab.UseVisualStyleBackColor = true;
 			//
@@ -34505,11 +34515,9 @@ namespace Otomad.VegasScripts.OtomadHelper.V4 {
 			//
 			this.ShupelunkerPanel.AutoSize = true;
 			this.ShupelunkerPanel.AutoSizeMode = System.Windows.Forms.AutoSizeMode.GrowAndShrink;
-			this.ShupelunkerPanel.Controls.Add(this.ShupelunkerOrTartarPanel);
 			this.ShupelunkerPanel.Controls.Add(this.ShupelunkerUnallocatedPanel);
 			this.ShupelunkerPanel.Controls.Add(this.ShupelunkerOffsetPanel);
 			this.ShupelunkerPanel.Controls.Add(this.ShupelunkerExclusiveTrackCheck);
-			this.ShupelunkerPanel.Controls.Add(this.TartarReuseCheck);
 			this.ShupelunkerPanel.Dock = System.Windows.Forms.DockStyle.Fill;
 			this.ShupelunkerPanel.FlowDirection = System.Windows.Forms.FlowDirection.TopDown;
 			this.ShupelunkerPanel.Location = new System.Drawing.Point(0, 0);
@@ -34518,40 +34526,6 @@ namespace Otomad.VegasScripts.OtomadHelper.V4 {
 			this.ShupelunkerPanel.Size = new System.Drawing.Size(1044, 276);
 			this.ShupelunkerPanel.TabIndex = 8;
 			this.ShupelunkerPanel.WrapContents = false;
-			//
-			// ShupelunkerOrTartarPanel
-			//
-			this.ShupelunkerOrTartarPanel.AutoSize = true;
-			this.ShupelunkerOrTartarPanel.Controls.Add(this.ShupelunkerRadio);
-			this.ShupelunkerOrTartarPanel.Controls.Add(this.TartarRadio);
-			this.ShupelunkerOrTartarPanel.Dock = System.Windows.Forms.DockStyle.Top;
-			this.ShupelunkerOrTartarPanel.Location = new System.Drawing.Point(3, 3);
-			this.ShupelunkerOrTartarPanel.Margin = new System.Windows.Forms.Padding(0);
-			this.ShupelunkerOrTartarPanel.Name = "ShupelunkerOrTartarPanel";
-			this.ShupelunkerOrTartarPanel.Size = new System.Drawing.Size(734, 42);
-			this.ShupelunkerOrTartarPanel.TabIndex = 14;
-			//
-			// ShupelunkerRadio
-			//
-			this.ShupelunkerRadio.AutoSize = true;
-			this.ShupelunkerRadio.Checked = true;
-			this.ShupelunkerRadio.Location = new System.Drawing.Point(3, 3);
-			this.ShupelunkerRadio.Name = "ShupelunkerRadio";
-			this.ShupelunkerRadio.Size = new System.Drawing.Size(165, 36);
-			this.ShupelunkerRadio.TabIndex = 2;
-			this.ShupelunkerRadio.TabStop = true;
-			this.ShupelunkerRadio.Text = "原音系战法";
-			this.ShupelunkerRadio.UseVisualStyleBackColor = true;
-			//
-			// TartarRadio
-			//
-			this.TartarRadio.AutoSize = true;
-			this.TartarRadio.Location = new System.Drawing.Point(174, 3);
-			this.TartarRadio.Name = "TartarRadio";
-			this.TartarRadio.Size = new System.Drawing.Size(141, 36);
-			this.TartarRadio.TabIndex = 3;
-			this.TartarRadio.Text = "鞑靼战法";
-			this.TartarRadio.UseVisualStyleBackColor = true;
 			//
 			// ShupelunkerUnallocatedPanel
 			//
@@ -34562,7 +34536,7 @@ namespace Otomad.VegasScripts.OtomadHelper.V4 {
 			this.ShupelunkerUnallocatedPanel.Controls.Add(this.ShupelunkerUnallocatedFillDownCheck);
 			this.ShupelunkerUnallocatedPanel.Controls.Add(this.ShupelunkerUnallocatedDefaultCheck);
 			this.ShupelunkerUnallocatedPanel.Dock = System.Windows.Forms.DockStyle.Top;
-			this.ShupelunkerUnallocatedPanel.Location = new System.Drawing.Point(3, 45);
+			this.ShupelunkerUnallocatedPanel.Location = new System.Drawing.Point(3, 3);
 			this.ShupelunkerUnallocatedPanel.Margin = new System.Windows.Forms.Padding(0);
 			this.ShupelunkerUnallocatedPanel.Name = "ShupelunkerUnallocatedPanel";
 			this.ShupelunkerUnallocatedPanel.Size = new System.Drawing.Size(734, 42);
@@ -34636,7 +34610,7 @@ namespace Otomad.VegasScripts.OtomadHelper.V4 {
 			this.ShupelunkerOffsetPanel.Controls.Add(this.ShupelunkerOffsetCombo);
 			this.ShupelunkerOffsetPanel.Controls.Add(this.ShupelunkerOffsetUnitLbl);
 			this.ShupelunkerOffsetPanel.Dock = System.Windows.Forms.DockStyle.Fill;
-			this.ShupelunkerOffsetPanel.Location = new System.Drawing.Point(3, 87);
+			this.ShupelunkerOffsetPanel.Location = new System.Drawing.Point(3, 45);
 			this.ShupelunkerOffsetPanel.Margin = new System.Windows.Forms.Padding(0);
 			this.ShupelunkerOffsetPanel.Name = "ShupelunkerOffsetPanel";
 			this.ShupelunkerOffsetPanel.Size = new System.Drawing.Size(734, 48);
@@ -34702,13 +34676,38 @@ namespace Otomad.VegasScripts.OtomadHelper.V4 {
 			this.ShupelunkerExclusiveTrackCheck.AutoSize = true;
 			this.ShupelunkerExclusiveTrackCheck.Checked = true;
 			this.ShupelunkerExclusiveTrackCheck.CheckState = System.Windows.Forms.CheckState.Checked;
-			this.ShupelunkerExclusiveTrackCheck.Location = new System.Drawing.Point(6, 138);
+			this.ShupelunkerExclusiveTrackCheck.Enabled = false;
+			this.ShupelunkerExclusiveTrackCheck.Location = new System.Drawing.Point(6, 96);
 			this.ShupelunkerExclusiveTrackCheck.Name = "ShupelunkerExclusiveTrackCheck";
 			this.ShupelunkerExclusiveTrackCheck.Size = new System.Drawing.Size(142, 36);
 			this.ShupelunkerExclusiveTrackCheck.TabIndex = 18;
 			this.ShupelunkerExclusiveTrackCheck.Text = "独占轨道";
 			this.ShupelunkerExclusiveTrackCheck.UseVisualStyleBackColor = true;
-			this.ShupelunkerExclusiveTrackCheck.Visible = false;
+			//
+			// TartarTab
+			//
+			this.TartarTab.Controls.Add(this.TartarPanel);
+			this.TartarTab.Location = new System.Drawing.Point(8, 46);
+			this.TartarTab.Name = "TartarTab";
+			this.TartarTab.Size = new System.Drawing.Size(1044, 276);
+			this.TartarTab.TabIndex = 6;
+			this.TartarTab.Text = "鞑靼战法";
+			this.TartarTab.UseVisualStyleBackColor = true;
+			//
+			// TartarPanel
+			//
+			this.TartarPanel.AutoSize = true;
+			this.TartarPanel.AutoSizeMode = System.Windows.Forms.AutoSizeMode.GrowAndShrink;
+			this.TartarPanel.Controls.Add(this.TartarReuseCheck);
+			this.TartarPanel.Controls.Add(this.TartarExclusiveTrackCheck);
+			this.TartarPanel.Dock = System.Windows.Forms.DockStyle.Fill;
+			this.TartarPanel.FlowDirection = System.Windows.Forms.FlowDirection.TopDown;
+			this.TartarPanel.Location = new System.Drawing.Point(0, 0);
+			this.TartarPanel.Name = "TartarPanel";
+			this.TartarPanel.Padding = new System.Windows.Forms.Padding(3);
+			this.TartarPanel.Size = new System.Drawing.Size(1044, 276);
+			this.TartarPanel.TabIndex = 9;
+			this.TartarPanel.WrapContents = false;
 			//
 			// TartarReuseCheck
 			//
@@ -34716,7 +34715,7 @@ namespace Otomad.VegasScripts.OtomadHelper.V4 {
 			this.TartarReuseCheck.Checked = true;
 			this.TartarReuseCheck.CheckState = System.Windows.Forms.CheckState.Checked;
 			this.TartarReuseCheck.Enabled = false;
-			this.TartarReuseCheck.Location = new System.Drawing.Point(6, 180);
+			this.TartarReuseCheck.Location = new System.Drawing.Point(6, 6);
 			this.TartarReuseCheck.Name = "TartarReuseCheck";
 			this.TartarReuseCheck.Size = new System.Drawing.Size(142, 36);
 			this.TartarReuseCheck.Status = Otomad.VegasScripts.OtomadHelper.V4.RememberedCheckBox.StatusType.True;
@@ -34724,6 +34723,19 @@ namespace Otomad.VegasScripts.OtomadHelper.V4 {
 			this.TartarReuseCheck.Text = "允许重用";
 			this.TartarReuseCheck.UserChecked = true;
 			this.TartarReuseCheck.UseVisualStyleBackColor = true;
+			//
+			// TartarExclusiveTrackCheck
+			//
+			this.TartarExclusiveTrackCheck.AutoSize = true;
+			this.TartarExclusiveTrackCheck.Checked = true;
+			this.TartarExclusiveTrackCheck.CheckState = System.Windows.Forms.CheckState.Checked;
+			this.TartarExclusiveTrackCheck.Enabled = false;
+			this.TartarExclusiveTrackCheck.Location = new System.Drawing.Point(6, 48);
+			this.TartarExclusiveTrackCheck.Name = "TartarExclusiveTrackCheck";
+			this.TartarExclusiveTrackCheck.Size = new System.Drawing.Size(142, 36);
+			this.TartarExclusiveTrackCheck.TabIndex = 21;
+			this.TartarExclusiveTrackCheck.Text = "独占轨道";
+			this.TartarExclusiveTrackCheck.UseVisualStyleBackColor = true;
 			//
 			// ConsonantTab
 			//
@@ -34763,6 +34775,7 @@ namespace Otomad.VegasScripts.OtomadHelper.V4 {
 			this.MultiSourceConfigSelectedAsFirstCheck.Checked = true;
 			this.MultiSourceConfigSelectedAsFirstCheck.CheckState = System.Windows.Forms.CheckState.Checked;
 			this.MultiSourceConfigSelectedAsFirstCheck.Dock = System.Windows.Forms.DockStyle.Top;
+			this.MultiSourceConfigSelectedAsFirstCheck.Enabled = false;
 			this.MultiSourceConfigSelectedAsFirstCheck.Location = new System.Drawing.Point(8, 236);
 			this.MultiSourceConfigSelectedAsFirstCheck.Name = "MultiSourceConfigSelectedAsFirstCheck";
 			this.MultiSourceConfigSelectedAsFirstCheck.Padding = new System.Windows.Forms.Padding(8, 0, 8, 0);
@@ -37157,7 +37170,7 @@ namespace Otomad.VegasScripts.OtomadHelper.V4 {
 			this.AudioDrumKitsEnhanceSelectOnlyRadio.Size = new System.Drawing.Size(237, 48);
 			this.AudioDrumKitsEnhanceSelectOnlyRadio.TabIndex = 7;
 			this.AudioDrumKitsEnhanceSelectOnlyRadio.TabStop = true;
-			this.AudioDrumKitsEnhanceSelectOnlyRadio.Text = "仅强化选择下发声";
+			this.AudioDrumKitsEnhanceSelectOnlyRadio.Text = "仅强化选择和鞑靼战法下发声";
 			this.AudioDrumKitsEnhanceSelectOnlyRadio.UseVisualStyleBackColor = true;
 			//
 			// AudioStretchMethodCombo
@@ -43186,12 +43199,14 @@ namespace Otomad.VegasScripts.OtomadHelper.V4 {
 			this.ShupelunkerTab.PerformLayout();
 			this.ShupelunkerPanel.ResumeLayout(false);
 			this.ShupelunkerPanel.PerformLayout();
-			this.ShupelunkerOrTartarPanel.ResumeLayout(false);
-			this.ShupelunkerOrTartarPanel.PerformLayout();
 			this.ShupelunkerUnallocatedPanel.ResumeLayout(false);
 			this.ShupelunkerUnallocatedPanel.PerformLayout();
 			this.ShupelunkerOffsetPanel.ResumeLayout(false);
 			this.ShupelunkerOffsetPanel.PerformLayout();
+			this.TartarTab.ResumeLayout(false);
+			this.TartarTab.PerformLayout();
+			this.TartarPanel.ResumeLayout(false);
+			this.TartarPanel.PerformLayout();
 			this.MultiSourceConfigSplitterWrapper.ResumeLayout(false);
 			this.MultiSourceCombPickerTabs.ResumeLayout(false);
 			this.MultiSourceOffTab.ResumeLayout(false);
@@ -44086,9 +44101,6 @@ namespace Otomad.VegasScripts.OtomadHelper.V4 {
 		public GroupedRadioButton AffixAsPitchSuffixRadio;
 		public System.Windows.Forms.Label AudioOverallShiftUnitLbl;
 		public System.Windows.Forms.FlowLayoutPanel ShupelunkerPanel;
-		public System.Windows.Forms.FlowLayoutPanel ShupelunkerOrTartarPanel;
-		public System.Windows.Forms.RadioButton ShupelunkerRadio;
-		public System.Windows.Forms.RadioButton TartarRadio;
 		public System.Windows.Forms.FlowLayoutPanel ShupelunkerUnallocatedPanel;
 		public System.Windows.Forms.Label ShupelunkerUnallocatedLbl;
 		public System.Windows.Forms.CheckBox ShupelunkerUnallocatedOctavesCheck;
@@ -44131,6 +44143,9 @@ namespace Otomad.VegasScripts.OtomadHelper.V4 {
 		public GroupedRadioButton AudioDrumKitsNoTuningRadio;
 		public GroupedRadioButton AudioDrumKitsMuteRadio;
 		public GroupedRadioButton AudioDrumKitsEnhanceSelectOnlyRadio;
+		public System.Windows.Forms.TabPage TartarTab;
+		public System.Windows.Forms.FlowLayoutPanel TartarPanel;
+		public System.Windows.Forms.CheckBox TartarExclusiveTrackCheck;
 	}
 	#endregion
 
@@ -44247,8 +44262,6 @@ namespace Otomad.VegasScripts.OtomadHelper.V4 {
 				AudioStackCheck.CheckedChanged += e;
 				VideoStackCheck.CheckedChanged += e;
 				MatchCutSustainCheck.CheckedChanged += e;
-				ShupelunkerRadio.CheckedChanged += e;
-				TartarRadio.CheckedChanged += e;
 			}
 			AudioMainKeyCombo.MouseWheel += AudioMainKeyCombo_MouseWheel;
 			SourceConfigGroup.AllowDrop = MidiConfigGroup.AllowDrop = true;
@@ -44431,7 +44444,7 @@ namespace Otomad.VegasScripts.OtomadHelper.V4 {
 				Load += OpenReplaceClipDirectlyEvent;
 			} else if (parent.quickConfigMode) {
 				if (!OkBtn_Enabled) {
-					MessageBoxEx.Show(Lang.str.failed_to_quick_config, "Otomad Helper", MessageBoxButtons.OK, MessageBoxIcon.Stop);
+					WhyOkBtnIsDisabled(true);
 					return;
 				}
 				OkBtn_Click(null, null);
@@ -44550,7 +44563,7 @@ namespace Otomad.VegasScripts.OtomadHelper.V4 {
 			CreateEventGroupInAudioCheck.Checked = configIni.Read("CreateEventGroup", true);
 			AudioAutoBasePitchCheck.UserChecked = configIni.Read("AutoBasePitch", false);
 			AudioStretchMethodCombo.SetIndex(configIni.Read("StretchMethod", 2), 2);
-			AudioTuningDrumKitsChannel = configIni.Read("TuningDrumKitsChannel", TuningDrumKitsChannel.ENHANCE_SELECT_ONLY);
+			AudioTuningDrumKitsChannel = configIni.Read("TuningDrumKitsChannel", TuningDrumKitsChannel.DEFAULT);
 			AudioOverallShiftCombo.Text = EntryPoint.GetPitchOffsetDisplayText(configIni.Read("OverallShift", 0));
 			AudioPluckSpliceBox.SetValue(configIni.Read("PluckSplice", 40), 40);
 			AudioPluckDuckBox.SetValue(configIni.Read("PluckDuck", 100), 100);
@@ -44700,8 +44713,6 @@ namespace Otomad.VegasScripts.OtomadHelper.V4 {
 			LinearMapReuseCheck.UserChecked = configIni.Read("OrchestraReuse", true);
 			EnhanceSelectCheck.UserChecked = configIni.Read("EnhanceSelect", false);
 			AffixAsPitch = configIni.Read("AffixAsPitch", AffixAsPitch.OFF);
-			if (configIni.Read("TartarRatherThanShupelunker", false)) TartarRadio.Checked = true;
-			else ShupelunkerRadio.Checked = true;
 			ShupelunkerUnallocatedOctavesCheck.Checked = configIni.Read("ShupelunkerUnallocatedOctaves", true);
 			ShupelunkerUnallocatedFillUpCheck.Checked = configIni.Read("ShupelunkerUnallocatedFillUp", true);
 			ShupelunkerUnallocatedFillDownCheck.Checked = configIni.Read("ShupelunkerUnallocatedFillDown", true);
@@ -44709,6 +44720,7 @@ namespace Otomad.VegasScripts.OtomadHelper.V4 {
 			ShupelunkerOffsetCombo.Text = EntryPoint.GetPitchOffsetDisplayText(configIni.Read("ShupelunkerOffset", 0));
 			ShupelunkerExclusiveTrackCheck.Checked = configIni.Read("ShupelunkerExclusiveTrack", true);
 			TartarReuseCheck.UserChecked = configIni.Read("TartarReuse", true);
+			TartarExclusiveTrackCheck.Checked = configIni.Read("TartarExclusiveTrack", true);
 			configIni.EndSection();
 			#endregion
 
@@ -44955,7 +44967,7 @@ namespace Otomad.VegasScripts.OtomadHelper.V4 {
 			configIni.StartSection("Multisource");
 			configIni.Write("Picker", MultisourceCombPicker);
 			configIni.Write("Organizer", MultisourceCombOrganizer);
-			configIni.Write("SelectedAsFirst", MultiSourceConfigSelectedAsFirstCheck.Checked);
+			configIni.Write("SelectedAsFirst", MultiSourceConfigSelectedAsFirstCheck.UserChecked);
 			configIni.Write("MysteryBoxTrack", LuckyDipTrackCheck.Checked);
 			configIni.Write("MysteryBoxMarker", LuckyDipMarkerCheck.Checked);
 			configIni.Write("MysteryBoxBarOrBeat", LuckyDipBarOrBeatCheck.Checked);
@@ -44975,7 +44987,6 @@ namespace Otomad.VegasScripts.OtomadHelper.V4 {
 			configIni.Write("OrchestraReuse", LinearMapReuseCheck.UserChecked);
 			configIni.Write("EnhanceSelect", EnhanceSelectCheck.UserChecked);
 			configIni.Write("AffixAsPitch", AffixAsPitch);
-			configIni.Write("TartarRatherThanShupelunker", TartarRadio.Checked);
 			configIni.Write("ShupelunkerUnallocatedOctaves", ShupelunkerUnallocatedOctavesCheck.Checked);
 			configIni.Write("ShupelunkerUnallocatedFillUp", ShupelunkerUnallocatedFillUpCheck.Checked);
 			configIni.Write("ShupelunkerUnallocatedFillDown", ShupelunkerUnallocatedFillDownCheck.Checked);
@@ -44983,6 +44994,7 @@ namespace Otomad.VegasScripts.OtomadHelper.V4 {
 			configIni.Write("ShupelunkerOffset", EntryPoint.ParsePitchOffset(ShupelunkerOffsetCombo.Text));
 			configIni.Write("ShupelunkerExclusiveTrack", ShupelunkerExclusiveTrackCheck.Checked);
 			configIni.Write("TartarReuse", TartarReuseCheck.UserChecked);
+			configIni.Write("TartarExclusiveTrack", TartarExclusiveTrackCheck.Checked);
 			configIni.EndSection();
 			#endregion
 
@@ -45539,7 +45551,9 @@ namespace Otomad.VegasScripts.OtomadHelper.V4 {
 
 		private void LanguageStripMenuItem_Click(object sender, EventArgs e) {
 			Language = Language; // 禁止套娃！
-			DialogResult result = TaskDialog.ShowWithCommandLinks(Lang.str.restart_to_effect_language, Lang.str.__name__, "", MessageBoxButtons.YesNoCancel, new string[] { Lang.str.yes_to_restart_to_effect_language, Lang.str.no_to_restart_to_effect_language, Lang.str.cancel }, TaskDialogIcon.Information, MessageBoxDefaultButton.Button3);
+			if (_earthIcon == null) _earthIcon = GetEarthIcon();
+			Icon icon = _earthIcon;
+			DialogResult result = TaskDialog.ShowWithCommandLinks(Lang.str.restart_to_effect_language, Lang.str.__name__, "", MessageBoxButtons.YesNoCancel, new string[] { Lang.str.yes_to_restart_to_effect_language, Lang.str.no_to_restart_to_effect_language, Lang.str.cancel }, TaskDialogIcon.Custom, MessageBoxDefaultButton.Button3, icon);
 			if (result == DialogResult.Cancel) {
 				Language = LanguageBackup;
 				return;
@@ -45550,6 +45564,25 @@ namespace Otomad.VegasScripts.OtomadHelper.V4 {
 				Invalidate();
 			}
 			else Close();
+		}
+
+		private static Icon _earthIcon;
+		/// <summary>
+		/// 从不同版本的 Windows 系统中获取地球图标。
+		/// </summary>
+		/// <remarks>
+		/// 想获取的图标靠这么多版本可真费劲。
+		/// </remarks>
+		private static Icon GetEarthIcon() {
+			int windowsBuild = Environment.OSVersion.Version.Build;
+			if (windowsBuild >= 21996) // Windows 11 Dev
+				return ReplaceClipsForm.LoadIconFromLib(13, "SHELL32.dll");
+			else if (windowsBuild >= 10240) // Windows 10 RTM
+				return ReplaceClipsForm.LoadIconFromLib(135, "SHELL32.dll");
+			else if (windowsBuild >= 6000) // Windows Vista
+				return ReplaceClipsForm.LoadIconFromLib(5, "inetcpl.cpl");
+			else // Windows XP and lower
+				return ReplaceClipsForm.LoadIconFromLib(13, "SHELL32.dll");
 		}
 
 		public void Translate() {
@@ -45583,7 +45616,7 @@ namespace Otomad.VegasScripts.OtomadHelper.V4 {
 			Balloon.SetToolTip(StaffLineThicknessBox, str.sheet_line_thickness_tooltip);
 			Balloon.SetToolTip(AudioTuneMethodCombo, str.tune_method_tooltip);
 			Balloon.SetToolTip(AudioAltMethodCombo, string.Format(str.alt_tuning_method_tooltip, "±24", "±12/lg2 (≈±39.863137)", "-12/log₂₀2~+24 (≈-51.863137~+24)"));
-			Balloon.SetToolTip(AudioLockStretchPitchCheck, str.audio_lock_stretch_pitch_tooltip);
+			Balloon.SetToolTip(AudioLockStretchPitchCheck, str.audio_lock_stretchpitchWithSheetShift_tooltip);
 			Balloon.SetToolTip(PreviewBeepDurationBox, str.preview_beep_duration_tooltip);
 			Balloon.SetToolTip(PreviewTuneAudioCheck, str.preview_tune_audio_tooltip);
 			Balloon.SetToolTip(MatchCutRepeatRoundBox, str.match_cut_repeat_round_tooltip);
@@ -45609,7 +45642,7 @@ namespace Otomad.VegasScripts.OtomadHelper.V4 {
 			PreviewBeepWaveFormCombo.Items[1] = str.triangle_wave;
 			PreviewBeepWaveFormCombo.Items[2] = str.square_wave;
 			PreviewBeepWaveFormCombo.Items[3] = str.sawtooth_wave;
-			PreviewBasePitchBtn.Text = str.preview_base_pitch;
+			PreviewBasePitchBtn.Text = str.preview_basepitchWithSheetShift;
 			Balloon.SetToolTip(YtpMaxLenBox, str.ytp_max_length_tooltip);
 			Balloon.SetToolTip(YtpMinLenBox, str.ytp_min_length_tooltip);
 			Balloon.SetToolTip(MidiStartSecondBox, str.midi_start_second_tooltip);
@@ -45617,7 +45650,7 @@ namespace Otomad.VegasScripts.OtomadHelper.V4 {
 			Balloon.SetToolTip(SourceStartTimeText, str.source_start_time_tooltip);
 			Balloon.SetToolTip(SourceEndTimeText, str.source_end_time_tooltip);
 			Balloon.SetToolTip(StaffLegacyMethodCheck, str.sheet_legacy_method_tooltip);
-			AudioLockStretchPitchCheck.Text = str.audio_lock_stretch_pitch;
+			AudioLockStretchPitchCheck.Text = str.audio_lock_stretchpitchWithSheetShift;
 			fileMenuItem.Text = str.file;
 			saveConfigToolStripMenuItem.Text = str.save_config;
 			resetConfigToolStripMenuItem.Text = str.reset_config;
@@ -45760,7 +45793,7 @@ namespace Otomad.VegasScripts.OtomadHelper.V4 {
 			AudioVocalFryCheck.Text = str.vocal_fry;
 			AudioTuneMethodLbl.Text = str.tune_method;
 			AudioAltMethodLbl.Text = str.alt_tuning_method;
-			AudioBasePitchLbl.Text = str.base_pitch;
+			AudioBasePitchLbl.Text = str.basepitchWithSheetShift;
 			PreviewAudioBtn.Text = str.preview_audio;
 			AudioStretchAttrLbl.Text = str.stretch_attr;
 			AudioConfigCheck.Text = str.aconfig;
@@ -45881,7 +45914,7 @@ namespace Otomad.VegasScripts.OtomadHelper.V4 {
 			string ytpChecked = YtpEffectsCheckList.BatchGet();
 			YtpEffectsCheckList.Items.Clear();
 			YtpEffectsCheckList.Items.AddRange(new string[] {
-				str.ytp_chorus, str.ytp_pitch_change, str.ytp_vibrato, str.ytp_reverse,
+				str.ytp_chorus, str.ytppitchWithSheetShift_change, str.ytp_vibrato, str.ytp_reverse,
 				str.ytp_delay, str.ytp_speed_change, str.ytp_hue_change, str.ytp_hue_rotate,
 				str.ytp_monochrome, str.ytp_negative, str.ytp_high_freq_repeat, str.ytp_random_tone,
 				str.ytp_enlarge, str.ytp_spherize, str.ytp_mirror, str.ytp_high_contrast,
@@ -46040,7 +46073,8 @@ namespace Otomad.VegasScripts.OtomadHelper.V4 {
 			LinearMapTab.Text = str.linear_map;
 			LinearMapReuseCheck.Text = str.linear_map_allow_reuse_existed;
 			ConsonantTab.Text = str.consonant_time;
-			ShupelunkerTab.Text = str.shupelunker + "/" + str.tartar;
+			ShupelunkerTab.Text = str.shupelunker;
+			TartarTab.Text = str.tartar;
 			MidiAutoChangeProjectPropertiesLbl.Text = str.auto_change_project_ruler_properties;
 			MidiAutoChangeProjectBpmCheck.Text = str.tempo;
 			MidiAutoChangeProjectBeatCheck.Text = str.midi_beat;
@@ -46052,6 +46086,7 @@ namespace Otomad.VegasScripts.OtomadHelper.V4 {
 			LinearMapTab.ToolTipText = str.orchestra_tooltip;
 			ConsonantTab.ToolTipText = str.consonant_tooltip;
 			ShupelunkerTab.ToolTipText = str.shupelunker_tooltip;
+			TartarTab.ToolTipText = str.tartar_tooltip;
 			MoveCursorAfterCompletionLbl.Text = str.move_cursor_after_completion;
 			MoveCursorToOriginalRadio.Text = str.move_cursor_to_original;
 			MoveCursorToGenerateAtRadio.Text = str.move_cursor_to_where_generate_at;
@@ -46059,8 +46094,8 @@ namespace Otomad.VegasScripts.OtomadHelper.V4 {
 			MoveCursorAfterLastNoteRadio.Text = str.move_cursor_after_last_note;
 			MatchCutSustainCheck.Text = str.match_cut_sustain;
 			MatchCutSustainCacheCapacityLbl.Text = str.pitch_cache_capacity;
-			AudioAutoBasePitchCheck.Text = str.auto_base_pitch;
-			OverflowToolTip.SetToolTip(AudioAutoBasePitchCheck, str.auto_base_pitch_tooltip);
+			AudioAutoBasePitchCheck.Text = str.auto_basepitchWithSheetShift;
+			OverflowToolTip.SetToolTip(AudioAutoBasePitchCheck, str.auto_basepitchWithSheetShift_tooltip);
 			MidiPlayer_PlaybackFinished(null, null);
 			AudioPluckGroup.Text = str.chorus_crisp;
 			AudioPluckSpliceLbl.Text = str.splice_position;
@@ -46512,7 +46547,7 @@ namespace Otomad.VegasScripts.OtomadHelper.V4 {
 				AllowDialogCancellation = true,
 			};
 			dialog.HyperlinkClicked += TaskDialog_HyperlinkClicked;
-			dialog.Buttons.Add(new TaskDialogButton(ButtonType.Cancel));
+			dialog.Buttons.Add(new TaskDialogButton(ButtonType.Ok));
 			dialog.ShowDialog();
 			return;
 		}
@@ -46993,7 +47028,9 @@ namespace Otomad.VegasScripts.OtomadHelper.V4 {
 			#endif
 		}
 
-		private void WhyOkBtnIsDisabledToolStripMenuItem_Click(object sender, EventArgs e) {
+		private void WhyOkBtnIsDisabledToolStripMenuItem_Click(object sender, EventArgs e) { WhyOkBtnIsDisabled(); }
+
+		private void WhyOkBtnIsDisabled(bool isCalledByQuickConfigMode = false) {
 			Lang str = Lang.str;
 			List<string> reasons = new List<string>();
 			if (Tabs.SelectedTab == HelperTab || Tabs.SelectedTab == MoshTab)
@@ -47004,14 +47041,25 @@ namespace Otomad.VegasScripts.OtomadHelper.V4 {
 				if (parent.midi == null) reasons.Add(str.why_ok_btn_is_disabled_no_midi_select);
 				if (MidiTrackListView.CheckedItems.Count == 0) reasons.Add(str.why_ok_btn_is_disabled_no_midi_track_select);
 			}
+
 			string resultInfo = str.why_ok_btn_is_disabled_unknown_problem;
 			if (reasons.Count != 0) {
-				StringBuilder reason = new StringBuilder(str.why_ok_btn_is_disabled_info + "\n\n");
+				StringBuilder reason = new StringBuilder();
 				for (int i = 0; i < reasons.Count; i++)
 					reason.AppendLine(i + 1 + ". " + reasons[i]);
 				resultInfo = reason.ToString();
 			}
-			MessageBoxEx.Show(resultInfo, str.why_ok_btn_is_disabled, MessageBoxButtons.OK, MessageBoxIcon.Information);
+			TaskDialog dialog = new TaskDialog {
+				MainInstruction = str.why_ok_btn_is_disabled_info,
+				WindowTitle = !isCalledByQuickConfigMode ? str.why_ok_btn_is_disabled : "Otomad Helper",
+				MainIcon = !isCalledByQuickConfigMode ? TaskDialogIcon.Information : TaskDialogIcon.Error,
+				FooterIcon = TaskDialogIcon.Error,
+				Content = resultInfo,
+				Footer = !isCalledByQuickConfigMode ? "" : str.failed_to_quick_config,
+				AllowDialogCancellation = true,
+			};
+			dialog.Buttons.Add(new TaskDialogButton(ButtonType.Ok));
+			dialog.ShowDialog();
 		}
 
 		public void NAudioBeep(int freq, int duration) {
@@ -48411,20 +48459,23 @@ namespace Otomad.VegasScripts.OtomadHelper.V4 {
 
 		private void SetCheckedEnabled_MultiSourceComb() {
 			LuckyDipBarOrBeatPanel.Enabled = LuckyDipBarOrBeatCheck.Checked;
-			EnhanceSelectCheck.Status = MultisourceCombOrganizer == MultisourceCombMode.SHUPELUNKER && ShupelunkerRadio.Checked ? RememberedCheckBox.StatusType.True : RememberedCheckBox.StatusType.Unlocked;
-			LuckyDipLotionBathCheck.Status = MultisourceCombOrganizer == MultisourceCombMode.SHUPELUNKER && ShupelunkerRadio.Checked ? RememberedCheckBox.StatusType.False : RememberedCheckBox.StatusType.Unlocked;
+			EnhanceSelectCheck.Status = MultisourceCombOrganizer == MultisourceCombMode.SHUPELUNKER ? RememberedCheckBox.StatusType.True : RememberedCheckBox.StatusType.Unlocked;
+			LuckyDipLotionBathCheck.Status = MultisourceCombOrganizer == MultisourceCombMode.SHUPELUNKER ? RememberedCheckBox.StatusType.False : RememberedCheckBox.StatusType.Unlocked;
 			LuckyDipLotionBathIntervalPanel.Enabled = LuckyDipLotionBathCheck.Checked && !EnhanceSelectCheck.Checked;
 			MatchCutSustainCheck.Status = MultisourceCombPicker == MultisourceCombMode.MYSTERY_BOX && EnhanceSelectCheck.Checked == false ? RememberedCheckBox.StatusType.False : RememberedCheckBox.StatusType.Unlocked;
 			MatchCutSustainPanel.Enabled = MatchCutSustainCheck.Checked;
 			MatchCutRepeatPanel.Enabled = !MatchCutSustainCheck.Checked;
 			if (MatchCutSustainCheck.Checked) MatchCutRepeatBox.Value = 1;
 			LinearMapReuseCheck.Status = MultisourceCombPicker == MultisourceCombMode.MYSTERY_BOX ? RememberedCheckBox.StatusType.True : RememberedCheckBox.StatusType.Unlocked;
-			TartarReuseCheck.Status = TartarRadio.Checked && MultisourceCombPicker != MultisourceCombMode.MYSTERY_BOX ? RememberedCheckBox.StatusType.Unlocked : RememberedCheckBox.StatusType.True;
-			ShupelunkerUnallocatedPanel.Enabled = ShupelunkerOffsetPanel.Enabled = !TartarRadio.Checked;
-			MatchCutOrderPanel.Enabled = !(MultisourceCombOrganizer == MultisourceCombMode.SHUPELUNKER && ShupelunkerRadio.Checked);
-			/*MultiSourceConfigSelectedAsFirstCheck.Visible =*/ MultiSourceConfigSplitterWrapper.Visible = MultiSourceCombOrganizerTabs.Visible =
-				MultisourceCombPicker != MultisourceCombMode.OFF; // 注意不能改变这里对Visible赋值的等号先后顺序，否则会导致最终控件呈现的顺序错误。
-			//UpdateMultiSourceConfigSelectedAsFirstCheckLockStatus();
+			TartarReuseCheck.Status = MultisourceCombPicker != MultisourceCombMode.MYSTERY_BOX ? RememberedCheckBox.StatusType.Unlocked : RememberedCheckBox.StatusType.True;
+			MatchCutOrderPanel.Enabled = MultisourceCombOrganizer != MultisourceCombMode.SHUPELUNKER;
+			Control[] pickerOffToHideControls = { MultiSourceCombOrganizerTabs, MultiSourceConfigSplitterWrapper, MultiSourceConfigSelectedAsFirstCheck };
+			bool isPickerOff = MultisourceCombPicker != MultisourceCombMode.OFF;
+			// 注意不能改变这里对Visible赋值的先后顺序，否则会导致最终控件呈现的顺序错误。
+			foreach (Control control in (isPickerOff ? pickerOffToHideControls : pickerOffToHideControls.Reverse())) {
+				if (control is ButtonTabControl) ((ButtonTabControl)control).Visible = isPickerOff; // 被重写了。
+				else control.Visible = isPickerOff;
+			}
 			UpdateAudioAutoBasePitchCheckEnabled();
 		}
 
@@ -48482,7 +48533,7 @@ namespace Otomad.VegasScripts.OtomadHelper.V4 {
 					AudioDrumKitsTuningRadio.Checked ? TuningDrumKitsChannel.TUNING :
 					AudioDrumKitsNoTuningRadio.Checked ? TuningDrumKitsChannel.NO_TUNING :
 					AudioDrumKitsMuteRadio.Checked ? TuningDrumKitsChannel.MUTE :
-					TuningDrumKitsChannel.ENHANCE_SELECT_ONLY;
+					TuningDrumKitsChannel.DEFAULT;
 			}
 			set {
 				AudioDrumKitsNoTuningRadio.Related.Selected =
@@ -48901,14 +48952,14 @@ namespace Otomad.VegasScripts.OtomadHelper.V4 {
 			crop = "修剪",
 			bz_masking = "贝兹蒙版",
 			cookie_cutter = "区域裁切",
-			check_pitch_shift_presets = "正在检查移调插件的预设是否可用⋯⋯",
-			no_pitch_shift_presets = "由于你试图使用“移调”效果插件调音，但是系统发现你并没有完全配置好所需的所有音效预设。你可尝试由脚本尝试为你自动添加预设，可能会添加失败。如果失败，则请按照使用教程的说明来手动操作。是否由脚本为你自动添加预设？",
-			yes_to_add_pitch_shift_presets = "自动添加",
-			no_to_add_pitch_shift_presets = "返回配置",
-			no_pitch_shift_presets_title = "未找到所有的移调音效预设",
-			add_pitch_shift_presets_successful = "添加预设完成！",
-			add_pitch_shift_presets_fail = "添加预设失败！",
-			add_pitch_shift_presets_fail_title = "很遗憾",
+			checkpitchWithSheetShift_shift_presets = "正在检查移调插件的预设是否可用⋯⋯",
+			nopitchWithSheetShift_shift_presets = "由于你试图使用“移调”效果插件调音，但是系统发现你并没有完全配置好所需的所有音效预设。你可尝试由脚本尝试为你自动添加预设，可能会添加失败。如果失败，则请按照使用教程的说明来手动操作。是否由脚本为你自动添加预设？",
+			yes_to_addpitchWithSheetShift_shift_presets = "自动添加",
+			no_to_addpitchWithSheetShift_shift_presets = "返回配置",
+			nopitchWithSheetShift_shift_presets_title = "未找到所有的移调音效预设",
+			addpitchWithSheetShift_shift_presets_successful = "添加预设完成！",
+			addpitchWithSheetShift_shift_presets_fail = "添加预设失败！",
+			addpitchWithSheetShift_shift_presets_fail_title = "很遗憾",
 			ensure_load_presets = "确定加载预设？",
 			ensure_unload_presets = "确定卸载预设？",
 			reverse_suffix_tag = "（反转）",
@@ -49042,12 +49093,12 @@ namespace Otomad.VegasScripts.OtomadHelper.V4 {
 			ascending = "递增次序",
 			change_tune_method = "更改调音算法",
 			change_tune_method_info = "仅支持音频事件属性中的调音方法，不支持“移调”插件中的调音方法。",
-			time_stretch_pitch_shift = "时间拉伸/音调转换",
+			time_stretchpitchWithSheetShift_shift = "时间拉伸/音调转换",
 			formant_change = "共振峰移位",
 			pitch_change = "音调更改",
 			method = "方法",
 			pitch_lock = "锁定以拉伸",
-			lock_pitch_instead_of_rate = "锁定音高而不是速度",
+			lockpitchWithSheetShift_instead_of_rate = "锁定音高而不是速度",
 			none = "无",
 			elastique = "Élastique",
 			classic = "古典",
@@ -49137,7 +49188,7 @@ namespace Otomad.VegasScripts.OtomadHelper.V4 {
 			square_wave = "方波",
 			sawtooth_wave = "锯齿波",
 			tune_method_tooltip = "“移调音效插件”表示使用“音频 FX”中的“移调”效果插件改变音调，需要配置预设。\n“弹性音调更改”表示使用“Élastique”算法改变音调，也就是键盘上 +、- 键直接改变音调，有音高范围限制。\n“古典音调更改”表示使用 Vegas Video 2.0 至 Vegas Pro 8.0 中的算法改变音调，有音高范围限制。\n“无音阶调音”表示锁定伸缩与音调，完全通过更改拉伸值来获取相应的音调，而不考虑音符的实际音高。\n“粒子振荡器”表示通过将短促的素材采样音效以特定周期高速重复播放，生成对应音高的脉冲序列，\n利用人耳对快速脉冲的感知融合效应形成连续音高来模拟特定音高。",
-			audio_lock_stretch_pitch_tooltip = "采用重采样方式，随着速度变化而改变音高。由于不进行拉伸音频，音质会更好。\n如果使用的是“弹性音调更改”或“古典音调更改”方法，那么将会禁用拉伸音频功能。",
+			audio_lock_stretchpitchWithSheetShift_tooltip = "采用重采样方式，随着速度变化而改变音高。由于不进行拉伸音频，音质会更好。\n如果使用的是“弹性音调更改”或“古典音调更改”方法，那么将会禁用拉伸音频功能。",
 			alt_tuning_method_tooltip = "使用另一种平替方法来处理超出音域范围之外的音符。\n“切换到移调音效插件”表示通过反复使用移调音频效果插件从而达到任意音高。\n“升 / 降八度”表示通过升高或降低八度到 {0} 的音域范围内来至少避免不协和音程。\n“升 / 降八度（实验性）”同上，但将音域范围扩展到 {1}。\n如果锁定伸缩与音调，则音域范围扩展到 {2}。\n请谨慎使用，有可能会导致 Vegas 崩溃。\n“停靠在边缘”表示停靠在 {0} 音域范围内的最高或最低音调。\n“不发声”表示将那些音符静音。",
 			preview_beep_duration_tooltip = "预听标准音高所持续的时间。\n单位：毫秒。",
 			preview_tune_audio_tooltip = "勾选后，预听音频时会将音频素材调整到主音高中央 C。\n否则，预听标准音高将会播放原始音高处所设定的音高。",
@@ -49147,7 +49198,7 @@ namespace Otomad.VegasScripts.OtomadHelper.V4 {
 			sheet_line_thickness_tooltip = "生成五线谱的谱线时，五线谱谱线的粗细。当粗细值达到 100 % 后，谱线将会占满整条谱线间距。\n单位：百分比。",
 			sheet_relative_tooltip = "勾选后，下方所填参数的像素单位将以相对于 1920 × 1080\n的尺寸进行定位；反之则以项目尺寸定位。",
 			sheet_relative = "使用相对值",
-			preview_base_pitch_tooltip = "请确保开启声音并且未将声音方案设置为无声。\n如果仍没有声音，请重启系统。",
+			preview_basepitchWithSheetShift_tooltip = "请确保开启声音并且未将声音方案设置为无声。\n如果仍没有声音，请重启系统。",
 			ytp_max_length_tooltip = "指定单段轨道剪辑的最大长度。\n单位：毫秒。",
 			ytp_min_length_tooltip = "指定单段轨道剪辑的最小长度。\n单位：毫秒。",
 			file = "文件(&F)",
@@ -49238,9 +49289,9 @@ namespace Otomad.VegasScripts.OtomadHelper.V4 {
 			fade_out = "渐出　　",
 			tune = "调音",
 			tune_method = "调音方法",
-			base_pitch = "原始音高",
+			basepitchWithSheetShift = "原始音高",
 			preview_listen = "预听",
-			preview_base_pitch = "预听标准音高(&B)",
+			preview_basepitchWithSheetShift = "预听标准音高(&B)",
 			preview_audio = "预听音频(&P)",
 			stop_preview_audio = "停止预听(&P)",
 			preview = "预览",
@@ -49255,7 +49306,7 @@ namespace Otomad.VegasScripts.OtomadHelper.V4 {
 			audio_stretch = "拉伸音频",
 			audio_loop = "循环音频",
 			audio_normalize = "规范化音量",
-			audio_lock_stretch_pitch = "锁定伸缩与音调",
+			audio_lock_stretchpitchWithSheetShift = "锁定伸缩与音调",
 			auto_pan = "自动声像",
 			velocity = "力度",
 			mapping_velocity = "映射力度",
@@ -49380,7 +49431,7 @@ namespace Otomad.VegasScripts.OtomadHelper.V4 {
 			ytp_min_length = "最小长度",
 			ytp_max_length = "最大长度",
 			ytp_chorus = "合唱",
-			ytp_pitch_change = "更改音调",
+			ytppitchWithSheetShift_change = "更改音调",
 			ytp_vibrato = "颤音（概率性附加波浪效果）",
 			ytp_reverse = "倒放",
 			ytp_delay = "延迟",
@@ -49521,7 +49572,7 @@ namespace Otomad.VegasScripts.OtomadHelper.V4 {
 			script_translator = "脚本翻译",
 			documentation = "说明文档",
 			ranne = "兰音",
-			why_ok_btn_is_disabled_info = "请按照下列步骤依次检查问题：",
+			why_ok_btn_is_disabled_info = "请按照下列步骤依次检查问题",
 			why_ok_btn_is_disabled_no_audio_and_video_enabled = "“生成音频”与“生成画面”被同时取消勾选。请至少勾选生成其中一项。",
 			why_ok_btn_is_disabled_no_media_take = "所选的媒体素材来源不包含任何有效媒体资源。",
 			why_ok_btn_is_disabled_no_midi_select = "若要生成音 MAD / YTPMV，请先选择一份 MIDI 序列文件。",
@@ -49535,7 +49586,7 @@ namespace Otomad.VegasScripts.OtomadHelper.V4 {
 			no_media_exception = "错误：未选择媒体文件。\n\n请重新打开脚本参数配置对话框，然后在“媒体属性”分组中点击“浏览”按钮，打开一项有效的媒体文件。",
 			no_track_info_exception = "错误：MIDI 文件中不包含任何音轨。\n\n可能的原因：\n\n1. 该 MIDI 文件中确实没有任何音轨。\n这很有可能是你忘记从宿主软件中导出 MIDI 音轨了，请再检查一遍你的原始项目。\n如果你使用的是 FL Studio，请务必确保在导出 MIDI 之前执行了“准备进行 MIDI 导出”宏操作。\n\n2. 该 MIDI 文件格式不受支持或已损坏。\n请用宿主软件导入该 MIDI，然后重新导出一份新的 MIDI 文件。\n由于 NAudio.Midi 库支持的 MIDI 种类数目不全面，脚本不保证都能够正确读取。",
 			no_midi_track_selected_exception = "错误：没有选择任何 MIDI 音轨。\n\n解决方法：请选择至少一条 MIDI 音轨。",
-			no_plugin_pitch_shift_exception = "错误：无法调用移调插件。\n\n请按照教程文档 {0} 的指引正确操作。\n不过，根据这个更新版本的脚本，按理应当是中英文版本均可正常运行的。\n因此很有可能你是使用其它语言的 Vegas 造成的。",
+			no_pluginpitchWithSheetShift_shift_exception = "错误：无法调用移调插件。\n\n请按照教程文档 {0} 的指引正确操作。\n不过，根据这个更新版本的脚本，按理应当是中英文版本均可正常运行的。\n因此很有可能你是使用其它语言的 Vegas 造成的。",
 			no_plugin_presets_exception = "错误：无法调用移调插件的预设效果。\n\n请按照教程文档 {0} 的指引正确操作。\n确保在移调插件中手动添加了所有的 25 套预设，且命名正确。\n\n补充说明：具体可见上述链接专栏中对于安装方法的说明。这 25 套预设是上下一个八度以内的所有变调种类，\n缺少任何一套都有可能出错。手动添加预设的确非常麻烦，但 Vegas 无法使用脚本来指定变调的具体参数，\n因此只好绕这个弯子。",
 			no_plugin_name_exception = "错误：无法调用{0}插件。\n\n可能你使用的 Vegas 版本不支持该插件。",
 			no_take_exception_ps = "补充说明：若仍不能解决，说明该素材文件可能是 Vegas 不支持的格式，\n可以手动把该文件拖入 Vegas 中看一下是否视频音频都正常。",
@@ -49548,7 +49599,7 @@ namespace Otomad.VegasScripts.OtomadHelper.V4 {
 			no_selected_media_exception = "错误：没有在项目媒体窗口中选择任何媒体。\n\n请在项目媒体窗口中选择一项媒体，然后重新打开参数配置窗口，并在素材设置中选择“所选项目媒体”。\n\n",
 			no_selected_clip_exception_short = "错误：没有在轨道中选择任何剪辑。",
 			no_selected_clip_exception = "错误：没有在轨道中选择任何剪辑。\n\n请在轨道中选择一段剪辑，然后重新打开参数配置窗口，并在素材设置中选择“所选轨道事件”。\n\n",
-			no_time_stretch_pitch_shift_exception = "错误：选定素材音调转换方法被设置为不调音。\n\n很有可能你使用的是“所选轨道事件”。出现了这种错误不怪你，要怪就怪 Vegas 这种脑残设计。\n\n解决方法：请重新选中你的轨道剪辑，右键音频部分，选择底部的“属性”。将“时间拉伸/音调转换”的“方法”设定为“élastique”。\n然后点击确定即可。\n\n补充说明：如果某段音频事件没有进行变调操作，然后打开了它的属性，那么其属性中的“时间拉伸/音调转换”的“方法”会被\n自动修改为“无”，点击确定就会生效。这时你会发现键盘上的 +、- 键调音操作无效了。这时必须重新打开音频事件的属性，\n将“时间拉伸/音调转换”的“方法”设定为“élastique”，不必设置“音调更改”，点击确定即可。",
+			no_time_stretchpitchWithSheetShift_shift_exception = "错误：选定素材音调转换方法被设置为不调音。\n\n很有可能你使用的是“所选轨道事件”。出现了这种错误不怪你，要怪就怪 Vegas 这种脑残设计。\n\n解决方法：请重新选中你的轨道剪辑，右键音频部分，选择底部的“属性”。将“时间拉伸/音调转换”的“方法”设定为“élastique”。\n然后点击确定即可。\n\n补充说明：如果某段音频事件没有进行变调操作，然后打开了它的属性，那么其属性中的“时间拉伸/音调转换”的“方法”会被\n自动修改为“无”，点击确定就会生效。这时你会发现键盘上的 +、- 键调音操作无效了。这时必须重新打开音频事件的属性，\n将“时间拉伸/音调转换”的“方法”设定为“élastique”，不必设置“音调更改”，点击确定即可。",
 			read_config_fail_exception = "错误：读取参数配置文件失败。\n\n很遗憾你遇到了这种不可预见的错误。我们将会清除用户配置设置并恢复为默认值以便解决问题。\n建议将这种错误告诉作者以便快速解决问题。\n将会退出此脚本，然后劳烦阁下手动重新打开此脚本。",
 			fail_to_select_clips_exception = "错误：选取轨道剪辑出错。\n\n请先在轨道窗口中选取部分轨道剪辑。",
 			fail_to_select_tracks_exception = "错误：选取轨道出错。\n\n请先在轨道窗口中选取部分视频轨道。",
@@ -49652,7 +49703,7 @@ namespace Otomad.VegasScripts.OtomadHelper.V4 {
 			insert_a_new_empty_track = "插入新的空音轨",
 			dispatch_instrument_to_channel = "为通道指派乐器",
 			export_loop_region_only = "仅导出循环区域",
-			failed_to_quick_config = "MIDI 文件路径已变更或未定义，无法执行快速生成操作，请直接打开配置界面手动配置。",
+			failed_to_quick_config = "现在无法执行快速生成操作，请直接打开配置界面手动配置。",
 			video_clips = "视频剪辑",
 			audio_clips = "音频剪辑",
 			hide = "隐藏",
@@ -49747,7 +49798,8 @@ namespace Otomad.VegasScripts.OtomadHelper.V4 {
 			syncopator_tooltip = "点选多项素材，将匹配节奏通过自动踩点依次轮流应用这些素材。",
 			orchestra_tooltip = "点选多项素材，它们将依次映射到可用的乐曲多音轨（多余的素材或音轨会被剔除）。",
 			consonant_tooltip = "为防止辅音被拉伸或延迟，可以将同一音视频素材的辅音与元音部分分割开，以便于为素材的辅音部分应用特殊优化。\n若至少选中两段音频剪辑或视频剪辑，则第一段被视为首辅音部分，第二段被视为元音部分，第三段（如果有）被视为尾辅音部分。",
-			shupelunker_tooltip = "原音系战法：一种不调音的音 MAD 制作手法。它在不改变音高的情况下，通过使用与旋律音高相同的原素材片段来演奏旋律。\n鞑靼战法：同样不改变音高，它通过切分素材而非调音来使素材与原曲节拍同步。",
+			shupelunker_tooltip = "一种不调音的音 MAD 制作手法。它在不改变音高的情况下，通过使用与旋律音高相同的原素材片段来演奏旋律。",
+			tartar_tooltip = "另一种不调音的音 MAD 制作手法。同样不改变音高，它通过切分素材而非调音来使素材与原曲节拍同步。",
 			failed_to_convert_tuning_method_count_warning = "警告：{0} 段音频事件转换调音算法失败！\n\n这些音频事件可能不包含有效的音频流，它们已被跳过执行转换。",
 			move_cursor_after_completion = "生成完成后将光标移动到",
 			move_cursor_to_original = "原位置",
@@ -49770,8 +49822,8 @@ namespace Otomad.VegasScripts.OtomadHelper.V4 {
 			match_cut_repeat_round = "每轮重复总数",
 			apply_now = "立即应用",
 			match_cut_repeat_round_tooltip = "设为 0 意味着可以无限循环。",
-			auto_base_pitch = "自动校音 (实验性)",
-			auto_base_pitch_tooltip = "开启后，则手动指定的原始音高值将永远不会被采用，除非检测音高失败。",
+			auto_basepitchWithSheetShift = "自动校音 (实验性)",
+			auto_basepitchWithSheetShift_tooltip = "开启后，则手动指定的原始音高值将永远不会被采用，除非检测音高失败。",
 			play = "播放",
 			stop = "停止",
 			play_selected_track = "播放所选音轨",
@@ -49894,14 +49946,14 @@ namespace Otomad.VegasScripts.OtomadHelper.V4 {
 				crop = "Crop",
 				bz_masking = "Bézier Masking",
 				cookie_cutter = "Cookie Cutter",
-				check_pitch_shift_presets = "Checking whether the presets of the Pitch Shift plugin are available...",
-				no_pitch_shift_presets = "Since you tried to tune using the \"Pitch Shift\" effect plugin, the system found that you did not fully configure all the audio presets you needed. The script can attempt to add presets for you, which may fail. If that fails, follow the instructions for using the tutorial manually. Would you like the script to automatically add presets for you?",
-				yes_to_add_pitch_shift_presets = "Auto Add",
-				no_to_add_pitch_shift_presets = "Back",
-				no_pitch_shift_presets_title = "Not all Pitch Shift presets found",
-				add_pitch_shift_presets_successful = "Finish adding presets!",
-				add_pitch_shift_presets_fail = "Failed to add presets!",
-				add_pitch_shift_presets_fail_title = "Unfortunately",
+				checkpitchWithSheetShift_shift_presets = "Checking whether the presets of the Pitch Shift plugin are available...",
+				nopitchWithSheetShift_shift_presets = "Since you tried to tune using the \"Pitch Shift\" effect plugin, the system found that you did not fully configure all the audio presets you needed. The script can attempt to add presets for you, which may fail. If that fails, follow the instructions for using the tutorial manually. Would you like the script to automatically add presets for you?",
+				yes_to_addpitchWithSheetShift_shift_presets = "Auto Add",
+				no_to_addpitchWithSheetShift_shift_presets = "Back",
+				nopitchWithSheetShift_shift_presets_title = "Not all Pitch Shift presets found",
+				addpitchWithSheetShift_shift_presets_successful = "Finish adding presets!",
+				addpitchWithSheetShift_shift_presets_fail = "Failed to add presets!",
+				addpitchWithSheetShift_shift_presets_fail_title = "Unfortunately",
 				ensure_load_presets = "Are you sure you want to load presets?",
 				ensure_unload_presets = "Are you sure you want to unload presets?",
 				reverse_suffix_tag = " (Reversed)",
@@ -50035,12 +50087,12 @@ namespace Otomad.VegasScripts.OtomadHelper.V4 {
 				ascending = "Ascending",
 				change_tune_method = "Change Tuning Method",
 				change_tune_method_info = "Only tuning methods in audio event properties are supported, not in the Pitch Shift plugin.",
-				time_stretch_pitch_shift = "Time stretch / pitch shift",
+				time_stretchpitchWithSheetShift_shift = "Time stretch / pitch shift",
 				formant_change = "Formant shift",
 				pitch_change = "Pitch",
 				method = "Method",
 				pitch_lock = "Lock to strech",
-				lock_pitch_instead_of_rate = "Lock pitch instead of rate",
+				lockpitchWithSheetShift_instead_of_rate = "Lock pitch instead of rate",
 				none = "None",
 				classic = "Classic",
 				elastique_pro = "Professional",
@@ -50129,7 +50181,7 @@ namespace Otomad.VegasScripts.OtomadHelper.V4 {
 				square_wave = "Square",
 				sawtooth_wave = "Sawtooth",
 				tune_method_tooltip = "\"Pitch Shift Audio Effect Plugin\" indicates using the \"Pitch Shift\" effect plugin in \"Audio FX\" to change pitch, and the presets requires to be configured.\n\"Elastic Pitch Change\" indicates using the \"Élastique\" algorithm to change pitch, that is, the + and - keys on the keyboard directly change pitch, with pitch range limitations.\n\"Classic Pitch Change\" indicates using the algorithm from Vegas Video 2.0 through Vegas Pro 8.0 to change pitch, with pitch range limitations.\n\"Scaleless Tuning\" indicates locking the stretch and pitch, and changes the stretch to get the corresponding pitch regardless of the actual note pitch.\n\"Granular Oscillator\" simulates a specific pitch by repeatedly playing a short sample rapidly over a specific period, generates a pulse sequence corresponds to the pitch and\nforms a continuous pitch by exploiting the perception fusion effect of the human ear on fast pulses.",
-				audio_lock_stretch_pitch_tooltip = "Uses resampling to change pitch as speed changes. Due to not stretching the audio, the sound quality will be better.\nIf the \"Elastic Pitch Change\" or \"Classic Pitch Change\" method is used, the stretch audio will be disabled.",
+				audio_lock_stretchpitchWithSheetShift_tooltip = "Uses resampling to change pitch as speed changes. Due to not stretching the audio, the sound quality will be better.\nIf the \"Elastic Pitch Change\" or \"Classic Pitch Change\" method is used, the stretch audio will be disabled.",
 				alt_tuning_method_tooltip = "Handles notes that out of range with an alternative method.\n\"Switch to Pitch Shift Audio Effect Plugin\" indicates reaching any pitch by using the Pitch Shift Audio Effect Plugin repeatedly.\n\"Raise/Lower Octaves\" indicates avoiding at least dissonant intervals by raising or lowering the octave scale to the range of {0}.\n\"Raise/Lower Octaves (Experimental)\" same as above, but the range extends to {1}. If locks stretch and pitch, the range extends to {2}.\nPlease use with caution as it may cause Vegas to crash.\n\"Dock at Top/Bottom\" indicates docking at the highest or lowest key within the range of {0}.\n\"Silent\" indicates muting those notes.",
 				preview_beep_duration_tooltip = "The duration of pre-listening to the base pitch.\nUnit: milliseconds.",
 				preview_tune_audio_tooltip = "If checked, the audio source will be tuned to the tonic central C when pre-listening the audio.\nOtherwise, the tone which set by the base pitch will be produced when pre-listening the base pitch.",
@@ -50139,7 +50191,7 @@ namespace Otomad.VegasScripts.OtomadHelper.V4 {
 				sheet_line_thickness_tooltip = "The thickness of the sheet lines while generating staff. When the thickness reaches 100%, the sheet lines will occupy the entire sheet lines spacing.\nUnit: percentage.",
 				sheet_relative_tooltip = "After checking, the pixel unit of the parameters filled below will be positioned relative to the size of 1920 × 1080;\notherwise, it will be positioned based on the project size.",
 				sheet_relative = "Using relative values",
-				preview_base_pitch_tooltip = "Please make sure that the sound is turned on and the sound scheme is not set to the silent.\nIf there is still no work, please restart your system.",
+				preview_basepitchWithSheetShift_tooltip = "Please make sure that the sound is turned on and the sound scheme is not set to the silent.\nIf there is still no work, please restart your system.",
 				ytp_max_length_tooltip = "Specify the maximum length of a single track clip.\nUnit: milliseconds.",
 				ytp_min_length_tooltip = "Specify the minimum length of a single track clip.\nUnit: milliseconds.",
 				file = "&File",
@@ -50230,9 +50282,9 @@ namespace Otomad.VegasScripts.OtomadHelper.V4 {
 				fade_out = "Fade out",
 				tune = "Tuning",
 				tune_method = "Tuning method",
-				base_pitch = "Base pitch",
+				basepitchWithSheetShift = "Base pitch",
 				preview_listen = "Prelisten",
-				preview_base_pitch = "Prelisten the &base pitch",
+				preview_basepitchWithSheetShift = "Prelisten the &base pitch",
 				preview_audio = "&Prelisten audio",
 				stop_preview_audio = "Stop &prelistening",
 				preview = "Prelisten",
@@ -50247,7 +50299,7 @@ namespace Otomad.VegasScripts.OtomadHelper.V4 {
 				audio_stretch = "Stretch",
 				audio_loop = "Loop",
 				audio_normalize = "Normalize",
-				audio_lock_stretch_pitch = "Lock stretch and pitch",
+				audio_lock_stretchpitchWithSheetShift = "Lock stretch and pitch",
 				auto_pan = "Auto pan",
 				velocity = "Velocity",
 				mapping_velocity = "Mapping Velocity",
@@ -50372,7 +50424,7 @@ namespace Otomad.VegasScripts.OtomadHelper.V4 {
 				ytp_min_length = "Minimum length",
 				ytp_max_length = "Maximum length",
 				ytp_chorus = "Chorus",
-				ytp_pitch_change = "Change Pitch",
+				ytppitchWithSheetShift_change = "Change Pitch",
 				ytp_vibrato = "Vibrato (likely attach wave effect)",
 				ytp_reverse = "Reverse",
 				ytp_delay = "Delay",
@@ -50513,7 +50565,7 @@ namespace Otomad.VegasScripts.OtomadHelper.V4 {
 				script_translator = "Translator",
 				documentation = "Documentation",
 				ranne = "otomad",
-				why_ok_btn_is_disabled_info = "Please follow these steps to check the problem in turn:",
+				why_ok_btn_is_disabled_info = "Please follow these steps to check the problem in turn",
 				why_ok_btn_is_disabled_no_audio_and_video_enabled = "Enabled Audio and Enabled Video are both unchecked. Please check to enable at least one of them.",
 				why_ok_btn_is_disabled_no_media_take = "The selected media sources does not contain any valid media takes.",
 				why_ok_btn_is_disabled_no_midi_select = "To generate YTPMV/otoMAD, select a MIDI sequence file first.",
@@ -50527,7 +50579,7 @@ namespace Otomad.VegasScripts.OtomadHelper.V4 {
 				no_media_exception = "Error: No media file selected.\n\nPlease reopen the script configuration dialog box, and then click the \"Browse\" button in the \"Media Configuration\" group to open a valid media file.",
 				no_track_info_exception = "Error: The MIDI file does not contain any tracks.\n\nPossible reasons:\n\n1. There are indeed no tracks in this MIDI file.\nIt is highly likely that you forgot to export any MIDI tracks from the host software. Please double check your original project.\nIf you are using FL Studio, make sure to perform the \"Prepare for MIDI Export\" macro operation before exporting MIDI.\n\n2. The MIDI file format is unsupported or corrupted.\nPlease import the MIDI using the host software and then re-export a new MIDI file.\nDue to the incomplete range of MIDI types supported by the NAudio.Midi library, the script cannot guarantee that they will all be read correctly.",
 				no_midi_track_selected_exception = "Error: No MIDI track selected.\n\nSolution: Please select at least one MIDI track.",
-				no_plugin_pitch_shift_exception = "Error: Unable to call the Pitch Shift plugin.\n\nPlease follow the instructions of the tutorial document {0} to operate correctly.\nHowever, according to this updated version of the script, the Chinese and English versions should work properly.\nSo it is very likely that you are using Vegas in other languages.",
+				no_pluginpitchWithSheetShift_shift_exception = "Error: Unable to call the Pitch Shift plugin.\n\nPlease follow the instructions of the tutorial document {0} to operate correctly.\nHowever, according to this updated version of the script, the Chinese and English versions should work properly.\nSo it is very likely that you are using Vegas in other languages.",
 				no_plugin_presets_exception = "Error: Cannot call the preset effect of the Pitch Shift plugin.\n\nPlease follow the instructions of the tutorial document {0} to operate correctly.\nMake sure that all 25 presets are manually added in the transposition plugin and named correctly.\n\nSupplementary explanation: For details, please refer to the explanation of the installation method in the above link column. These 25 presets are all the types of pitch changes within the next octave.\nMissing any of them may cause errors. It is indeed very troublesome to manually add presets, but Vegas cannot use scripts to specify the specific parameters of\nthe pitch shift, so I had to go around this trick.",
 				no_plugin_name_exception = "Error: The {0} plugin could not be called.\n\nMaybe the version of Vegas you are using does not support that plugin.",
 				no_take_exception_ps = "Supplementary note: If it still cannot be resolved, it means that the media file may be in a format not supported by Vegas.\nYou can manually drag the file into Vegas to see if the video and audio files are working properly.",
@@ -50540,7 +50592,7 @@ namespace Otomad.VegasScripts.OtomadHelper.V4 {
 				no_selected_media_exception = "Error: No media is selected in the project media window.\n\nPlease select a media in the project media window, then reopen the configuration dialog, and select \"selected media file\" in the source configuration.\n\n",
 				no_selected_clip_exception_short = "Error: No clips are selected in the track.",
 				no_selected_clip_exception = "Error: No clips are selected in the track.\n\nPlease select a clip in the track, then reopen the configuration dialog, and select \"selected track clips\" in the source configuration.\n\n",
-				no_time_stretch_pitch_shift_exception = "Error: The pitch conversion method of the selected clip is set to no tuning.\n\nMost likely you are using \"selected track clips\". You are not to blame for this error, but for the brain-dead design of Vegas.\n\nSolution: Please reselect your track clips, right-click the audio part, and select \"Properties\" at the bottom. Set the \"Method\" of \"Time Stretch/Pitch Conversion\" to \"élastique\".\nThen click OK.\n\nSupplementary note: If an audio event has not been transposed and its properties are opened, then the “Method” of “Time Stretch/Pitch Conversion” in its properties will be\nautomatically modified to “None”, and click OK. Take effect. At this time, you will find that the + and-key tuning operations on the keyboard are invalid. At this time, you must reopen the properties of the audio event,\nset the \"Method\" of \"Time Stretch/Pitch Conversion\" to \"élastique\", you don't need to set \"Pitch Change\", just click OK.",
+				no_time_stretchpitchWithSheetShift_shift_exception = "Error: The pitch conversion method of the selected clip is set to no tuning.\n\nMost likely you are using \"selected track clips\". You are not to blame for this error, but for the brain-dead design of Vegas.\n\nSolution: Please reselect your track clips, right-click the audio part, and select \"Properties\" at the bottom. Set the \"Method\" of \"Time Stretch/Pitch Conversion\" to \"élastique\".\nThen click OK.\n\nSupplementary note: If an audio event has not been transposed and its properties are opened, then the “Method” of “Time Stretch/Pitch Conversion” in its properties will be\nautomatically modified to “None”, and click OK. Take effect. At this time, you will find that the + and-key tuning operations on the keyboard are invalid. At this time, you must reopen the properties of the audio event,\nset the \"Method\" of \"Time Stretch/Pitch Conversion\" to \"élastique\", you don't need to set \"Pitch Change\", just click OK.",
 				read_config_fail_exception = "Error: Failed to read the parameter configuration file.\n\nUnfortunately you encountered this unforeseen error. We will clear the user configuration settings and restore them to default settings in order to solve the problem.\nIt is recommended to tell the author of this error in order to solve the problem quickly.\nThis script will be exited, and then I will bother you to reopen it manually.",
 				fail_to_select_clips_exception = "Error: Error selecting track clips.\n\nPlease select some track clips in the track window first.",
 				fail_to_select_tracks_exception = "Error: Error selecting tracks.\n\nPlease select some video tracks in the track window first.",
@@ -50644,7 +50696,7 @@ namespace Otomad.VegasScripts.OtomadHelper.V4 {
 				insert_a_new_empty_track = "Insert a new empty track",
 				dispatch_instrument_to_channel = "Dispatch instrument to channel",
 				export_loop_region_only = "Export loop region only",
-				failed_to_quick_config = "The MIDI file path has been changed or not defined, and the quick generation operation cannot be performed. Please open the configuration UI directly for manual configuration.",
+				failed_to_quick_config = "Cannot perform the quick generation operation. Please open the configuration UI directly for manual configuration.",
 				video_clips = "Video clips",
 				audio_clips = "Audio clips",
 				hide = "Hide",
@@ -50739,7 +50791,8 @@ namespace Otomad.VegasScripts.OtomadHelper.V4 {
 				syncopator_tooltip = "Select multiple sources that will be applied in turn by synchronizing the beat automatically.",
 				orchestra_tooltip = "Select multiple sources that will be mapped to available score multitracks in order (excess sources or tracks will be omitted).",
 				consonant_tooltip = "To prevent consonants from being stretched or delayed, you can separate the consonant and vowel parts of the same audio or video source so that special optimization can be applied to the consonant part of the source.\nIf at least two audio or video clips are selected, the first clip is considered the initial consonant part, the second clip is considered the vowel part, and the third segment (if any) is considered the final consonant part.",
-				shupelunker_tooltip = "Shupelunker Tactics: a non-tuning YTPMV/otoMAD creation technique. It plays the melody by using the source clips that have the same pitch to the melody, without tuning.\nTartar Tactics: also unpitched. It synchronizes the source with the beat by chopping it rather than tuning it.",
+				shupelunker_tooltip = "A non-tuning YTPMV/otoMAD creation technique. It plays the melody by using the source clips that have the same pitch to the melody, without tuning.",
+				tartar_tooltip = "Another non-tuning YTPMV/otoMAD creation technique. It also unpitched. It synchronizes the source with the beat by chopping it rather than tuning it.",
 				failed_to_convert_tuning_method_count_warning = "Warning: Failed to convert tuning algorithm for {0} audio events!\n\nThese audio events may not contain valid audio streams, so they have been skipped for conversion.",
 				move_cursor_after_completion = "After completion, move the cursor to",
 				move_cursor_to_original = "Original position",
@@ -50806,14 +50859,14 @@ namespace Otomad.VegasScripts.OtomadHelper.V4 {
 				crop = "修剪",
 				bz_masking = "貝茲蒙版",
 				cookie_cutter = "區域裁切",
-				check_pitch_shift_presets = "正在檢查移調外掛的預設是否可用⋯⋯",
-				no_pitch_shift_presets = "由於你試圖使用「移調」效果外掛調音，但是系統發現你並沒有完全配置好所需的所有音效預設。你可嘗試由腳本嘗試為你自動添加預設，可能會添加失敗。如果失敗，則請按照使用教程的說明來手動操作。是否由腳本為你自動添加預設？",
-				yes_to_add_pitch_shift_presets = "自動添加",
-				no_to_add_pitch_shift_presets = "返回配置",
-				no_pitch_shift_presets_title = "未找到所有的移調音效預設",
-				add_pitch_shift_presets_successful = "添加預設完成！",
-				add_pitch_shift_presets_fail = "添加預設失敗！",
-				add_pitch_shift_presets_fail_title = "很遺憾",
+				checkpitchWithSheetShift_shift_presets = "正在檢查移調外掛的預設是否可用⋯⋯",
+				nopitchWithSheetShift_shift_presets = "由於你試圖使用「移調」效果外掛調音，但是系統發現你並沒有完全配置好所需的所有音效預設。你可嘗試由腳本嘗試為你自動添加預設，可能會添加失敗。如果失敗，則請按照使用教程的說明來手動操作。是否由腳本為你自動添加預設？",
+				yes_to_addpitchWithSheetShift_shift_presets = "自動添加",
+				no_to_addpitchWithSheetShift_shift_presets = "返回配置",
+				nopitchWithSheetShift_shift_presets_title = "未找到所有的移調音效預設",
+				addpitchWithSheetShift_shift_presets_successful = "添加預設完成！",
+				addpitchWithSheetShift_shift_presets_fail = "添加預設失敗！",
+				addpitchWithSheetShift_shift_presets_fail_title = "很遺憾",
 				ensure_load_presets = "確定加載預設？",
 				ensure_unload_presets = "確定卸載預設？",
 				reverse_suffix_tag = "（反轉）",
@@ -50947,12 +51000,12 @@ namespace Otomad.VegasScripts.OtomadHelper.V4 {
 				ascending = "遞增次序",
 				change_tune_method = "更改調音算法",
 				change_tune_method_info = "僅支援音訊事件内容中的調音方法，不支援「移調」外掛中的調音方法。",
-				time_stretch_pitch_shift = "時間伸展/音調偏移",
+				time_stretchpitchWithSheetShift_shift = "時間伸展/音調偏移",
 				formant_change = "共振峰移位",
 				pitch_change = "音調更改",
 				method = "方法",
 				pitch_lock = "鎖定以拉伸",
-				lock_pitch_instead_of_rate = "鎖定音高而不是速度",
+				lockpitchWithSheetShift_instead_of_rate = "鎖定音高而不是速度",
 				none = "無",
 				classic = "古典",
 				elastique_pro = "專業",
@@ -51041,7 +51094,7 @@ namespace Otomad.VegasScripts.OtomadHelper.V4 {
 				square_wave = "方波",
 				sawtooth_wave = "鋸齒波",
 				tune_method_tooltip = "「移調音效外掛」表示使用「音訊 FX」中的「移調」效果外掛改變音調，需要配置預設。\n「彈性音調更改」表示使用「Élastique」演算法改變音調，也就是鍵盤上 +、- 鍵直接改變音調，有音高範圍限制。\n「古典音調更改」表示使用 Vegas Video 2.0 至 Vegas Pro 8.0 中的演算法改變音調，有音高範圍限制。\n「無音階調音」表示鎖定伸展與音調，完全通過更改拉伸值來獲取相應的音調，而不考慮音符的實際音高。\n「粒子振盪器」表示通過將短促的素材取樣音效以特定週期高速重複播放，生成對應音高的脈衝序列，\n利用人耳對快速脈衝的感知融合效應形成連續音高來模擬特定音高。",
-				audio_lock_stretch_pitch_tooltip = "採用重取樣方式，隨著速度變化而改變音高。由於不進行拉伸音訊，音質會更好。\n如果使用的是「彈性音調更改」或「古典音調更改」方法，那麼將會禁用拉伸音訊功能。",
+				audio_lock_stretchpitchWithSheetShift_tooltip = "採用重取樣方式，隨著速度變化而改變音高。由於不進行拉伸音訊，音質會更好。\n如果使用的是「彈性音調更改」或「古典音調更改」方法，那麼將會禁用拉伸音訊功能。",
 				alt_tuning_method_tooltip = "使用另一種平替方法來處理超出音域範圍之外的音符。\n「切換到移調音效外掛」表示通過反復使用移調音訊效果外掛從而達到任意音高。\n「升 / 降八度」表示通過升高或降低八度到 {0} 的音域範圍內來至少避免不協和音程。\n「升 / 降八度（實驗性）」同上，但將音域範圍擴展到 {1}。\n如果鎖定伸展與音調，則音域範圍擴展到 {2}。\n請謹慎使用，有可能會導致 Vegas 崩潰。\n「停靠在邊緣」表示停靠在 {0} 音域範圍內的最高或最低音調。\n「不發聲」表示將那些音符停播。",
 				preview_beep_duration_tooltip = "預聽標準音高所持續的時間。\n單位：毫秒。",
 				preview_tune_audio_tooltip = "勾選後，預聽音訊時會將音訊素材調整到主音高中央 C。\n否則，預聽標準音高將會播放原始音高處所設定的音高。",
@@ -51051,7 +51104,7 @@ namespace Otomad.VegasScripts.OtomadHelper.V4 {
 				sheet_line_thickness_tooltip = "生成五線譜的譜線時，五線譜譜線的粗細。 當粗細值達到 100 % 後，譜線將會占滿整條譜線間距。\n單位：百分比。",
 				sheet_relative_tooltip = "勾選後，下方所填參數的點數單位將以相對於 1920 × 1080\n的尺寸進行定位；反之則以專案尺寸定位。",
 				sheet_relative = "使用相對值",
-				preview_base_pitch_tooltip = "請確保開啟聲音並且未將聲音方案設定為無聲。\n如果仍沒有聲音，請重啟系統。",
+				preview_basepitchWithSheetShift_tooltip = "請確保開啟聲音並且未將聲音方案設定為無聲。\n如果仍沒有聲音，請重啟系統。",
 				ytp_max_length_tooltip = "指定單段軌道剪輯的最大長度。\n單位：毫秒。",
 				ytp_min_length_tooltip = "指定單段軌道剪輯的最小長度。\n單位：毫秒。",
 				file = "檔案(&F)",
@@ -51142,9 +51195,9 @@ namespace Otomad.VegasScripts.OtomadHelper.V4 {
 				fade_out = "漸出　　",
 				tune = "調音",
 				tune_method = "調音管道",
-				base_pitch = "原始音高",
+				basepitchWithSheetShift = "原始音高",
 				preview_listen = "預聽",
-				preview_base_pitch = "預聽標準音高(&B)",
+				preview_basepitchWithSheetShift = "預聽標準音高(&B)",
 				preview_audio = "預聽音訊(&P)",
 				stop_preview_audio = "停止預聽(&P)",
 				preview = "預覽",
@@ -51159,7 +51212,7 @@ namespace Otomad.VegasScripts.OtomadHelper.V4 {
 				audio_stretch = "拉伸音訊",
 				audio_loop = "循環音訊",
 				audio_normalize = "正常化音量",
-				audio_lock_stretch_pitch = "鎖定伸展與音調",
+				audio_lock_stretchpitchWithSheetShift = "鎖定伸展與音調",
 				auto_pan = "自動聲像",
 				velocity = "力度",
 				mapping_velocity = "映射力度",
@@ -51283,7 +51336,7 @@ namespace Otomad.VegasScripts.OtomadHelper.V4 {
 				ytp_min_length = "最小長度",
 				ytp_max_length = "最大長度",
 				ytp_chorus = "合唱",
-				ytp_pitch_change = "更改音調",
+				ytppitchWithSheetShift_change = "更改音調",
 				ytp_vibrato = "顫音（概率性附加波浪效果）",
 				ytp_reverse = "倒放",
 				ytp_delay = "延遲",
@@ -51424,7 +51477,7 @@ namespace Otomad.VegasScripts.OtomadHelper.V4 {
 				script_translator = "腳本翻譯",
 				documentation = "說明文件",
 				ranne = "蘭音",
-				why_ok_btn_is_disabled_info = "請按照下列步驟依次檢查問題：",
+				why_ok_btn_is_disabled_info = "請按照下列步驟依次檢查問題",
 				why_ok_btn_is_disabled_no_audio_and_video_enabled = "「生成音訊」與「生成畫面」被同時取消勾選。請至少勾選生成其中一項。",
 				why_ok_btn_is_disabled_no_media_take = "所選的媒體素材來源不包含任何有效媒體資源。",
 				why_ok_btn_is_disabled_no_midi_select = "若要生成音 MAD / YTPMV，請先選擇一份 MIDI 序列檔案。",
@@ -51438,7 +51491,7 @@ namespace Otomad.VegasScripts.OtomadHelper.V4 {
 				no_media_exception = "錯誤：未選擇媒體檔案。\n\n請重新啟動腳本參數設定對話方塊，然後在「媒體設定」分組中點擊「瀏覽」按鈕，開啟一項有效的媒體檔案。",
 				no_track_info_exception = "錯誤：MIDI 檔案中不包含任何音軌。\n\n可能的原因：\n\n1. 該 MIDI 檔案中確實沒有任何音軌。\n這很有可能是你忘記從宿主軟體中匯出 MIDI 音軌了，請再檢查一遍你的原始專案。\n如果你使用的是 FL Studio，請務必確保在匯出 MIDI 之前執行了“準備進行 MIDI 匯出”宏操作。\n\n2. 該 MIDI 檔案格式不受支援或已損壞。\n請用宿主軟體導入該 MIDI，然後重新匯出一份新的 MIDI 檔案。\n由於 NAudio.Midi 庫支援的 MIDI 種類數目不全面，腳本不保證都能夠正確讀取。",
 				no_midi_track_selected_exception = "錯誤：沒有選擇任何 MIDI 音軌。\n\n解決方法：請選擇至少一條 MIDI 音軌。",
-				no_plugin_pitch_shift_exception = "錯誤：無法調用移調外掛。\n\n請按照教程檔案 {0} 的指引正確操作。\n不過，根據這個更新版本的腳本，按理應當是中英文版本均可正常運行的。\n因此很有可能你是使用其它語言的 Vegas 造成的。",
+				no_pluginpitchWithSheetShift_shift_exception = "錯誤：無法調用移調外掛。\n\n請按照教程檔案 {0} 的指引正確操作。\n不過，根據這個更新版本的腳本，按理應當是中英文版本均可正常運行的。\n因此很有可能你是使用其它語言的 Vegas 造成的。",
 				no_plugin_presets_exception = "錯誤：無法調用移調外掛的預設效果。\n\n請按照教程檔案 {0} 的指引正確操作。\n確保在移調外掛中手動添加了所有的 25 套預設，且命名正確。\n\n補充說明：具體可見上述連結專欄中對於安裝方法的說明。這 25 套預設是上下一個八度以內的所有變調種類，\n缺少任何一套都有可能出錯。手動添加預設的確非常麻煩，但 Vegas 無法使用腳本來指定變調的具體參數，\n囙此只好繞這個彎子。",
 				no_plugin_name_exception = "錯誤：無法調用 {0} 外掛。\n\n可能你使用的 Vegas 版本不支援該外掛。",
 				no_take_exception_ps = "補充說明：若仍不能解决，說明該素材檔案可能是 Vegas 不支援的格式，\n可以手動把該檔案拖入 Vegas 中看一下是否視訊音訊都正常。",
@@ -51451,7 +51504,7 @@ namespace Otomad.VegasScripts.OtomadHelper.V4 {
 				no_selected_media_exception = "錯誤：沒有在專案媒體視窗中選擇任何媒體。\n\n請在專案媒體視窗中選擇一項媒體，然後重新啟動參數設定視窗，並在素材設定中選擇「所選專案媒體」。\n\n",
 				no_selected_clip_exception_short = "錯誤：沒有在軌道中選擇任何剪輯。",
 				no_selected_clip_exception = "錯誤：沒有在軌道中選擇任何剪輯。\n\n請在軌道中選擇一段剪輯，然後重新啟動參數設定視窗，並在素材設定中選擇「所選軌道事件」。\n\n",
-				no_time_stretch_pitch_shift_exception = "錯誤：選定素材音調轉換方法被設定為不調音。\n\n很有可能你使用的是「所選軌道事件」。出現了這種錯誤不怪你，要怪就怪 Vegas 這種腦殘設計。\n\n解決方法：請重新選中你的軌道剪輯，右鍵音訊部分，選擇底部的「內容」。將「時間伸展/音調偏移」的「方式」設定為“élastique”。\n然後點擊確定即可。\n\n補充說明：如果某段音訊事件沒有進行變調操作，然後開啟了它的內容，那麼其內容中的「時間伸展/音調偏移」的「方式」會被\n自動修改為「無」，點擊確定就會生效。這時你會發現鍵盤上的 +、- 鍵調音操作無效了。這時必須重新開啟音訊事件的內容，\n將「時間伸展/音調偏移」的「方式」設定為“élastique”，不必設定「音調更改」，點擊確定即可。",
+				no_time_stretchpitchWithSheetShift_shift_exception = "錯誤：選定素材音調轉換方法被設定為不調音。\n\n很有可能你使用的是「所選軌道事件」。出現了這種錯誤不怪你，要怪就怪 Vegas 這種腦殘設計。\n\n解決方法：請重新選中你的軌道剪輯，右鍵音訊部分，選擇底部的「內容」。將「時間伸展/音調偏移」的「方式」設定為“élastique”。\n然後點擊確定即可。\n\n補充說明：如果某段音訊事件沒有進行變調操作，然後開啟了它的內容，那麼其內容中的「時間伸展/音調偏移」的「方式」會被\n自動修改為「無」，點擊確定就會生效。這時你會發現鍵盤上的 +、- 鍵調音操作無效了。這時必須重新開啟音訊事件的內容，\n將「時間伸展/音調偏移」的「方式」設定為“élastique”，不必設定「音調更改」，點擊確定即可。",
 				read_config_fail_exception = "錯誤：讀取參數設定檔失敗。\n\n很遺憾你遇到了這種不可預見的錯誤。我們將會清除使用者組態設定並恢復為預設值以便解决問題。\n建議將這種錯誤告訴作者以便快速解决問題。\n將會退出此腳本，然後勞煩閣下手動重新啟動此腳本。",
 				fail_to_select_clips_exception = "錯誤：選取軌道剪輯出錯。\n\n請先在軌道視窗中選取部分軌道剪輯。",
 				fail_to_select_tracks_exception = "錯誤：選取軌道出錯。\n\n請先在軌道視窗中選取部分視訊軌道。",
@@ -51555,7 +51608,7 @@ namespace Otomad.VegasScripts.OtomadHelper.V4 {
 				insert_a_new_empty_track = "插入新的空音軌",
 				dispatch_instrument_to_channel = "為通道指派樂器",
 				export_loop_region_only = "僅導出循環區域",
-				failed_to_quick_config = "MIDI 檔案路徑已變更或未定義，無法執行快速生成操作，請直接打開配置介面手動配置。",
+				failed_to_quick_config = "現在無法執行快速生成操作，請直接打開配置介面手動配置。",
 				video_clips = "視訊剪輯",
 				audio_clips = "音訊剪輯",
 				hide = "隱藏",
@@ -51650,7 +51703,8 @@ namespace Otomad.VegasScripts.OtomadHelper.V4 {
 				syncopator_tooltip = "點選多項素材，將匹配節奏通過自動踩點依次輪流應用這些素材。",
 				orchestra_tooltip = "點選多項素材，它們將依次映射到可用的樂曲多音軌（多餘的素材或音軌會被剔除）。",
 				consonant_tooltip = "為防止輔音被拉伸或延遲，可以將同一音視頻素材的輔音與母音部分分割開，以便於為素材的輔音部分應用特殊優化。\n若至少選中兩段音訊剪輯或視訊短片，則第一段被視為首輔音部分，第二段被視為母音部分，第三段（如果有）被視為尾輔音部分。",
-				shupelunker_tooltip = "原音系戰法：一種不調音的音 MAD 製作手法。它在不改變音高的情況下，通過使用與旋律音高相同的原素材片段來演奏旋律。\n韃靼戰法：同樣不改變音高，它通過切分素材而非調音來使素材與原曲節拍同步。",
+				shupelunker_tooltip = "一種不調音的音 MAD 製作手法。它在不改變音高的情況下，通過使用與旋律音高相同的原素材片段來演奏旋律。",
+				tartar_tooltip = "另一種不調音的音 MAD 製作手法。同樣不改變音高，它通過切分素材而非調音來使素材與原曲節拍同步。",
 				failed_to_convert_tuning_method_count_warning = "警告：{0} 段音訊事件轉換調音演算法失敗！\n\n這些音訊事件可能不包含有效的音訊流，它們已被跳過執行轉換。",
 				move_cursor_after_completion = "生成完成後將游標移動到",
 				move_cursor_to_original = "原位置",
@@ -51717,14 +51771,14 @@ namespace Otomad.VegasScripts.OtomadHelper.V4 {
 				crop = "クロップ",
 				bz_masking = "ベジェマスキング",
 				cookie_cutter = "クッキーカッター",
-				check_pitch_shift_presets = "ピッチシフトプラグインのプリセットが使用可能かどうかを確認しています...",
-				no_pitch_shift_presets = "「ピッチシフト」エフェクトプラグインを使用してチューニングしようとしたため、システムは、必要なすべてのオーディオプリセットを完全に構成していないことを検出しました。スクリプトはプリセットの追加を試みることができますが、失敗する可能性があります。それが失敗した場合は、チュートリアルを手動で使用するための指示に従ってください。スクリプトでプリセットを自動的に追加しますか？",
-				yes_to_add_pitch_shift_presets = "自動的に追加",
-				no_to_add_pitch_shift_presets = "構成に戻る",
-				no_pitch_shift_presets_title = "すべてのピッチシフトプリセットが見つからない",
-				add_pitch_shift_presets_successful = "プリセットの追加を完了してください！",
-				add_pitch_shift_presets_fail = "プリセットの追加に失敗しました！",
-				add_pitch_shift_presets_fail_title = "不幸にも",
+				checkpitchWithSheetShift_shift_presets = "ピッチシフトプラグインのプリセットが使用可能かどうかを確認しています...",
+				nopitchWithSheetShift_shift_presets = "「ピッチシフト」エフェクトプラグインを使用してチューニングしようとしたため、システムは、必要なすべてのオーディオプリセットを完全に構成していないことを検出しました。スクリプトはプリセットの追加を試みることができますが、失敗する可能性があります。それが失敗した場合は、チュートリアルを手動で使用するための指示に従ってください。スクリプトでプリセットを自動的に追加しますか？",
+				yes_to_addpitchWithSheetShift_shift_presets = "自動的に追加",
+				no_to_addpitchWithSheetShift_shift_presets = "構成に戻る",
+				nopitchWithSheetShift_shift_presets_title = "すべてのピッチシフトプリセットが見つからない",
+				addpitchWithSheetShift_shift_presets_successful = "プリセットの追加を完了してください！",
+				addpitchWithSheetShift_shift_presets_fail = "プリセットの追加に失敗しました！",
+				addpitchWithSheetShift_shift_presets_fail_title = "不幸にも",
 				ensure_load_presets = "プリセットをロードしてもよろしいですか？",
 				ensure_unload_presets = "プリセットをアンロードしてもよろしいですか？",
 				reverse_suffix_tag = "（逆方向）",
@@ -51858,12 +51912,12 @@ namespace Otomad.VegasScripts.OtomadHelper.V4 {
 				ascending = "昇順",
 				change_tune_method = "チューニング方法の変更",
 				change_tune_method_info = "オーディオイベントのプロパティでのみチューニングメソッドは、ピッチシフトプラグインではサポートされていません。",
-				time_stretch_pitch_shift = "タイム ストレッチ/ピッチ シフト",
+				time_stretchpitchWithSheetShift_shift = "タイム ストレッチ/ピッチ シフト",
 				formant_change = "フォルマントを保つ",
 				pitch_change = "ピッチの変更",
 				method = "方法",
 				pitch_lock = "ストレッチにロック",
-				lock_pitch_instead_of_rate = "速度ではなくピッチをロック",
+				lockpitchWithSheetShift_instead_of_rate = "速度ではなくピッチをロック",
 				none = "なし",
 				elastique = "エラスティック",
 				classic = "クラシック",
@@ -51953,7 +52007,7 @@ namespace Otomad.VegasScripts.OtomadHelper.V4 {
 				square_wave = "方形波",
 				sawtooth_wave = "鋸歯状波",
 				tune_method_tooltip = "「ピッチシフトオーディオエフェクトプラグイン」は、「オーディオFX」の「ピッチシフト」エフェクトプラグインを使用してピッチを変更することを示し、プリセットの設定が必要です。\n「エラスティックピッチチェンジ」は、「エラスティック」アルゴリズムを使用してピッチを変更することを示し、キーボードの+キーと-キーで直接ピッチを変更できますが、ピッチ範囲に制限があります。\n「クラシックピッチチェンジ」は、Vegas Video 2.0からVegas Pro 8.0までのアルゴリズムを使用してピッチを変更することを示し、ピッチ範囲に制限があります。\n「スケールレスチューニング」は、ストレッチとピッチを固定し、実際の音のピッチに関係なく、ストレッチを変更して対応するピッチを取得することを示します。\n「グラニュラーオシレーター」は、特定の期間にわたって短いサンプルを高速で繰り返し再生することで特定のピッチをシミュレートし、ピッチに対応するパルスシーケンスを生成し、高速パルスに対する人間の耳の知覚融合効果を利用して連続的なピッチを形成します。",
-				audio_lock_stretch_pitch_tooltip = "速度変化に合わせてピッチを変更するためにリサンプリングを使用します。音声の引き伸ばしを行わないため、音質が向上します。\n「エラスティックピッチ変更」または「クラシックピッチ変更」方式を使用する場合、音声の引き伸ばしは無効になります。",
+				audio_lock_stretchpitchWithSheetShift_tooltip = "速度変化に合わせてピッチを変更するためにリサンプリングを使用します。音声の引き伸ばしを行わないため、音質が向上します。\n「エラスティックピッチ変更」または「クラシックピッチ変更」方式を使用する場合、音声の引き伸ばしは無効になります。",
 				alt_tuning_method_tooltip = "範囲外の音符を別の方法で処理します。\n「ピッチシフトオーディオエフェクトプラグインに切り替える」は、ピッチシフトオーディオエフェクトプラグインを繰り返し使用することで任意のピッチに到達できることを示します。\n\n「オクターブを上げる/下げる」は、オクターブスケールを{0}の範囲に上げ下げすることで不協和音程を回避できることを示します。\n「オクターブを上げる/下げる（実験的）」は上記と同じですが、範囲が{1}まで拡張されます。ロックが伸縮およびピッチをロックする場合は、範囲が{2}まで拡張されます。Vegasがクラッシュする可能性があるため、注意して使用してください。\n「上/下にドッキング」は、{0}の範囲内で最も高いキーまたは最も低いキーにドッキングできることを示します。\n「サイレント」は、該当する音符をミュートできることを示します。",
 				preview_beep_duration_tooltip = "ベースピッチにプレビューの持続時間。\n単位：ミリ秒。",
 				preview_tune_audio_tooltip = "チェックを付けると、オーディオの予聴時に、オーディオ素材を主音の高い中央Cに調整します。\n標準音の高さを予聴すると、元の音の高さに設定された音の高さが再生されます。",
@@ -51963,7 +52017,7 @@ namespace Otomad.VegasScripts.OtomadHelper.V4 {
 				sheet_line_thickness_tooltip = "五線譜生成時のシートラインの太さ。 厚さが100％に達すると、シートラインはシートラインの間隔全体を占めます。\n単位：パーセンテージ。",
 				sheet_relative_tooltip = "チェック後、以下に入力されたパラメータのピクセル単位は、1920×1080のサイズを基準にして配置されます。\nそれ以外の場合は、プロジェクトのサイズに基づいて配置されます。",
 				sheet_relative = "相対値の使用",
-				preview_base_pitch_tooltip = "サウンドがオンになっていて、サウンドスキームがサイレントに設定されていないことを確認してください。\nそれでも問題が解決しない場合は、システムを再起動してください。",
+				preview_basepitchWithSheetShift_tooltip = "サウンドがオンになっていて、サウンドスキームがサイレントに設定されていないことを確認してください。\nそれでも問題が解決しない場合は、システムを再起動してください。",
 				ytp_max_length_tooltip = "1つのトラッククリップの最大長を指定します。\n単位：ミリ秒。",
 				ytp_min_length_tooltip = "単一のトラッククリップの最小の長さを指定します。\n単位：ミリ秒。",
 				file = "ファイル(&F)",
@@ -52054,9 +52108,9 @@ namespace Otomad.VegasScripts.OtomadHelper.V4 {
 				fade_out = "フェードアウト",
 				tune = "チューニング",
 				tune_method = "チューニング方法",
-				base_pitch = "ベースピッチ",
+				basepitchWithSheetShift = "ベースピッチ",
 				preview_listen = "プレビュー",
-				preview_base_pitch = "ベースピッチをプレビュー(&B)",
+				preview_basepitchWithSheetShift = "ベースピッチをプレビュー(&B)",
 				preview_audio = "音声のプレビュー(&P)",
 				stop_preview_audio = "プレビューを停止(&P)",
 				preview = "プレビュー",
@@ -52071,7 +52125,7 @@ namespace Otomad.VegasScripts.OtomadHelper.V4 {
 				audio_stretch = "ストレッチ",
 				audio_loop = "ループ",
 				audio_normalize = "ノーマライズ",
-				audio_lock_stretch_pitch = "伸縮と音調をロック",
+				audio_lock_stretchpitchWithSheetShift = "伸縮と音調をロック",
 				auto_pan = "オートパン",
 				velocity = "ベロシティ",
 				mapping_velocity = "ベロシティのマッピング",
@@ -52196,7 +52250,7 @@ namespace Otomad.VegasScripts.OtomadHelper.V4 {
 				ytp_min_length = "最小の長さ",
 				ytp_max_length = "最大の長さ",
 				ytp_chorus = "コーラス",
-				ytp_pitch_change = "ピッチを変更",
+				ytppitchWithSheetShift_change = "ピッチを変更",
 				ytp_vibrato = "ビブラート（おそらく波浪の効果を付ける）",
 				ytp_reverse = "逆再生",
 				ytp_delay = "ディレイ",
@@ -52337,7 +52391,7 @@ namespace Otomad.VegasScripts.OtomadHelper.V4 {
 				script_translator = "訳者",
 				documentation = "説明文書",
 				ranne = "蘭音",
-				why_ok_btn_is_disabled_info = "次の手順に従って順番に問題を確認してください：",
+				why_ok_btn_is_disabled_info = "次の手順に従って順番に問題を確認してください",
 				why_ok_btn_is_disabled_no_audio_and_video_enabled = "「オーディオを有効」と「ビデオを有効」は同時にチェックアウトされます。少なくとも一つを有効にしてください。",
 				why_ok_btn_is_disabled_no_media_take = "選択されたメディア素材のソースには、有効なメディアリソースが含まれていません。",
 				why_ok_btn_is_disabled_no_midi_select = "音MAD/YTPMVを生成するには、まずMIDIシーケンスファイルを選択してください。",
@@ -52351,7 +52405,7 @@ namespace Otomad.VegasScripts.OtomadHelper.V4 {
 				no_media_exception = "エラー：メディアファイルが選択されていません。\n\nスクリプト設定ダイアログボックスを再度開き、「メディア設定」グループの「参照」ボタンをクリックして、有効なメディアファイルを開いてください。",
 				no_track_info_exception = "エラー：MIDIファイルにトラックが含まれていません。\n\n考えられる原因：\n\n1. このMIDIファイルには実際にトラックが含まれていません。\nホストソフトウェアからMIDIトラックをエクスポートし忘れた可能性が高いです。元のプロジェクトを再度ご確認ください。\nFL Studioを使用している場合は、MIDIをエクスポートする前に「MIDIエクスポートの準備」マクロ操作を実行してください。\n\n2. MIDIファイル形式がサポートされていないか、破損しています。\nホストソフトウェアを使用してMIDIをインポートし、新しいMIDIファイルを再度エクスポートしてください。\nNAudio.MidiライブラリがサポートするMIDIタイプは完全ではないため、スクリプトがすべてのMIDIタイプを正しく読み取れるとは限りません。",
 				no_midi_track_selected_exception = "エラー：MIDIトラックが選択されていません。\n\n解決策：少なくとも1つのMIDIトラックを選択してください。",
-				no_plugin_pitch_shift_exception = "エラー：ピッチシフトプラグインを呼び出すことができません。\n\n正しく動作するには、チュートリアルドキュメント{0}の指示に従ってください。\nただし、この更新されたバージョンのスクリプトによると、中国語と英語のバージョンは正常に機能するはずです。\nしたがって、他の言語でVegasを使用している可能性が非常に高くなります。",
+				no_pluginpitchWithSheetShift_shift_exception = "エラー：ピッチシフトプラグインを呼び出すことができません。\n\n正しく動作するには、チュートリアルドキュメント{0}の指示に従ってください。\nただし、この更新されたバージョンのスクリプトによると、中国語と英語のバージョンは正常に機能するはずです。\nしたがって、他の言語でVegasを使用している可能性が非常に高くなります。",
 				no_plugin_presets_exception = "エラー：ピッチシフトプラグインのプリセットエフェクトを呼び出すことはできません。\n\n正しく動作するには、チュートリアルドキュメント{0}の指示に従ってください。\n25個のプリセットすべてが転置プラグインに手動で追加され、正しく名前が付けられていることを確認してください。\n\n追記：詳細については、上記リンク欄の設定方法の説明を参照してください。これらの25のプリセットは、次のオクターブ内のすべてのタイプのピッチ変更です。\nそれらのいずれかが欠落していると、エラーが発生する可能性があります。手動でプリセットを追加するのは確かに非常に面倒ですが、Vegasはスクリプトを使用し\nてピッチシフトの特定のパラメーターを指定できないため、このトリックを回避する必要がありました。",
 				no_plugin_name_exception = "エラー：{0}プラグインを呼び出すことができませんでした。\n\n使用している Vegas のバージョンがこのプラグインをサポートしていない可能性があります。",
 				no_take_exception_ps = "追記：それでも解決できない場合は、メディアファイルがVegasでサポートされていない形式である可能性があることを意味します。\nファイルを手動でVegasにドラッグして、ビデオとオーディオが正常かどうかを確認できます。",
@@ -52364,7 +52418,7 @@ namespace Otomad.VegasScripts.OtomadHelper.V4 {
 				no_selected_media_exception = "エラー：プロジェクトメディアウィンドウでメディアが選択されていません。\n\nプロジェクトメディアウィンドウでメディアを選択してから、構成ダイアログを再度開き、素材設定で「選択したメディアファイル」を選択してください。\n\n",
 				no_selected_clip_exception_short = "エラー：トラックでクリップが選択されていません。",
 				no_selected_clip_exception = "エラー：トラックでクリップが選択されていません。\n\nトラック内のクリップを選択してから、構成ダイアログを再度開き、素材設定で「選択したトラッククリップ」を選択してください。\n\n",
-				no_time_stretch_pitch_shift_exception = "エラー：選択したクリップのピッチ変換方法がチューニングなしに設定されています。\n\n「選択したトラッククリップ」を使用している可能性があります。あなたはこのエラーのせいではなく、ベガスの脳死したデザインのせいです。\n\n解決策：トラッククリップを再度選択し、オーディオパーツを右クリックして、下部にある[プロパティ]を選択してください。「タイムストレッチ／ピッチ変換」の「方法」を「エラスティック」に設定します。\n次に、[OK]をクリックします。\n\n追記：オーディオイベントが移調されておらず、そのプロパティが開かれている場合、そのプロパティの「タイムストレッチ／ピッチ変換」の「メソッド」は次のようになります。\n自動的に「なし」に変更され、「OK」をクリックします。有効にします。現時点では、キーボードの+および-キーのチューニング操作が無効であることがわかります。このとき、オーディオイベントのプロパティを\n再度開き、「タイムストレッチ／ピッチ変換」の「方法」を「エラスティック」に設定する必要があります。「ピッチ変更」を設定する必要はありません。「OK」をクリックするだけです。",
+				no_time_stretchpitchWithSheetShift_shift_exception = "エラー：選択したクリップのピッチ変換方法がチューニングなしに設定されています。\n\n「選択したトラッククリップ」を使用している可能性があります。あなたはこのエラーのせいではなく、ベガスの脳死したデザインのせいです。\n\n解決策：トラッククリップを再度選択し、オーディオパーツを右クリックして、下部にある[プロパティ]を選択してください。「タイムストレッチ／ピッチ変換」の「方法」を「エラスティック」に設定します。\n次に、[OK]をクリックします。\n\n追記：オーディオイベントが移調されておらず、そのプロパティが開かれている場合、そのプロパティの「タイムストレッチ／ピッチ変換」の「メソッド」は次のようになります。\n自動的に「なし」に変更され、「OK」をクリックします。有効にします。現時点では、キーボードの+および-キーのチューニング操作が無効であることがわかります。このとき、オーディオイベントのプロパティを\n再度開き、「タイムストレッチ／ピッチ変換」の「方法」を「エラスティック」に設定する必要があります。「ピッチ変更」を設定する必要はありません。「OK」をクリックするだけです。",
 				read_config_fail_exception = "エラー：パラメータ構成ファイルの読み取りに失敗しました。\n\n残念ながら、この予期しないエラーが発生しました。問題を解決するために、ユーザー構成設定をクリアしてデフォルト設定に復元します。\n問題を迅速に解決するために、このエラーの作成者に伝えることをお勧めします。\nこのスクリプトは終了します。その後、手動で再度開く必要があります。",
 				fail_to_select_clips_exception = "エラー：トラッククリップの選択中にエラーが発生しました。\n\n最初にトラックウィンドウでいくつかのトラッククリップを選択してください。",
 				fail_to_select_tracks_exception = "エラー：トラックの選択中にエラーが発生しました。\n\n最初にトラックウィンドウでいくつかのビデオトラックを選択してください。",
@@ -52468,7 +52522,7 @@ namespace Otomad.VegasScripts.OtomadHelper.V4 {
 				insert_a_new_empty_track = "新しい空の曲に挿入",
 				dispatch_instrument_to_channel = "楽器をチャネルにスケジューリングする",
 				export_loop_region_only = "循環領域のみエクスポート",
-				failed_to_quick_config = "MIDIファイルのパスが変更されているか、定義されていないため、高速生成操作を実行できません。直接構成インタフェースを開いて手動で構成してください。",
+				failed_to_quick_config = "！！！！！！！！！！！！！！！！！！！！！！！！！错误错误错误错误错误错误错误错误错误错误错误错误错误错误错误错误错误错误错误错误错误MIDIファイルのパスが変更されているか、定義されていないため、高速生成操作を実行できません。直接構成インタフェースを開いて手動で構成してください。",
 				video_clips = "ビデオクリップ",
 				audio_clips = "オーディオクリップ",
 				hide = "隠れる",
@@ -52563,7 +52617,8 @@ namespace Otomad.VegasScripts.OtomadHelper.V4 {
 				syncopator_tooltip = "複数の音源を選択すると、自動的にビートを同期させて順番に適用されます。",
 				orchestra_tooltip = "利用可能なスコアのマルチトラックにマッピングされる複数のソースを順番に選択してください（余分なソースまたはトラックは省略されます）。",
 				consonant_tooltip = "子音の引き伸ばしや遅延を防ぐため、同一の音声または動画ソースから子音部分と母音部分を分離し、子音部分に特別な最適化を適用することができます。\n少なくとも2つの音声または動画クリップを選択した場合、最初のクリップが最初の子音部分、2番目のクリップが母音部分、そして3番目のクリップ（存在する場合）が最後の子音部分とみなされます。",
-				shupelunker_tooltip = "シュペランカー戦法：チューニングを使わない音MAD制作テクニック。メロディーと同じピッチの音源クリップを使用し、チューニングせずにメロディーを再生します。\n韃靼戦法：こちらもチューニングなし。音源をチューニングするのではなく、切り刻むことでビートに同期させます。",
+				shupelunker_tooltip = "チューニングを使わない音MAD制作テクニック。メロディーと同じピッチの音源クリップを使用し、チューニングせずにメロディーを再生します。",
+				tartar_tooltip = "！！！！！！！！！！！！！！！！！！！！！！！！！错误错误错误错误错误错误错误错误错误错误错误错误错误错误错误错误错误错误错误错误错误こちらもチューニングなし。音源をチューニングするのではなく、切り刻むことでビートに同期させます。",
 				failed_to_convert_tuning_method_count_warning = "警告：アルゴリズム{0}のオーディオイベントのチューニング変換に失敗しました！\n\nこれらのオーディオイベントには有効なオーディオストリームが含まれていない可能性があるため、変換処理はスキップされました。",
 				move_cursor_after_completion = "完了したら、カーソルを移動します",
 				move_cursor_to_original = "元の位置",
@@ -52630,14 +52685,14 @@ namespace Otomad.VegasScripts.OtomadHelper.V4 {
 				crop = "Обрезать",
 				bz_masking = "Маскировка Безье",
 				cookie_cutter = "Резак для печенья",
-				check_pitch_shift_presets = "Проверка доступности пресетов плагина Pitch Shift...",
-				no_pitch_shift_presets = "Поскольку вы пытались настроиться с помощью плагина эффекта «Pitch Shift», система обнаружила, что вы не полностью настроили все необходимые звуковые пресеты. Сценарий может попытаться добавить для вас пресеты, что может привести к сбою. Если это не помогло, следуйте инструкциям по использованию учебника вручную. Хотите, чтобы скрипт автоматически добавлял пресеты для вас?",
-				yes_to_add_pitch_shift_presets = "добавить автоматически",
-				no_to_add_pitch_shift_presets = "Назад к конфигурации",
-				no_pitch_shift_presets_title = "Найдены не все предустановки Pitch Shift",
-				add_pitch_shift_presets_successful = "Завершите добавление пресетов!",
-				add_pitch_shift_presets_fail = "Не удалось добавить предустановки!",
-				add_pitch_shift_presets_fail_title = "к несчастью",
+				checkpitchWithSheetShift_shift_presets = "Проверка доступности пресетов плагина Pitch Shift...",
+				nopitchWithSheetShift_shift_presets = "Поскольку вы пытались настроиться с помощью плагина эффекта «Pitch Shift», система обнаружила, что вы не полностью настроили все необходимые звуковые пресеты. Сценарий может попытаться добавить для вас пресеты, что может привести к сбою. Если это не помогло, следуйте инструкциям по использованию учебника вручную. Хотите, чтобы скрипт автоматически добавлял пресеты для вас?",
+				yes_to_addpitchWithSheetShift_shift_presets = "добавить автоматически",
+				no_to_addpitchWithSheetShift_shift_presets = "Назад к конфигурации",
+				nopitchWithSheetShift_shift_presets_title = "Найдены не все предустановки Pitch Shift",
+				addpitchWithSheetShift_shift_presets_successful = "Завершите добавление пресетов!",
+				addpitchWithSheetShift_shift_presets_fail = "Не удалось добавить предустановки!",
+				addpitchWithSheetShift_shift_presets_fail_title = "к несчастью",
 				ensure_load_presets = "Вы уверены, что хотите загрузить пресеты?",
 				ensure_unload_presets = "Вы уверены, что хотите выгрузить пресеты?",
 				reverse_suffix_tag = " (В обратном порядке)",
@@ -52771,12 +52826,12 @@ namespace Otomad.VegasScripts.OtomadHelper.V4 {
 				ascending = "Восходящий",
 				change_tune_method = "Изменить Метод Настройки",
 				change_tune_method_info = "поддерживает только настройки в атрибутах звуковых событий, но не поддерживает настройки модуля преобразования тональности.",
-				time_stretch_pitch_shift = "временное растяжение / высота звука",
+				time_stretchpitchWithSheetShift_shift = "временное растяжение / высота звука",
 				formant_change = "резонансный пик сдвига",
 				pitch_change = "высокие ноты",
 				method = "метод",
 				pitch_lock = "замок тангажа",
-				lock_pitch_instead_of_rate = "Блокировка шага вместо скорости",
+				lockpitchWithSheetShift_instead_of_rate = "Блокировка шага вместо скорости",
 				none = "нет",
 				elastique = "эластик",
 				classic = "классический",
@@ -52866,7 +52921,7 @@ namespace Otomad.VegasScripts.OtomadHelper.V4 {
 				square_wave = "прямоугольная",
 				sawtooth_wave = "пилообразная",
 				tune_method_tooltip = "«Плагин аудиоэффекта «Сдвиг высоты тона»» означает использование плагина эффекта «Сдвиг высоты тона» в «Аудиоэффектах» для изменения высоты тона, при этом необходимо настроить предустановки.\n«Эластичный сдвиг высоты тона» означает использование алгоритма «Élastique» для изменения высоты тона, то есть клавиши + и - на клавиатуре напрямую изменяют высоту тона с ограничениями диапазона высоты тона.\n«Классический сдвиг высоты тона» означает использование алгоритма из Vegas Video 2.0 — Vegas Pro 8.0 для изменения высоты тона с ограничениями диапазона высоты тона.\n«Безмасштабная настройка» означает блокировку растяжения и высоты тона и изменение растяжения для получения соответствующей высоты тона независимо от фактической высоты ноты.\n«Гранулярный осциллятор» имитирует определенную высоту тона путем многократного быстрого воспроизведения короткого сэмпла в течение определенного периода, генерирует последовательность импульсов, соответствующую высоте тона, и формирует непрерывную высоту тона, используя эффект слияния восприятия человеческим ухом быстрых импульсов.",
-				audio_lock_stretch_pitch_tooltip = "Использует передискретизацию для изменения высоты тона в зависимости от скорости. Благодаря отсутствию растягивания звука, качество звучания будет лучше.\nЕсли используется метод «Эластическое изменение высоты тона» или «Классическое изменение высоты тона», растягивание звука будет отключено.",
+				audio_lock_stretchpitchWithSheetShift_tooltip = "Использует передискретизацию для изменения высоты тона в зависимости от скорости. Благодаря отсутствию растягивания звука, качество звучания будет лучше.\nЕсли используется метод «Эластическое изменение высоты тона» или «Классическое изменение высоты тона», растягивание звука будет отключено.",
 				alt_tuning_method_tooltip = "Обрабатывает ноты, выходящие за пределы диапазона, альтернативным методом.\n\"Переключиться на плагин звукового эффекта сдвига высоты тона\" означает достижение любой высоты тона путем многократного использования плагина звукового эффекта сдвига высоты тона.\n\"Повышение/понижение октав\" означает избегание диссонантных интервалов путем повышения или понижения октавной гаммы до диапазона {0}.\n\"Повышение/понижение октав (экспериментально)\" аналогично вышеописанному, но диапазон расширен до {1}. Если блокировки растягиваются и изменяют высоту тона, диапазон расширен до {2}. Используйте с осторожностью, так как это может привести к сбою Vegas.\n\"Закрепить на верхней/нижней клавише\" означает закрепление на самой высокой или самой низкой клавише в диапазоне {0}.\n\"Без звука\" означает отключение звука для этих нот.",
 				preview_beep_duration_tooltip = "время ожидания стандартного фонетического сигнала.\nв миллисекундах.",
 				preview_tune_audio_tooltip = "после включения, при предварительном прослушивании аудио материал будет скорректирован на основной звук средней школы с.\nВ противном случае стандартная высота звука будет воспроизвести заданную высота звука.",
@@ -52876,7 +52931,7 @@ namespace Otomad.VegasScripts.OtomadHelper.V4 {
 				sheet_line_thickness_tooltip = "Толщина линий листа при генерации кадров. Когда толщина достигает 100%, линии листа занимают все расстояние между линиями листа.\nЕдиница: процент.",
 				sheet_relative_tooltip = "После проверки пиксельная единица параметров, заполненных ниже, будет расположена относительно размера 1920 × 1080;\nв противном случае он будет размещен в зависимости от размера проекта.",
 				sheet_relative = "Использование относительных значений",
-				preview_base_pitch_tooltip = "Убедитесь, что звук включен и звуковая схема не установлена на беззвучный режим.\nЕсли по-прежнему нет работы, перезагрузите систему.",
+				preview_basepitchWithSheetShift_tooltip = "Убедитесь, что звук включен и звуковая схема не установлена на беззвучный режим.\nЕсли по-прежнему нет работы, перезагрузите систему.",
 				ytp_max_length_tooltip = "Укажите максимальную длину клипа на одну дорожку.\nЕдиница: миллисекунды.",
 				ytp_min_length_tooltip = "Укажите минимальную длину клипа на одну дорожку.\nЕдиница: миллисекунды.",
 				file = "&Файл",
@@ -52967,9 +53022,9 @@ namespace Otomad.VegasScripts.OtomadHelper.V4 {
 				fade_out = "Исчезать",
 				tune = "Тюнинг",
 				tune_method = "Метод настройки",
-				base_pitch = "Базовый шаг",
+				basepitchWithSheetShift = "Базовый шаг",
 				preview_listen = "Просмотр",
-				preview_base_pitch = "Предварительный просмотр &базового шага",
+				preview_basepitchWithSheetShift = "Предварительный просмотр &базового шага",
 				preview_audio = "&Предварительный просмотр аудио",
 				stop_preview_audio = "Остановить &предварительный просмотр",
 				preview = "Просмотр",
@@ -52984,7 +53039,7 @@ namespace Otomad.VegasScripts.OtomadHelper.V4 {
 				audio_stretch = "Потягиваться",
 				audio_loop = "Петля",
 				audio_normalize = "Нормализовать",
-				audio_lock_stretch_pitch = "Заблокировать расширение и тональность",
+				audio_lock_stretchpitchWithSheetShift = "Заблокировать расширение и тональность",
 				auto_pan = "Авто пан",
 				velocity = "Скорость",
 				mapping_velocity = "Скорость отображения",
@@ -53109,7 +53164,7 @@ namespace Otomad.VegasScripts.OtomadHelper.V4 {
 				ytp_min_length = "Минимальная длина",
 				ytp_max_length = "Максимальная длина",
 				ytp_chorus = "хор",
-				ytp_pitch_change = "Изменить высоту",
+				ytppitchWithSheetShift_change = "Изменить высоту",
 				ytp_vibrato = "Вибрато (вероятно, придать волновой эффект)",
 				ytp_reverse = "Задний ход",
 				ytp_delay = "Задерживать",
@@ -53250,7 +53305,7 @@ namespace Otomad.VegasScripts.OtomadHelper.V4 {
 				script_translator = "Переводчик",
 				documentation = "Описание документа",
 				ranne = "отомад",
-				why_ok_btn_is_disabled_info = "Пожалуйста, проверьте вопрос по порядку:",
+				why_ok_btn_is_disabled_info = "Пожалуйста, проверьте вопрос по порядку",
 				why_ok_btn_is_disabled_no_audio_and_video_enabled = "создание аудио и создание видео были отменены одновременно. Выберите хотя бы один из них.",
 				why_ok_btn_is_disabled_no_media_take = "выбранный источник материалов для СМИ не содержит никаких эффективных средств массовой информации.",
 				why_ok_btn_is_disabled_no_midi_select = "для создания ЮТПМВ/отоМАД Выберите файл последовательности MIDI.",
@@ -53264,7 +53319,7 @@ namespace Otomad.VegasScripts.OtomadHelper.V4 {
 				no_media_exception = "Ошибка: медиафайл не выбран.\n\nСнова откройте диалоговое окно конфигурации сценария, а затем нажмите кнопку «Обзор» в группе «Конфигурация мультимедиа», чтобы открыть допустимый файл мультимедиа.",
 				no_track_info_exception = "Ошибка: MIDI-файл не содержит дорожек.\n\nВозможные причины:\n\n1. В этом MIDI-файле действительно отсутствуют дорожки.\nВесьма вероятно, что вы забыли экспортировать MIDI-дорожки из хост-программы. Пожалуйста, перепроверьте свой исходный проект.\nЕсли вы используете FL Studio, обязательно выполните операцию макроса «Подготовка к экспорту MIDI» перед экспортом MIDI.\n\n2. Формат MIDI-файла не поддерживается или поврежден.\nПожалуйста, импортируйте MIDI с помощью хост-программы, а затем экспортируйте новый MIDI-файл.\nИз-за неполного набора типов MIDI, поддерживаемых библиотекой NAudio.Midi, скрипты не могут гарантировать корректное чтение всех из них.",
 				no_midi_track_selected_exception = "Ошибка: Не выбрана ни одна MIDI-дорожка.\n\nРешение: Пожалуйста, выберите хотя бы одну MIDI-дорожку.",
-				no_plugin_pitch_shift_exception = "Ошибка: невозможно вызвать плагин Pitch Shift.\n\nДля правильной работы следуйте инструкциям учебного документа {0}.\nОднако, согласно этой обновленной версии скрипта, китайская и английская версии должны работать нормально.\nПоэтому очень вероятно, что вы используете Vegas на других языках.",
+				no_pluginpitchWithSheetShift_shift_exception = "Ошибка: невозможно вызвать плагин Pitch Shift.\n\nДля правильной работы следуйте инструкциям учебного документа {0}.\nОднако, согласно этой обновленной версии скрипта, китайская и английская версии должны работать нормально.\nПоэтому очень вероятно, что вы используете Vegas на других языках.",
 				no_plugin_presets_exception = "Ошибка: невозможно вызвать предустановленный эффект плагина Pitch Shift.\n\nДля правильной работы следуйте инструкциям учебного документа {0}.\nУбедитесь, что все 25 пресетов вручную добавлены в плагин транспонирования и названы правильно.\n\nДополнительное объяснение: Для получения подробной информации, пожалуйста, обратитесь к объяснению метода установки в приведенном выше столбце ссылок. Эти 25 предустановок представляют собой все типы изменения высоты звука в пределах следующей октавы.\nОтсутствие любого из них может вызвать ошибки. Действительно, добавлять пресеты вручную очень сложно, но Vegas не может использовать скрипты для определения конкретных параметров\nизменения высоты звука, поэтому мне пришлось обойти этот трюк.",
 				no_plugin_name_exception = "Ошибка: не удалось вызвать подключаемый модуль {0}.\n\nВозможно, используемая вами версия Vegas не поддерживает этот плагин.",
 				no_take_exception_ps = "Дополнительное примечание: если проблема по-прежнему не может быть решена, это означает, что медиа-файл может иметь формат, не поддерживаемый Vegas.\nВы можете вручную перетащить файл в Лас-Вегас, чтобы проверить, в порядке ли видео и звук.",
@@ -53277,7 +53332,7 @@ namespace Otomad.VegasScripts.OtomadHelper.V4 {
 				no_selected_media_exception = "Ошибка: в окне мультимедиа проекта не выбран ни один носитель.\n\nВыберите носитель в окне мультимедиа проекта, затем снова откройте диалоговое окно конфигурации и выберите «выбранный файл мультимедиа» в настройках источника.\n\n",
 				no_selected_clip_exception_short = "Ошибка: на дорожке не выбраны клипы.",
 				no_selected_clip_exception = "Ошибка: на дорожке не выбраны клипы.\n\nПожалуйста, выберите клип на дорожке, затем снова откройте диалоговое окно конфигурации и выберите «выбранные клипы дорожки» в настройках источника.\n\n",
-				no_time_stretch_pitch_shift_exception = "Ошибка: метод преобразования высоты звука выбранного клипа не настроен.\n\nСкорее всего, вы используете «выбранные клипы треков». Вы виноваты не в этой ошибке, а в безумном дизайне Вегаса.\n\nРешение: повторно выберите клипы дорожки, щелкните правой кнопкой мыши по аудиочасти и выберите «Свойства» внизу. Установите «Метод» «Преобразование растяжения во времени / шага» на «élastique».\nЗатем нажмите ОК.\n\nДополнительное примечание: если звуковое событие не было транспонировано и его свойства открыты, тогда «Метод» «Преобразование растяжения / высоты звука» в его свойствах будет\nавтоматически изменяется на «Нет», и нажмите «ОК». Возьмите эффект. В это время вы обнаружите, что операции настройки + и-клавиши на клавиатуре недействительны. В это время вы должны повторно открыть свойства звукового события,\nустановить «Метод» «Преобразование растяжения / высоты звука» на «élastique», вам не нужно устанавливать «Изменение высоты тона», просто нажмите «ОК».",
+				no_time_stretchpitchWithSheetShift_shift_exception = "Ошибка: метод преобразования высоты звука выбранного клипа не настроен.\n\nСкорее всего, вы используете «выбранные клипы треков». Вы виноваты не в этой ошибке, а в безумном дизайне Вегаса.\n\nРешение: повторно выберите клипы дорожки, щелкните правой кнопкой мыши по аудиочасти и выберите «Свойства» внизу. Установите «Метод» «Преобразование растяжения во времени / шага» на «élastique».\nЗатем нажмите ОК.\n\nДополнительное примечание: если звуковое событие не было транспонировано и его свойства открыты, тогда «Метод» «Преобразование растяжения / высоты звука» в его свойствах будет\nавтоматически изменяется на «Нет», и нажмите «ОК». Возьмите эффект. В это время вы обнаружите, что операции настройки + и-клавиши на клавиатуре недействительны. В это время вы должны повторно открыть свойства звукового события,\nустановить «Метод» «Преобразование растяжения / высоты звука» на «élastique», вам не нужно устанавливать «Изменение высоты тона», просто нажмите «ОК».",
 				read_config_fail_exception = "Ошибка: не удалось прочитать файл конфигурации параметров.\n\nК сожалению, вы столкнулись с этой непредвиденной ошибкой. Мы очистим пользовательские настройки конфигурации и восстановим их до настроек по умолчанию, чтобы решить проблему.\nРекомендуется сообщить автору об этой ошибке, чтобы быстро решить проблему.\nЭтот скрипт будет закрыт, и я побеспокою вас, чтобы вы снова открыли его вручную.",
 				fail_to_select_clips_exception = "Ошибка: ошибка при выборе клипов дорожки.\n\nПожалуйста, сначала выберите несколько дорожек клипов в окне дорожек.",
 				fail_to_select_tracks_exception = "Ошибка: ошибка при выборе треков.\n\nПожалуйста, сначала выберите несколько видеодорожек в окне дорожек.",
@@ -53381,7 +53436,7 @@ namespace Otomad.VegasScripts.OtomadHelper.V4 {
 				insert_a_new_empty_track = "Вставить новую пустую дорожку",
 				dispatch_instrument_to_channel = "Отправка инструмента на канал",
 				export_loop_region_only = "Экспортировать только область петли",
-				failed_to_quick_config = "Путь к файлу MIDI был изменен или не определен, и операция быстрого создания не может быть выполнена. Пожалуйста, откройте пользовательский интерфейс конфигурации непосредственно для ручной настройки.",
+				failed_to_quick_config = "！！！！！！！！！！！！！！！！！！！！！！！！！错误错误错误错误错误错误错误错误错误错误错误错误错误错误错误错误错误错误错误错误错误Путь к файлу MIDI был изменен или не определен, и операция быстрого создания не может быть выполнена. Пожалуйста, откройте пользовательский интерфейс конфигурации непосредственно для ручной настройки.",
 				video_clips = "Видеоклипы",
 				audio_clips = "Аудиоклипы",
 				hide = "Скрыть",
@@ -53476,7 +53531,8 @@ namespace Otomad.VegasScripts.OtomadHelper.V4 {
 				syncopator_tooltip = "Выберите несколько источников, которые будут применяться по очереди, автоматически синхронизируя ритм.",
 				orchestra_tooltip = "Выберите несколько источников, которые будут сопоставлены с доступными многодорожечными записями партитуры в указанном порядке (лишние источники или дорожки будут пропущены).",
 				consonant_tooltip = "Чтобы предотвратить растяжение или задержку согласных звуков, можно разделить согласные и гласные части одного и того же аудио- или видеоисточника, чтобы к согласной части источника можно было применить специальную оптимизацию.\nЕсли выбрано как минимум два аудио- или видеоклипа, первый клип считается начальной согласной частью, второй клип — гласной частью, а третий сегмент (если таковой имеется) — конечной согласной частью.",
-				shupelunker_tooltip = "Shupelunker Tactics: техника создания ЮТПМВ/отоМАД без настройки. Она воспроизводит мелодию, используя исходные клипы, имеющие ту же высоту тона, что и мелодия, без настройки.\nTartar Tactics: также без настройки тона. Она синхронизирует исходный звук с ритмом, нарезая его, а не настраивая.",
+				shupelunker_tooltip = "Техника создания ЮТПМВ/отоМАД без настройки. Она воспроизводит мелодию, используя исходные клипы, имеющие ту же высоту тона, что и мелодия, без настройки.",
+				tartar_tooltip = "！！！！！！！！！！！！！！！！！！！！！！！！！错误错误错误错误错误错误错误错误错误错误错误错误错误错误错误错误错误错误错误错误错误Tакже без настройки тона. Она синхронизирует исходный звук с ритмом, нарезая его, а не настраивая.",
 				failed_to_convert_tuning_method_count_warning = "Предупреждение: Не удалось преобразовать настройку для аудиособытий алгоритма {0}!\n\nЭти аудиособытия могут не содержать допустимых аудиопотоков, поэтому они были пропущены при преобразовании.",
 				move_cursor_after_completion = "После завершения переместите курсор в:",
 				move_cursor_to_original = "Исходное положение",
@@ -53543,14 +53599,14 @@ namespace Otomad.VegasScripts.OtomadHelper.V4 {
 				crop = "Cắt",
 				bz_masking = "Bézier Masking",
 				cookie_cutter = "Cookie Cutter",
-				check_pitch_shift_presets = "Đang kiểm tra các preset của plugin Pitch Shift có sẵn hay không...",
-				no_pitch_shift_presets = "Vì bạn đã cố tune bằng plugin hiệu ứng \"Pitch Shift\", hệ thống nhận thấy rằng bạn đã không định cấu hình đầy đủ tất cả các preset âm thanh mà bạn cần. Script có thể thử thêm preset cho bạn nhưng có thể thất bại. Nếu thất bại, làm theo chỉ dẫn trong hướng dẫn thủ công. Bạn có muốn script tự động thêm preset cho bạn?",
-				yes_to_add_pitch_shift_presets = "Tự động thêm",
-				no_to_add_pitch_shift_presets = "Quay lại",
-				no_pitch_shift_presets_title = "Không tìm thấy tất cả các preset Pitch Shift",
-				add_pitch_shift_presets_successful = "Hoàn thành thêm preset!",
-				add_pitch_shift_presets_fail = "Thêm preset thất bại!",
-				add_pitch_shift_presets_fail_title = "Không may",
+				checkpitchWithSheetShift_shift_presets = "Đang kiểm tra các preset của plugin Pitch Shift có sẵn hay không...",
+				nopitchWithSheetShift_shift_presets = "Vì bạn đã cố tune bằng plugin hiệu ứng \"Pitch Shift\", hệ thống nhận thấy rằng bạn đã không định cấu hình đầy đủ tất cả các preset âm thanh mà bạn cần. Script có thể thử thêm preset cho bạn nhưng có thể thất bại. Nếu thất bại, làm theo chỉ dẫn trong hướng dẫn thủ công. Bạn có muốn script tự động thêm preset cho bạn?",
+				yes_to_addpitchWithSheetShift_shift_presets = "Tự động thêm",
+				no_to_addpitchWithSheetShift_shift_presets = "Quay lại",
+				nopitchWithSheetShift_shift_presets_title = "Không tìm thấy tất cả các preset Pitch Shift",
+				addpitchWithSheetShift_shift_presets_successful = "Hoàn thành thêm preset!",
+				addpitchWithSheetShift_shift_presets_fail = "Thêm preset thất bại!",
+				addpitchWithSheetShift_shift_presets_fail_title = "Không may",
 				ensure_load_presets = "Bạn có chắc chắn muốn tải preset?",
 				ensure_unload_presets = "Bạn có chắc chắn muốn ngừng tải preset?",
 				reverse_suffix_tag = " (Đảo ngược)",
@@ -53684,12 +53740,12 @@ namespace Otomad.VegasScripts.OtomadHelper.V4 {
 				ascending = "Tăng dần",
 				change_tune_method = "Thay Đổi Phương Thức Tune",
 				change_tune_method_info = "Chỉ có những phương thức tune trong audio event propeties được hỗ trợ, không phải trong plugin Pitch Shift.",
-				time_stretch_pitch_shift = "Kéo căng thời gian / pitch shift",
+				time_stretchpitchWithSheetShift_shift = "Kéo căng thời gian / pitch shift",
 				formant_change = "Formant shift",
 				pitch_change = "Pitch (Cao độ)",
 				method = "Phương pháp",
 				pitch_lock = "Khóa để kéo dài",
-				lock_pitch_instead_of_rate = "Khoá pitch thay vì rate",
+				lockpitchWithSheetShift_instead_of_rate = "Khoá pitch thay vì rate",
 				none = "Không có",
 				classic = "Classic",
 				elastique_pro = "Professional",
@@ -53778,7 +53834,7 @@ namespace Otomad.VegasScripts.OtomadHelper.V4 {
 				square_wave = "Square",
 				sawtooth_wave = "Sawtooth",
 				tune_method_tooltip = "\"Plugin hiệu ứng âm thanh thay đổi cao độ\"cho biết việc sử dụng plugin hiệu ứng \"Thay đổi cao độ\"trong \"Audio FX\"để thay đổi cao độ, và cần phải cấu hình các thiết lập sẵn (preset).\n\"Thay đổi cao độ đàn hồi\"cho biết việc sử dụng thuật toán \"Élastique\"để thay đổi cao độ, tức là các phím + và - trên bàn phím trực tiếp thay đổi cao độ, với giới hạn phạm vi cao độ.\n\"Thay đổi cao độ cổ điển\"cho biết việc sử dụng thuật toán từ Vegas Video 2.0 đến Vegas Pro 8.0 để thay đổi cao độ, với giới hạn phạm vi cao độ.\n\"Điều chỉnh không theo thang âm\"cho biết việc khóa độ giãn và cao độ, và thay đổi độ giãn để có được cao độ tương ứng bất kể cao độ thực tế của nốt nhạc.\n\"Bộ dao động hạt\"mô phỏng một cao độ cụ thể bằng cách phát đi phát lại một đoạn mẫu ngắn nhanh chóng trong một khoảng thời gian cụ thể, tạo ra một chuỗi xung tương ứng với cao độ và tạo thành một cao độ liên tục bằng cách khai thác hiệu ứng hợp nhất nhận thức của tai người đối với các xung nhanh.",
-				audio_lock_stretch_pitch_tooltip = "Sử dụng phương pháp lấy mẫu lại để thay đổi cao độ khi tốc độ thay đổi. Do không kéo giãn âm thanh, chất lượng âm thanh sẽ tốt hơn.\nNếu sử dụng phương pháp \"Thay đổi cao độ đàn hồi\"hoặc \"Thay đổi cao độ cổ điển\", tính năng kéo giãn âm thanh sẽ bị vô hiệu hóa.",
+				audio_lock_stretchpitchWithSheetShift_tooltip = "Sử dụng phương pháp lấy mẫu lại để thay đổi cao độ khi tốc độ thay đổi. Do không kéo giãn âm thanh, chất lượng âm thanh sẽ tốt hơn.\nNếu sử dụng phương pháp \"Thay đổi cao độ đàn hồi\"hoặc \"Thay đổi cao độ cổ điển\", tính năng kéo giãn âm thanh sẽ bị vô hiệu hóa.",
 				alt_tuning_method_tooltip = "Xử lý các nốt nằm ngoài phạm vi bằng phương pháp thay thế.\n\"Chuyển sang Plugin Hiệu ứng Âm thanh Thay đổi Cao độ\"cho biết có thể đạt được bất kỳ cao độ nào bằng cách sử dụng Plugin Hiệu ứng Âm thanh Thay đổi Cao độ nhiều lần.\n\"Nâng/Hạ Quãng tám\"cho biết tránh các quãng nghịch bằng cách nâng hoặc hạ thang quãng tám đến phạm vi {0}.\n\"Nâng/Hạ Quãng tám (Thử nghiệm)\"tương tự như trên, nhưng phạm vi mở rộng đến {1}. Nếu khóa độ giãn và cao độ, phạm vi mở rộng đến {2}. Vui lòng sử dụng thận trọng vì nó có thể khiến Vegas bị lỗi.\n\"Neo ở Trên cùng/Dưới cùng\"cho biết neo ở phím cao nhất hoặc thấp nhất trong phạm vi {0}.\n\"Im lặng\"cho biết tắt tiếng các nốt đó.",
 				preview_beep_duration_tooltip = "Thời lượng nghe trước cao độ cơ bản.\nĐơn vị: milli giây.",
 				preview_tune_audio_tooltip = "Nếu được chọn, audio nguồn sẽ được điều chỉnh thành tonic center C khi nghe trước âm thanh.\nNếu không, tone được đặt bởi cao độ cơ bản sẽ được tạo ra khi nghe trước cao độ cơ bản.",
@@ -53788,7 +53844,7 @@ namespace Otomad.VegasScripts.OtomadHelper.V4 {
 				sheet_line_thickness_tooltip = "Độ dày của các dòng sheet trong khi tạo khung. Khi độ dày đạt 100%, các dòng sheet sẽ chiếm toàn bộ khoảng cách giữa các dòng sheet.\nĐơn vị: phần trăm.",
 				sheet_relative_tooltip = "Sau khi kiểm tra, đơn vị pixel của các thông số điền bên dưới sẽ được định vị tương ứng với kích thước 1920 × 1080;\nnếu không, nó sẽ được định vị dựa trên kích cỡ project.",
 				sheet_relative = "Sử dụng các giá trị tương đối",
-				preview_base_pitch_tooltip = "Vui lòng đảm bảo rằng âm thanh được bật và âm thanh không được đặt ở chế độ im lặng.\nNếu không được, vui lòng khởi động lại hệ thống.",
+				preview_basepitchWithSheetShift_tooltip = "Vui lòng đảm bảo rằng âm thanh được bật và âm thanh không được đặt ở chế độ im lặng.\nNếu không được, vui lòng khởi động lại hệ thống.",
 				ytp_max_length_tooltip = "Chỉ định độ dài tối đa của một clip đơn.\nĐơn vị: milliseconds.",
 				ytp_min_length_tooltip = "Chỉ định độ dài tối thiểu của một clip đơn.\nĐơn vị: milliseconds.",
 				file = "&File",
@@ -53879,9 +53935,9 @@ namespace Otomad.VegasScripts.OtomadHelper.V4 {
 				fade_out = "Mờ dần",
 				tune = "Tuning",
 				tune_method = "Phương pháp tuning",
-				base_pitch = "Cao độ ban đầu",
+				basepitchWithSheetShift = "Cao độ ban đầu",
 				preview_listen = "Xem trước",
-				preview_base_pitch = "Xem trước cao độ cơ &bản",
+				preview_basepitchWithSheetShift = "Xem trước cao độ cơ &bản",
 				preview_audio = "&Xem trước audio",
 				stop_preview_audio = "Dừng &xem trước",
 				preview = "Xem trước",
@@ -53896,7 +53952,7 @@ namespace Otomad.VegasScripts.OtomadHelper.V4 {
 				audio_stretch = "Kéo căng",
 				audio_loop = "Lặp lại",
 				audio_normalize = "Normalize",
-				audio_lock_stretch_pitch = "Khoá kéo căng và cao độ",
+				audio_lock_stretchpitchWithSheetShift = "Khoá kéo căng và cao độ",
 				auto_pan = "Tự động xoay pan",
 				velocity = "Velocity",
 				mapping_velocity = "Lập bản đồ Velocity",
@@ -54021,7 +54077,7 @@ namespace Otomad.VegasScripts.OtomadHelper.V4 {
 				ytp_min_length = "Độ dài tối thiểu",
 				ytp_max_length = "Độ dài tối đa",
 				ytp_chorus = "Chorus",
-				ytp_pitch_change = "Thay đổi cao độ",
+				ytppitchWithSheetShift_change = "Thay đổi cao độ",
 				ytp_vibrato = "Rung (thường kèm theo hiệu ứng sóng)",
 				ytp_reverse = "Đảo ngược",
 				ytp_delay = "Trễ (Delay)",
@@ -54162,7 +54218,7 @@ namespace Otomad.VegasScripts.OtomadHelper.V4 {
 				script_translator = "Dịch giả",
 				documentation = "Tài liệu",
 				ranne = "Lan Âm",
-				why_ok_btn_is_disabled_info = "Hãy lần lượt làm theo các bước sau để kiểm tra sự cố:",
+				why_ok_btn_is_disabled_info = "Hãy lần lượt làm theo các bước sau để kiểm tra sự cố",
 				why_ok_btn_is_disabled_no_audio_and_video_enabled = "Chưa tích vào Bật Âm thanh và Bật video. Vui lòng kiểm tra và bật ít nhất một trong số chúng.",
 				why_ok_btn_is_disabled_no_media_take = "Các nguồn phương tiện được chọn không chứa bất kỳ phương tiện hợp lệ nào.",
 				why_ok_btn_is_disabled_no_midi_select = "Để tạo otoMAD/YTPMV, trước tiên hãy chọn một file trình tự MIDI.",
@@ -54176,7 +54232,7 @@ namespace Otomad.VegasScripts.OtomadHelper.V4 {
 				no_media_exception = "Lỗi: Không có file phương tiện đã chọn.\n\nVui lòng mở lại hộp thoại thiết lập script, rồi bấm vào nút \"Duyệt tìm\" trong group \"Thiết lập media\" để mở một file phương tiện có hiệu lực.",
 				no_track_info_exception = "Lỗi: Tệp MIDI không chứa bất kỳ track nào.\n\nCác lý do có thể là:\n\n1. Thực tế là không có track nào trong tệp MIDI này.\nRất có thể bạn đã quên xuất bất kỳ track MIDI nào từ phần mềm chủ. Vui lòng kiểm tra lại dự án gốc của bạn.\nNếu bạn đang sử dụng FL Studio, hãy đảm bảo thực hiện thao tác macro \"Chuẩn bị xuất MIDI (Prepare for MIDI export)\" trước khi xuất MIDI.\n\n2. Định dạng tệp MIDI không được hỗ trợ hoặc bị hỏng.\nVui lòng nhập MIDI bằng phần mềm chủ và sau đó xuất lại một tệp MIDI mới.\nDo phạm vi hỗ trợ các loại MIDI không đầy đủ của thư viện NAudio.Midi, script không thể đảm bảo rằng tất cả chúng sẽ được đọc chính xác.",
 				no_midi_track_selected_exception = "Lỗi: Không có track MIDI được chọn.\n\nGiải pháp: Vui lòng chọn ít nhất một track MIDI.",
-				no_plugin_pitch_shift_exception = "Lỗi: Không thể gọi được plugin Pitch Shift.\n\nVui lòng làm theo hướng dẫn của tài liệu hướng dẫn {0} để thao tác một cách chính xác.\nTuy nhiên, theo phiên bản cập nhật này của script, phiên bản tiếng Trung và tiếng Anh sẽ hoạt động bình thường.\nVì vậy, rất có thể bạn đang sử dụng Vegas bằng ngôn ngữ khác.",
+				no_pluginpitchWithSheetShift_shift_exception = "Lỗi: Không thể gọi được plugin Pitch Shift.\n\nVui lòng làm theo hướng dẫn của tài liệu hướng dẫn {0} để thao tác một cách chính xác.\nTuy nhiên, theo phiên bản cập nhật này của script, phiên bản tiếng Trung và tiếng Anh sẽ hoạt động bình thường.\nVì vậy, rất có thể bạn đang sử dụng Vegas bằng ngôn ngữ khác.",
 				no_plugin_presets_exception = "Lỗi: Không thể gọi preset hiệu ứng của plugin Pitch Shift.\n\nVui lòng làm theo hướng dẫn của tài liệu hướng dẫn {0} để thao tác một cách chính xác.\nĐảm bảo rằng tất cả 25 preset đều được thêm thủ công vào plugin chuyển vị và được đặt tên chính xác.\n\nGiải thích bổ sung: Để biết chi tiết, vui lòng tham khảo phần giải thích về phương pháp cài đặt trong cột link ở trên. 25 preset này là tất cả các loại thay đổi cao độ trong quãng tám tiếp theo.\nThiếu một trong số chúng có thể xảy ra lỗi. Thực sự rất rắc rối khi thêm các preset theo cách thủ công, nhưng Vegas không thể sử dụng script\nđể chỉ định các tham số cụ thể của sự thay đổi cao độ, vì vậy tôi phải thực hiện trick này.",
 				no_plugin_name_exception = "Lỗi: Không thể gọi plugin {0}.\n\nCó thể phiên bản Vegas bạn đang dùng không hỗ trợ plugin này.",
 				no_take_exception_ps = "Lưu ý bổ sung: Nếu vẫn không giải quyết được, điều đó có nghĩa là file phương tiện có thể ở định dạng không được Vegas hỗ trợ.\nBạn có thể kéo file vào Vegas theo cách thủ công để xem file video và âm thanh có hoạt động bình thường không.",
@@ -54189,7 +54245,7 @@ namespace Otomad.VegasScripts.OtomadHelper.V4 {
 				no_selected_media_exception = "Lỗi: Không có phương tiện đã chọn trong project media window.\n\nVui lòng chọn một phương tiện trong project media window, sau đó mở lại hộp thoại thiết lập script, và chọn \"File phương tiện đã chọn\" trong thiết lập nguồn.\n\n",
 				no_selected_clip_exception_short = "Lỗi: Không có clip đã chọn trong track.",
 				no_selected_clip_exception = "Lỗi: Không có clip đã chọn trong track.\n\nVui lòng chọn một clip trong track, sau đó mở lại hộp thoại thiết lập script, và chọn \"Track clip đã chọn\" trong thiết lập nguồn.\n\n",
-				no_time_stretch_pitch_shift_exception = "Lỗi: Phương thức chuyển đổi cao độ của clip đã chọn được đặt thành không tuning.\n\nNhiều khả năng bạn đang dùng \"Track clip đã chọn\". Bạn không cần đổ lỗi cho lỗi này, mà đổ lỗi cho thiết kế ncct của Vegas.\n\nGiải pháp: Vui lòng chọn lại track clip của bạn, chuột phải vào đoạn âm thanh, và chọn \"Properties\" ở dưới cùng. Đặt \"Method\" của \"Time Stretch/Pitch Conversion\" thành \"élastique\".\nSau đó bấm OK.\n\nLưu ý bổ sung: Nếu một audio event chưa được chuyển đổi và các thuộc tính (propeties) của nó được mở, Thì “Method” của “Time Stretch/Pitch Conversion” trong propeties của nó sẽ được\ntự động đổi thành “None”, và bấm OK. Có hiệu lực. Ngay lúc đó, bạn sẽ thấy rằng các thao tác điều chỉnh phím + và - trên bàn phím không hợp lệ. Ngay lúc đó, bạn phải mở lại phần propeties của audio event,\nđặt \"Method\" của \"Time Stretch/Pitch Conversion\" thành \"élastique\", bạn không cần phải đặt \"Pitch Change\", cứ bấm OK.",
+				no_time_stretchpitchWithSheetShift_shift_exception = "Lỗi: Phương thức chuyển đổi cao độ của clip đã chọn được đặt thành không tuning.\n\nNhiều khả năng bạn đang dùng \"Track clip đã chọn\". Bạn không cần đổ lỗi cho lỗi này, mà đổ lỗi cho thiết kế ncct của Vegas.\n\nGiải pháp: Vui lòng chọn lại track clip của bạn, chuột phải vào đoạn âm thanh, và chọn \"Properties\" ở dưới cùng. Đặt \"Method\" của \"Time Stretch/Pitch Conversion\" thành \"élastique\".\nSau đó bấm OK.\n\nLưu ý bổ sung: Nếu một audio event chưa được chuyển đổi và các thuộc tính (propeties) của nó được mở, Thì “Method” của “Time Stretch/Pitch Conversion” trong propeties của nó sẽ được\ntự động đổi thành “None”, và bấm OK. Có hiệu lực. Ngay lúc đó, bạn sẽ thấy rằng các thao tác điều chỉnh phím + và - trên bàn phím không hợp lệ. Ngay lúc đó, bạn phải mở lại phần propeties của audio event,\nđặt \"Method\" của \"Time Stretch/Pitch Conversion\" thành \"élastique\", bạn không cần phải đặt \"Pitch Change\", cứ bấm OK.",
 				read_config_fail_exception = "Lỗi: Không thể đọc file thiết lập thông số.\n\nThật không may, bạn đã gặp phải lỗi không lường trước này. Chúng tôi sẽ xóa cài đặt thiết lập người dùng và khôi phục chúng về cài đặt mặc định để giải quyết vấn đề.\nĐề nghị báo cho tác giả lỗi này để khắc phục sự cố nhanh chóng.\nScript này sẽ bị thoát ra, và sau đó phiền bạn mở lại nó theo cách thủ công.",
 				fail_to_select_clips_exception = "Lỗi: Lỗi chọn các track clip\n\nVui lòng chọn một vài track clip trong track window trước.",
 				fail_to_select_tracks_exception = "Lỗi: Lỗi chọn các track\n\nVui lòng chọn một vài video track trong track window trước.",
@@ -54293,7 +54349,7 @@ namespace Otomad.VegasScripts.OtomadHelper.V4 {
 				insert_a_new_empty_track = "Chèn một track\ntrống mới",
 				dispatch_instrument_to_channel = "Gửi nhạc cụ tới channel",
 				export_loop_region_only = "Chỉ xuất phần lặp lại (loop)",
-				failed_to_quick_config = "Đường dẫn tệp MIDI đã bị thay đổi hoặc không được xác định và không thể thực hiện thao tác tạo nhanh. Vui lòng mở giao diện người dùng tùy chỉnh trực tiếp để tùy chỉnh thủ công.",
+				failed_to_quick_config = "！！！！！！！！！！！！！！！！！！！！！！！！！错误错误错误错误错误错误错误错误错误错误错误错误错误错误错误错误错误错误错误错误错误Đường dẫn tệp MIDI đã bị thay đổi hoặc không được xác định và không thể thực hiện thao tác tạo nhanh. Vui lòng mở giao diện người dùng tùy chỉnh trực tiếp để tùy chỉnh thủ công.",
 				video_clips = "Clip video",
 				audio_clips = "Clip âm thanh",
 				hide = "Ẩn",
@@ -54388,7 +54444,8 @@ namespace Otomad.VegasScripts.OtomadHelper.V4 {
 				syncopator_tooltip = "Chọn nhiều nguồn để áp dụng lần lượt bằng cách tự động đồng bộ hóa nhịp điệu.",
 				orchestra_tooltip = "Chọn nhiều nguồn sẽ được ánh xạ tới các rãnh nhạc đa track có sẵn theo thứ tự (các nguồn hoặc track dư thừa sẽ bị loại bỏ).",
 				consonant_tooltip = "Để tránh phụ âm bị kéo dãn hoặc chậm trễ, bạn có thể tách phần phụ âm và nguyên âm của cùng một nguồn âm thanh hoặc video để có thể áp dụng tối ưu hóa đặc biệt cho phần phụ âm của nguồn đó.\nNếu chọn ít nhất hai đoạn âm thanh hoặc video, đoạn đầu tiên được coi là phần phụ âm đầu, đoạn thứ hai được coi là phần nguyên âm và đoạn thứ ba (nếu có) được coi là phần phụ âm cuối.",
-				shupelunker_tooltip = "Kỹ thuật Shupelunker: một kỹ thuật tạo otoMAD/YTPMV không cần chỉnh âm. Nó phát giai điệu bằng cách sử dụng các đoạn âm thanh nguồn có cùng cao độ với giai điệu, mà không cần chỉnh âm.\nKỹ thuật Tartar: cũng không cần chỉnh âm. Nó đồng bộ hóa nguồn với nhịp điệu bằng cách cắt nhỏ chứ không phải chỉnh âm.",
+				shupelunker_tooltip = "Một kỹ thuật tạo otoMAD/YTPMV không cần chỉnh âm. Nó phát giai điệu bằng cách sử dụng các đoạn âm thanh nguồn có cùng cao độ với giai điệu, mà không cần chỉnh âm.",
+				tartar_tooltip = "！！！！！！！！！！！！！！！！！！！！！！！！！错误错误错误错误错误错误错误错误错误错误错误错误错误错误错误错误错误错误错误错误错误Cũng không cần chỉnh âm. Nó đồng bộ hóa nguồn với nhịp điệu bằng cách cắt nhỏ chứ không phải chỉnh âm.",
 				failed_to_convert_tuning_method_count_warning = "Cảnh báo: Không thể chuyển đổi thuật toán điều chỉnh cho {0} sự kiện âm thanh!\n\nCác sự kiện âm thanh này có thể không chứa luồng âm thanh hợp lệ, vì vậy chúng đã bị bỏ qua trong quá trình chuyển đổi.",
 				move_cursor_after_completion = "Sau khi hoàn thành, di chuyển con trỏ đến",
 				move_cursor_to_original = "Vị trí ban đầu",
@@ -54455,14 +54512,14 @@ namespace Otomad.VegasScripts.OtomadHelper.V4 {
 				crop = "Crop",
 				bz_masking = "Bézier Masking",
 				cookie_cutter = "Cookie Cutter",
-				check_pitch_shift_presets = "Memeriksa apakah preset plugin Pitch Shift tersedia...",
-				no_pitch_shift_presets = "Sejak mencoba menyetel menggunakan plugin efek \"Pitch Shift\", sistem menemukan bahwa kamu tidak sepenuhnya mengonfigurasi semua prasetel audio yang diperlukan. Skrip dapat mencoba menambahkan preset untuk kamu, yang mungkin gagal. Jika gagal, ikuti petunjuk untuk menggunakan tutorial secara manual. Apakah kamu ingin skrip menambahkan preset secara otomatis?",
-				yes_to_add_pitch_shift_presets = "Tambah otomatis",
-				no_to_add_pitch_shift_presets = "Kembali",
-				no_pitch_shift_presets_title = "Tidak semua preset Pitch Shift ditemukan",
-				add_pitch_shift_presets_successful = "Selesai menambahkan preset!",
-				add_pitch_shift_presets_fail = "Gagal menambahkan preset!",
-				add_pitch_shift_presets_fail_title = "Sayangnya",
+				checkpitchWithSheetShift_shift_presets = "Memeriksa apakah preset plugin Pitch Shift tersedia...",
+				nopitchWithSheetShift_shift_presets = "Sejak mencoba menyetel menggunakan plugin efek \"Pitch Shift\", sistem menemukan bahwa kamu tidak sepenuhnya mengonfigurasi semua prasetel audio yang diperlukan. Skrip dapat mencoba menambahkan preset untuk kamu, yang mungkin gagal. Jika gagal, ikuti petunjuk untuk menggunakan tutorial secara manual. Apakah kamu ingin skrip menambahkan preset secara otomatis?",
+				yes_to_addpitchWithSheetShift_shift_presets = "Tambah otomatis",
+				no_to_addpitchWithSheetShift_shift_presets = "Kembali",
+				nopitchWithSheetShift_shift_presets_title = "Tidak semua preset Pitch Shift ditemukan",
+				addpitchWithSheetShift_shift_presets_successful = "Selesai menambahkan preset!",
+				addpitchWithSheetShift_shift_presets_fail = "Gagal menambahkan preset!",
+				addpitchWithSheetShift_shift_presets_fail_title = "Sayangnya",
 				ensure_load_presets = "Yakin ingin memuat preset?",
 				ensure_unload_presets = "Yakin ingin membongkar preset?",
 				reverse_suffix_tag = " (Direverse)",
@@ -54596,12 +54653,12 @@ namespace Otomad.VegasScripts.OtomadHelper.V4 {
 				ascending = "Naik",
 				change_tune_method = "Ubah Metode Tuning",
 				change_tune_method_info = "Hanya metode penyetelan di properti peristiwa audio yang didukung, bukan di plugin Pitch Shift.",
-				time_stretch_pitch_shift = "Time stretch / pitch shift",
+				time_stretchpitchWithSheetShift_shift = "Time stretch / pitch shift",
 				formant_change = "Formant shift",
 				pitch_change = "Pitch",
 				method = "Metode",
 				pitch_lock = "Lock untuk strech",
-				lock_pitch_instead_of_rate = "lock pitch, bukan rate",
+				lockpitchWithSheetShift_instead_of_rate = "lock pitch, bukan rate",
 				none = "Tidak ada",
 				classic = "Classic",
 				elastique_pro = "Professional",
@@ -54690,7 +54747,7 @@ namespace Otomad.VegasScripts.OtomadHelper.V4 {
 				square_wave = "Square",
 				sawtooth_wave = "Sawtooth",
 				tune_method_tooltip = "\"Plugin Efek Audio Pitch Shift\" menunjukkan penggunaan plugin efek \"Pitch Shift\" di \"Audio FX\" untuk mengubah pitch, dan preset perlu dikonfigurasi.\n\"Perubahan Pitch Elastis\" menunjukkan penggunaan algoritma \"Élastique\" untuk mengubah pitch, yaitu, tombol + dan - pada keyboard secara langsung mengubah pitch, dengan batasan rentang pitch.\n\"Perubahan Pitch Klasik\" menunjukkan penggunaan algoritma dari Vegas Video 2.0 hingga Vegas Pro 8.0 untuk mengubah pitch, dengan batasan rentang pitch.\n\"Penyetelan Tanpa Skala\" menunjukkan penguncian peregangan dan pitch, dan mengubah peregangan untuk mendapatkan pitch yang sesuai terlepas dari pitch not sebenarnya.\n\"Osilator Granular\" mensimulasikan pitch tertentu dengan memainkan sampel pendek secara berulang-ulang dengan cepat selama periode tertentu, menghasilkan urutan pulsa yang sesuai dengan pitch dan membentuk pitch kontinu dengan memanfaatkan efek fusi persepsi telinga manusia pada pulsa cepat.",
-				audio_lock_stretch_pitch_tooltip = "Menggunakan resampling untuk mengubah nada saat kecepatan berubah. Karena tidak meregangkan audio, kualitas suara akan lebih baik.\nJika metode \"Perubahan Nada Elastis\" atau \"Perubahan Nada Klasik\" digunakan, peregangan audio akan dinonaktifkan.",
+				audio_lock_stretchpitchWithSheetShift_tooltip = "Menggunakan resampling untuk mengubah nada saat kecepatan berubah. Karena tidak meregangkan audio, kualitas suara akan lebih baik.\nJika metode \"Perubahan Nada Elastis\" atau \"Perubahan Nada Klasik\" digunakan, peregangan audio akan dinonaktifkan.",
 				alt_tuning_method_tooltip = "Menangani nada yang berada di luar jangkauan dengan metode alternatif.\n\"Beralih ke Plugin Efek Audio Pitch Shift\" menunjukkan mencapai nada apa pun dengan menggunakan Plugin Efek Audio Pitch Shift berulang kali.\n\"Naikkan/Turunkan Oktaf\" menunjukkan menghindari interval disonan dengan menaikkan atau menurunkan skala oktaf ke rentang {0}.\n\"Naikkan/Turunkan Oktaf (Eksperimental)\" sama seperti di atas, tetapi rentangnya diperluas hingga {1}. Jika mengunci peregangan dan nada, rentangnya diperluas hingga {2}. Harap gunakan dengan hati-hati karena dapat menyebabkan Vegas macet.\n\"Tempel di Atas/Bawah\" menunjukkan menempelkan pada kunci tertinggi atau terendah dalam rentang {0}.\n\"Diam\" menunjukkan membisukan nada tersebut.",
 				preview_beep_duration_tooltip = "Durasi pra-mendengarkan nada dasar.\nUnit: milidetik.",
 				preview_tune_audio_tooltip = "Jika dicentang, sumber audio akan disetel ke nada dasar tonik C saat mendengarkan audio terlebih dahulu.\nJika tidak, nada yang diatur oleh nada dasar akan dihasilkan saat mendengarkan nada dasar terlebih dahulu.",
@@ -54700,7 +54757,7 @@ namespace Otomad.VegasScripts.OtomadHelper.V4 {
 				sheet_line_thickness_tooltip = "Ketebalan garis lembaran sambil menghasilkan staf. Saat ketebalan mencapai 100%, garis lembaran akan menempati seluruh jarak garis lembaran.\nUnit: persentase.",
 				sheet_relative_tooltip = "Setelah diperiksa, satuan piksel dari parameter yang diisi di bawah ini akan diposisikan relatif terhadap ukuran 1920 × 1080\njika tidak, unit tersebut akan diposisikan berdasarkan ukuran proyek.",
 				sheet_relative = "Menggunakan nilai relatif",
-				preview_base_pitch_tooltip = "Harap pastikan bahwa suara diaktifkan dan skema suara tidak dimute.\nJika masih tidak berfungsi, harap mulai ulang sistem.",
+				preview_basepitchWithSheetShift_tooltip = "Harap pastikan bahwa suara diaktifkan dan skema suara tidak dimute.\nJika masih tidak berfungsi, harap mulai ulang sistem.",
 				ytp_max_length_tooltip = "Tentukan panjang maksimum satu klip trek.\nUnit: milidetik.",
 				ytp_min_length_tooltip = "Tentukan panjang minimum klip trek tunggal.\nUnit: milidetik.",
 				file = "&File",
@@ -54791,9 +54848,9 @@ namespace Otomad.VegasScripts.OtomadHelper.V4 {
 				fade_out = "Fade out",
 				tune = "Tuning",
 				tune_method = "Metode Tuning",
-				base_pitch = "Nada dasar",
+				basepitchWithSheetShift = "Nada dasar",
 				preview_listen = "Preview",
-				preview_base_pitch = "Preview &nada dasar",
+				preview_basepitchWithSheetShift = "Preview &nada dasar",
 				preview_audio = "&Preview audio",
 				stop_preview_audio = "Berhenti &previewing",
 				preview = "Preview",
@@ -54808,7 +54865,7 @@ namespace Otomad.VegasScripts.OtomadHelper.V4 {
 				audio_stretch = "Stretch",
 				audio_loop = "Loop",
 				audio_normalize = "Normalize",
-				audio_lock_stretch_pitch = "kunci stretch dan pitch",
+				audio_lock_stretchpitchWithSheetShift = "kunci stretch dan pitch",
 				auto_pan = "Pan otomatis",
 				velocity = "Velocity",
 				mapping_velocity = "Pemetaan Velocity",
@@ -54933,7 +54990,7 @@ namespace Otomad.VegasScripts.OtomadHelper.V4 {
 				ytp_min_length = "Panjang minimal",
 				ytp_max_length = "Panjang maksimal",
 				ytp_chorus = "Chorus",
-				ytp_pitch_change = "Ubah Pitch",
+				ytppitchWithSheetShift_change = "Ubah Pitch",
 				ytp_vibrato = "Vibrato (kemungkinan melampirkan efek gelombang)",
 				ytp_reverse = "Reverse",
 				ytp_delay = "Delay",
@@ -55074,7 +55131,7 @@ namespace Otomad.VegasScripts.OtomadHelper.V4 {
 				script_translator = "Penerjemah",
 				documentation = "Dokumentasi",
 				ranne = "otomad",
-				why_ok_btn_is_disabled_info = "Silakan ikuti langkah-langkah ini untuk memeriksa masalahnya secara bergiliran:",
+				why_ok_btn_is_disabled_info = "Silakan ikuti langkah-langkah ini untuk memeriksa masalahnya secara bergiliran",
 				why_ok_btn_is_disabled_no_audio_and_video_enabled = "Audio yang Diaktifkan dan Video yang Diaktifkan keduanya tidak dicentang. Harap centang untuk mengaktifkan setidaknya salah satunya.",
 				why_ok_btn_is_disabled_no_media_take = "Sumber media yang dipilih tidak berisi pengambilan media yang valid.",
 				why_ok_btn_is_disabled_no_midi_select = "Untuk menghasilkan otoMAD/YTPMV, pilih file MIDI dulu.",
@@ -55088,7 +55145,7 @@ namespace Otomad.VegasScripts.OtomadHelper.V4 {
 				no_media_exception = "Error: Tidak ada berkas media yang dipilih.\n\nBuka kembali kotak dialog konfigurasi skrip, lalu klik tombol \"Jelajahi\" di grup \"Konfigurasi Media\" untuk membuka berkas media yang valid.",
 				no_track_info_exception = "Kesalahan: File MIDI tidak berisi trek apa pun.\n\nKemungkinan penyebabnya:\n\n1. Memang tidak ada trek dalam file MIDI ini.\nKemungkinan besar Anda lupa mengekspor trek MIDI apa pun dari perangkat lunak host. Harap periksa kembali proyek asli Anda.\nJika Anda menggunakan FL Studio, pastikan untuk menjalankan operasi makro \"Persiapkan untuk Ekspor MIDI\" sebelum mengekspor MIDI.\n\n2. Format file MIDI tidak didukung atau rusak.\nHarap impor MIDI menggunakan perangkat lunak host dan kemudian ekspor ulang file MIDI baru.\nKarena rentang tipe MIDI yang didukung oleh pustaka NAudio.Midi tidak lengkap, skrip tidak dapat menjamin bahwa semuanya akan dibaca dengan benar.",
 				no_midi_track_selected_exception = "Kesalahan: Tidak ada trek MIDI yang dipilih.\n\nSolusi: Silakan pilih setidaknya satu trek MIDI.",
-				no_plugin_pitch_shift_exception = "Error: Unable to call the Pitch Shift plugin.\n\nPlease follow the instructions of the tutorial document {0} to operate correctly.\nHowever, according to this updated version of the script, the Chinese and English versions should work properly.\nSo it is very likely that you are using Vegas in other languages.",
+				no_pluginpitchWithSheetShift_shift_exception = "Error: Unable to call the Pitch Shift plugin.\n\nPlease follow the instructions of the tutorial document {0} to operate correctly.\nHowever, according to this updated version of the script, the Chinese and English versions should work properly.\nSo it is very likely that you are using Vegas in other languages.",
 				no_plugin_presets_exception = "Error: Tidak dapat memanggil preset efek dari plugin Ptich shift.\n\nIkuti petunjuk dari dokumen tutorial {0} untuk mengoperasikan dengan benar.\nPastikan bahwa semua 25 preset ditambahkan secara manual di plugin transposisi dan diberi nama dengan benar.\n\nPenjelasan tambahan: Untuk lebih jelasnya silahkan simak penjelasan cara pemasangan pada kolom link di atas. Ke-25 preset ini adalah semua jenis perubahan nada dalam oktaf berikutnya.\nKehilangan salah satu dari preset tersebut dapat menyebabkan kesalahan. Memang sangat merepotkan untuk menambahkan preset secara manual, tetapi Vegas tidak dapat menggunakan skrip untuk menentukan parameter spesifik\npergeseran nada, jadi saya harus menggunakan trik ini.",
 				no_plugin_name_exception = "Error: Plugin {0} tidak dapat dipanggil.\n\nMungkin versi Vegas yang Kamu gunakan tidak mendukung plugin tersebut.",
 				no_take_exception_ps = "Supplementary note: Jika masih tidak dapat diselesaikan, berarti file media mungkin dalam format yang tidak didukung oleh Vegas.\nCoba menyeret file secara manual ke Vegas untuk melihat apakah file video dan audio berfungsi dengan benar.",
@@ -55101,7 +55158,7 @@ namespace Otomad.VegasScripts.OtomadHelper.V4 {
 				no_selected_media_exception = "Error: Tidak ada media yang dipilih di jendela media proyek.\n\nSilakan pilih media di jendela media proyek, lalu buka kembali dialog konfigurasi, dan pilih \"file media yang dipilih\" di konfigurasi sumber.\n\n",
 				no_selected_clip_exception_short = "Error: Tidak ada klip yang dipilih di trek.",
 				no_selected_clip_exception = "Error: Tidak ada klip yang dipilih di trek.\n\nSilakan pilih klip di trek, lalu buka kembali dialog konfigurasi, dan pilih \"klip trek yang dipilih\" di konfigurasi sumber.\n\n",
-				no_time_stretch_pitch_shift_exception = "Error: Metode konversi nada dari klip yang dipilih disetel ke tanpa penyetelan.\n\nKemungkinan besar Anda menggunakan \"klip trek yang dipilih\". Anda tidak dapat disalahkan atas kesalahan ini, tetapi karena desain Vegas yang mati otak.\n\nSolusi: Harap pilih ulang klip trek Anda, klik kanan bagian audio, dan pilih \"Properti\" di bagian bawah. Setel \"Metode\" dari \"Rentang Waktu/Konversi Nada\" menjadi \"élastique\". Kemudian klik Oke.\n\nCatatan tambahan: Jika peristiwa audio belum diubah urutannya dan propertinya dibuka, maka \"Metode\" dari \"Rentang Waktu/Konversi Lapangan\" di propertinya akan\nsecara otomatis diubah menjadi \"Tidak Ada\", dan klik OK. Berpengaruh. Saat ini, Anda akan menemukan bahwa operasi penyetelan + dan tombol pada keyboard tidak valid. Saat ini, Anda harus membuka kembali properti peristiwa audio,\n\nmenyetel \"Metode\" dari \"Time Stretch/Pitch Conversion\" menjadi \"élastique\", Anda tidak perlu menyetel \"Pitch shift \", klik saja OK.",
+				no_time_stretchpitchWithSheetShift_shift_exception = "Error: Metode konversi nada dari klip yang dipilih disetel ke tanpa penyetelan.\n\nKemungkinan besar Anda menggunakan \"klip trek yang dipilih\". Anda tidak dapat disalahkan atas kesalahan ini, tetapi karena desain Vegas yang mati otak.\n\nSolusi: Harap pilih ulang klip trek Anda, klik kanan bagian audio, dan pilih \"Properti\" di bagian bawah. Setel \"Metode\" dari \"Rentang Waktu/Konversi Nada\" menjadi \"élastique\". Kemudian klik Oke.\n\nCatatan tambahan: Jika peristiwa audio belum diubah urutannya dan propertinya dibuka, maka \"Metode\" dari \"Rentang Waktu/Konversi Lapangan\" di propertinya akan\nsecara otomatis diubah menjadi \"Tidak Ada\", dan klik OK. Berpengaruh. Saat ini, Anda akan menemukan bahwa operasi penyetelan + dan tombol pada keyboard tidak valid. Saat ini, Anda harus membuka kembali properti peristiwa audio,\n\nmenyetel \"Metode\" dari \"Time Stretch/Pitch Conversion\" menjadi \"élastique\", Anda tidak perlu menyetel \"Pitch shift \", klik saja OK.",
 				read_config_fail_exception = "Kesalahan: Gagal membaca file konfigurasi parameter.\n\nKasian deh lo Kmengalami kesalahan tak terduga ini. Kami akan menghapus pengaturan konfigurasi pengguna dan mengembalikannya ke pengaturan default untuk menyelesaikan masalah.\nDisarankan untuk memberi tahu pembuat kesalahan ini untuk menyelesaikan masalah dengan cepat.\nSkrip ini akan dikeluarkan, dan kemudian gw akan mengganggu Kamu untuk membukanya kembali secara manual.",
 				fail_to_select_clips_exception = "Error: Error saat memilih klip lagu.\n\nPilih beberapa klip lagu di jendela lagu terlebih dahulu.",
 				fail_to_select_tracks_exception = "Error: Error saat memilih trek.\n\nPilih beberapa trek video di jendela trek terlebih dahulu.",
@@ -55205,7 +55262,7 @@ namespace Otomad.VegasScripts.OtomadHelper.V4 {
 				insert_a_new_empty_track = "Sisipkan trek kosong baru",
 				dispatch_instrument_to_channel = "Kirim instrumen ke saluran",
 				export_loop_region_only = "Ekspor wilayah loop saja",
-				failed_to_quick_config = "Jalur file MIDI telah diubah atau tidak ditentukan, dan operasi pembuatan cepat tidak dapat dilakukan. Silakan buka UI konfigurasi secara langsung untuk konfigurasi manual.",
+				failed_to_quick_config = "！！！！！！！！！！！！！！！！！！！！！！！！！错误错误错误错误错误错误错误错误错误错误错误错误错误错误错误错误错误错误错误错误错误Jalur file MIDI telah diubah atau tidak ditentukan, dan operasi pembuatan cepat tidak dapat dilakukan. Silakan buka UI konfigurasi secara langsung untuk konfigurasi manual.",
 				video_clips = "Klip video",
 				audio_clips = "Klip audio",
 				hide = "Sembunyikan",
@@ -55300,7 +55357,8 @@ namespace Otomad.VegasScripts.OtomadHelper.V4 {
 				syncopator_tooltip = "Pilih beberapa sumber yang akan diterapkan secara bergantian dengan menyinkronkan ketukan secara otomatis.",
 				orchestra_tooltip = "Pilih beberapa sumber yang akan dipetakan ke multitrack skor yang tersedia secara berurutan (sumber atau track yang berlebihan akan dihilangkan).",
 				consonant_tooltip = "Untuk mencegah konsonan diregangkan atau tertunda, Anda dapat memisahkan bagian konsonan dan vokal dari sumber audio atau video yang sama sehingga optimasi khusus dapat diterapkan pada bagian konsonan dari sumber tersebut.\nJika setidaknya dua klip audio atau video dipilih, klip pertama dianggap sebagai bagian konsonan awal, klip kedua dianggap sebagai bagian vokal, dan segmen ketiga (jika ada) dianggap sebagai bagian konsonan akhir.",
-				shupelunker_tooltip = "Taktik Shupelunker: teknik pembuatan otoMAD/YTPMV tanpa penyetelan nada. Teknik ini memainkan melodi dengan menggunakan klip sumber yang memiliki nada yang sama dengan melodi, tanpa penyetelan nada.\nTaktik Tartar: juga tanpa penyetelan nada. Teknik ini menyinkronkan sumber dengan ketukan dengan memotongnya, bukan menyetel nadanya.",
+				shupelunker_tooltip = "Teknik pembuatan otoMAD/YTPMV tanpa penyetelan nada. Teknik ini memainkan melodi dengan menggunakan klip sumber yang memiliki nada yang sama dengan melodi, tanpa penyetelan nada.",
+				tartar_tooltip = "！！！！！！！！！！！！！！！！！！！！！！！！！错误错误错误错误错误错误错误错误错误错误错误错误错误错误错误错误错误错误错误错误错误Juga tanpa penyetelan nada. Teknik ini menyinkronkan sumber dengan ketukan dengan memotongnya, bukan menyetel nadanya.",
 				failed_to_convert_tuning_method_count_warning = "Peringatan: Gagal mengkonversi algoritma penyetelan untuk {0} peristiwa audio!\n\nPeristiwa audio ini mungkin tidak berisi aliran audio yang valid, sehingga telah dilewati untuk konversi.",
 				move_cursor_after_completion = "Setelah selesai, pindahkan kursor ke",
 				move_cursor_to_original = "Posisi awal",
