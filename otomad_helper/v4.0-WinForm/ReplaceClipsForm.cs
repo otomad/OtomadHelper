@@ -81,6 +81,12 @@ namespace Otomad.VegasScripts.OtomadHelper.V4 {
 		private void ReplaceClipsForm_FormClosing(object sender, FormClosingEventArgs e) {
 			Console.WriteLine("hh");
 		}
+
+		private void ReplaceClipsForm_Resize(object sender, EventArgs e) {
+			bool scrollBarVisible = DockCheckBoxesFlow.HorizontalScroll.Visible;
+			dock.Height = scrollBarVisible ? 110 : 81;
+			DockCheckBoxesFlow.Dock = scrollBarVisible ? DockStyle.Fill : DockStyle.Bottom;
+		}
 	}
 
 	public static class ImageBase64 {

@@ -384,6 +384,9 @@
     <EmbeddedResource Include="CameraShakeForm.resx">
       <DependentUpon>CameraShakeForm.cs</DependentUpon>
     </EmbeddedResource>
+    <EmbeddedResource Include="ChangeTuneMethodForm.resx">
+      <DependentUpon>ChangeTuneMethodForm.cs</DependentUpon>
+    </EmbeddedResource>
     <EmbeddedResource Include="Form1.resx">
       <DependentUpon>Form1.cs</DependentUpon>
     </EmbeddedResource>
@@ -396,6 +399,10 @@
     </EmbeddedResource>
     <EmbeddedResource Include="QuickConfigPropertiesForm.resx">
       <DependentUpon>QuickConfigPropertiesForm.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="ReplaceClipsForm.resx">
+      <DependentUpon>ReplaceClipsForm.cs</DependentUpon>
+      <SubType>Designer</SubType>
     </EmbeddedResource>
     <EmbeddedResource Include="VisualTruncateOptionsForm.resx">
       <DependentUpon>VisualTruncateOptionsForm.cs</DependentUpon>

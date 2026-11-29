@@ -15204,10 +15204,12 @@ namespace Otomad.VegasScripts.OtomadHelper.V4 {
 		/// </summary>
 		private void InitializeComponent() {
 			this.dock = new System.Windows.Forms.TableLayoutPanel();
-			this.OkBtn = new System.Windows.Forms.Button();
-			this.CancelBtn = new System.Windows.Forms.Button();
+			this.DockCheckBoxesFlow = new System.Windows.Forms.FlowLayoutPanel();
 			this.UseTrackEventGroupCheck = new System.Windows.Forms.CheckBox();
 			this.ReserveOriginalNameCheck = new System.Windows.Forms.CheckBox();
+			this.ReserveOriginalOffsetCheck = new System.Windows.Forms.CheckBox();
+			this.OkBtn = new System.Windows.Forms.Button();
+			this.CancelBtn = new System.Windows.Forms.Button();
 			this.panel1 = new System.Windows.Forms.Panel();
 			this.tabs = new System.Windows.Forms.TabControl();
 			this.ClassicTab = new System.Windows.Forms.TabPage();
@@ -15237,8 +15239,8 @@ namespace Otomad.VegasScripts.OtomadHelper.V4 {
 			this.ViewSelectReplacedRadio = new System.Windows.Forms.RadioButton();
 			this.ViewSelectReplacerRadio = new System.Windows.Forms.RadioButton();
 			this.ViewSelectOriginalRadio = new System.Windows.Forms.RadioButton();
-			this.ReserveOriginalOffsetCheck = new System.Windows.Forms.CheckBox();
 			this.dock.SuspendLayout();
+			this.DockCheckBoxesFlow.SuspendLayout();
 			this.panel1.SuspendLayout();
 			this.tabs.SuspendLayout();
 			this.ClassicTab.SuspendLayout();
@@ -15257,34 +15259,86 @@ namespace Otomad.VegasScripts.OtomadHelper.V4 {
 			// dock
 			//
 			this.dock.BackColor = System.Drawing.SystemColors.Control;
-			this.dock.ColumnCount = 6;
-			this.dock.ColumnStyles.Add(new System.Windows.Forms.ColumnStyle());
-			this.dock.ColumnStyles.Add(new System.Windows.Forms.ColumnStyle());
-			this.dock.ColumnStyles.Add(new System.Windows.Forms.ColumnStyle());
+			this.dock.ColumnCount = 3;
 			this.dock.ColumnStyles.Add(new System.Windows.Forms.ColumnStyle(System.Windows.Forms.SizeType.Percent, 100F));
 			this.dock.ColumnStyles.Add(new System.Windows.Forms.ColumnStyle());
 			this.dock.ColumnStyles.Add(new System.Windows.Forms.ColumnStyle());
-			this.dock.Controls.Add(this.ReserveOriginalOffsetCheck, 2, 0);
-			this.dock.Controls.Add(this.OkBtn, 4, 0);
-			this.dock.Controls.Add(this.CancelBtn, 5, 0);
-			this.dock.Controls.Add(this.UseTrackEventGroupCheck, 0, 0);
-			this.dock.Controls.Add(this.ReserveOriginalNameCheck, 1, 0);
+			this.dock.ColumnStyles.Add(new System.Windows.Forms.ColumnStyle(System.Windows.Forms.SizeType.Absolute, 20F));
+			this.dock.ColumnStyles.Add(new System.Windows.Forms.ColumnStyle(System.Windows.Forms.SizeType.Absolute, 20F));
+			this.dock.ColumnStyles.Add(new System.Windows.Forms.ColumnStyle(System.Windows.Forms.SizeType.Absolute, 20F));
+			this.dock.Controls.Add(this.DockCheckBoxesFlow, 0, 0);
+			this.dock.Controls.Add(this.OkBtn, 1, 0);
+			this.dock.Controls.Add(this.CancelBtn, 2, 0);
 			this.dock.Dock = System.Windows.Forms.DockStyle.Bottom;
-			this.dock.Location = new System.Drawing.Point(0, 813);
-			this.dock.Margin = new System.Windows.Forms.Padding(8, 8, 8, 8);
+			this.dock.Location = new System.Drawing.Point(0, 782);
+			this.dock.Margin = new System.Windows.Forms.Padding(8);
 			this.dock.Name = "dock";
 			this.dock.Padding = new System.Windows.Forms.Padding(13, 10, 13, 10);
 			this.dock.RowCount = 1;
 			this.dock.RowStyles.Add(new System.Windows.Forms.RowStyle(System.Windows.Forms.SizeType.Percent, 100F));
-			this.dock.Size = new System.Drawing.Size(1392, 83);
+			this.dock.Size = new System.Drawing.Size(1392, 110);
 			this.dock.TabIndex = 3;
+			//
+			// DockCheckBoxesFlow
+			//
+			this.DockCheckBoxesFlow.AutoScroll = true;
+			this.DockCheckBoxesFlow.AutoSize = true;
+			this.DockCheckBoxesFlow.Controls.Add(this.UseTrackEventGroupCheck);
+			this.DockCheckBoxesFlow.Controls.Add(this.ReserveOriginalNameCheck);
+			this.DockCheckBoxesFlow.Controls.Add(this.ReserveOriginalOffsetCheck);
+			this.DockCheckBoxesFlow.Dock = System.Windows.Forms.DockStyle.Bottom;
+			this.DockCheckBoxesFlow.Location = new System.Drawing.Point(16, 43);
+			this.DockCheckBoxesFlow.Name = "DockCheckBoxesFlow";
+			this.DockCheckBoxesFlow.Padding = new System.Windows.Forms.Padding(0, 3, 0, 3);
+			this.DockCheckBoxesFlow.Size = new System.Drawing.Size(1036, 54);
+			this.DockCheckBoxesFlow.TabIndex = 5;
+			this.DockCheckBoxesFlow.WrapContents = false;
+			//
+			// UseTrackEventGroupCheck
+			//
+			this.UseTrackEventGroupCheck.AutoSize = true;
+			this.UseTrackEventGroupCheck.Checked = true;
+			this.UseTrackEventGroupCheck.CheckState = System.Windows.Forms.CheckState.Checked;
+			this.UseTrackEventGroupCheck.Dock = System.Windows.Forms.DockStyle.Fill;
+			this.UseTrackEventGroupCheck.Location = new System.Drawing.Point(6, 9);
+			this.UseTrackEventGroupCheck.Margin = new System.Windows.Forms.Padding(6);
+			this.UseTrackEventGroupCheck.Name = "UseTrackEventGroupCheck";
+			this.UseTrackEventGroupCheck.Size = new System.Drawing.Size(310, 36);
+			this.UseTrackEventGroupCheck.TabIndex = 0;
+			this.UseTrackEventGroupCheck.Text = "同时替换分组内其它剪辑";
+			this.UseTrackEventGroupCheck.UseVisualStyleBackColor = true;
+			//
+			// ReserveOriginalNameCheck
+			//
+			this.ReserveOriginalNameCheck.AutoSize = true;
+			this.ReserveOriginalNameCheck.Dock = System.Windows.Forms.DockStyle.Fill;
+			this.ReserveOriginalNameCheck.Location = new System.Drawing.Point(328, 9);
+			this.ReserveOriginalNameCheck.Margin = new System.Windows.Forms.Padding(6);
+			this.ReserveOriginalNameCheck.Name = "ReserveOriginalNameCheck";
+			this.ReserveOriginalNameCheck.Size = new System.Drawing.Size(214, 36);
+			this.ReserveOriginalNameCheck.TabIndex = 3;
+			this.ReserveOriginalNameCheck.Text = "保留原剪辑名称";
+			this.ReserveOriginalNameCheck.UseVisualStyleBackColor = true;
+			//
+			// ReserveOriginalOffsetCheck
+			//
+			this.ReserveOriginalOffsetCheck.AutoSize = true;
+			this.ReserveOriginalOffsetCheck.Dock = System.Windows.Forms.DockStyle.Fill;
+			this.ReserveOriginalOffsetCheck.Location = new System.Drawing.Point(554, 9);
+			this.ReserveOriginalOffsetCheck.Margin = new System.Windows.Forms.Padding(6);
+			this.ReserveOriginalOffsetCheck.Name = "ReserveOriginalOffsetCheck";
+			this.ReserveOriginalOffsetCheck.Size = new System.Drawing.Size(238, 36);
+			this.ReserveOriginalOffsetCheck.TabIndex = 4;
+			this.ReserveOriginalOffsetCheck.Text = "保留原剪辑偏移量";
+			this.ReserveOriginalOffsetCheck.UseVisualStyleBackColor = true;
 			//
 			// OkBtn
 			//
 			this.OkBtn.DialogResult = System.Windows.Forms.DialogResult.OK;
-			this.OkBtn.Dock = System.Windows.Forms.DockStyle.Fill;
-			this.OkBtn.Location = new System.Drawing.Point(1061, 16);
-			this.OkBtn.Margin = new System.Windows.Forms.Padding(6, 6, 6, 6);
+			this.OkBtn.Dock = System.Windows.Forms.DockStyle.Bottom;
+			this.OkBtn.Location = new System.Drawing.Point(1061, 43);
+			this.OkBtn.Margin = new System.Windows.Forms.Padding(6);
+			this.OkBtn.MaximumSize = new System.Drawing.Size(99999, 51);
 			this.OkBtn.Name = "OkBtn";
 			this.OkBtn.Size = new System.Drawing.Size(150, 51);
 			this.OkBtn.TabIndex = 1;
@@ -15295,9 +15349,10 @@ namespace Otomad.VegasScripts.OtomadHelper.V4 {
 			// CancelBtn
 			//
 			this.CancelBtn.DialogResult = System.Windows.Forms.DialogResult.Cancel;
-			this.CancelBtn.Dock = System.Windows.Forms.DockStyle.Fill;
-			this.CancelBtn.Location = new System.Drawing.Point(1223, 16);
-			this.CancelBtn.Margin = new System.Windows.Forms.Padding(6, 6, 6, 6);
+			this.CancelBtn.Dock = System.Windows.Forms.DockStyle.Bottom;
+			this.CancelBtn.Location = new System.Drawing.Point(1223, 43);
+			this.CancelBtn.Margin = new System.Windows.Forms.Padding(6);
+			this.CancelBtn.MaximumSize = new System.Drawing.Size(99999, 51);
 			this.CancelBtn.Name = "CancelBtn";
 			this.CancelBtn.Size = new System.Drawing.Size(150, 51);
 			this.CancelBtn.TabIndex = 2;
@@ -15305,42 +15360,16 @@ namespace Otomad.VegasScripts.OtomadHelper.V4 {
 			this.CancelBtn.UseVisualStyleBackColor = true;
 			this.CancelBtn.Click += new System.EventHandler(this.CancelBtn_Click);
 			//
-			// UseTrackEventGroupCheck
-			//
-			this.UseTrackEventGroupCheck.AutoSize = true;
-			this.UseTrackEventGroupCheck.Checked = true;
-			this.UseTrackEventGroupCheck.CheckState = System.Windows.Forms.CheckState.Checked;
-			this.UseTrackEventGroupCheck.Dock = System.Windows.Forms.DockStyle.Fill;
-			this.UseTrackEventGroupCheck.Location = new System.Drawing.Point(19, 16);
-			this.UseTrackEventGroupCheck.Margin = new System.Windows.Forms.Padding(6, 6, 6, 6);
-			this.UseTrackEventGroupCheck.Name = "UseTrackEventGroupCheck";
-			this.UseTrackEventGroupCheck.Size = new System.Drawing.Size(310, 51);
-			this.UseTrackEventGroupCheck.TabIndex = 0;
-			this.UseTrackEventGroupCheck.Text = "同时替换分组内其它剪辑";
-			this.UseTrackEventGroupCheck.UseVisualStyleBackColor = true;
-			//
-			// ReserveOriginalNameCheck
-			//
-			this.ReserveOriginalNameCheck.AutoSize = true;
-			this.ReserveOriginalNameCheck.Dock = System.Windows.Forms.DockStyle.Fill;
-			this.ReserveOriginalNameCheck.Location = new System.Drawing.Point(341, 16);
-			this.ReserveOriginalNameCheck.Margin = new System.Windows.Forms.Padding(6, 6, 6, 6);
-			this.ReserveOriginalNameCheck.Name = "ReserveOriginalNameCheck";
-			this.ReserveOriginalNameCheck.Size = new System.Drawing.Size(214, 51);
-			this.ReserveOriginalNameCheck.TabIndex = 3;
-			this.ReserveOriginalNameCheck.Text = "保留原剪辑名称";
-			this.ReserveOriginalNameCheck.UseVisualStyleBackColor = true;
-			//
 			// panel1
 			//
 			this.panel1.BackColor = System.Drawing.Color.Transparent;
 			this.panel1.Controls.Add(this.tabs);
 			this.panel1.Dock = System.Windows.Forms.DockStyle.Fill;
 			this.panel1.Location = new System.Drawing.Point(0, 0);
-			this.panel1.Margin = new System.Windows.Forms.Padding(6, 6, 6, 6);
+			this.panel1.Margin = new System.Windows.Forms.Padding(6);
 			this.panel1.Name = "panel1";
 			this.panel1.Padding = new System.Windows.Forms.Padding(16, 16, 16, 0);
-			this.panel1.Size = new System.Drawing.Size(1392, 813);
+			this.panel1.Size = new System.Drawing.Size(1392, 782);
 			this.panel1.TabIndex = 4;
 			//
 			// tabs
@@ -15349,10 +15378,10 @@ namespace Otomad.VegasScripts.OtomadHelper.V4 {
 			this.tabs.Controls.Add(this.SeparationTab);
 			this.tabs.Dock = System.Windows.Forms.DockStyle.Fill;
 			this.tabs.Location = new System.Drawing.Point(16, 16);
-			this.tabs.Margin = new System.Windows.Forms.Padding(6, 6, 6, 6);
+			this.tabs.Margin = new System.Windows.Forms.Padding(6);
 			this.tabs.Name = "tabs";
 			this.tabs.SelectedIndex = 0;
-			this.tabs.Size = new System.Drawing.Size(1360, 797);
+			this.tabs.Size = new System.Drawing.Size(1360, 766);
 			this.tabs.TabIndex = 0;
 			this.tabs.SelectedIndexChanged += new System.EventHandler(this.ReplacerCombo_SelectedIndexChanged);
 			//
@@ -15360,10 +15389,10 @@ namespace Otomad.VegasScripts.OtomadHelper.V4 {
 			//
 			this.ClassicTab.Controls.Add(this.table);
 			this.ClassicTab.Location = new System.Drawing.Point(8, 46);
-			this.ClassicTab.Margin = new System.Windows.Forms.Padding(6, 6, 6, 6);
+			this.ClassicTab.Margin = new System.Windows.Forms.Padding(6);
 			this.ClassicTab.Name = "ClassicTab";
-			this.ClassicTab.Padding = new System.Windows.Forms.Padding(6, 6, 6, 6);
-			this.ClassicTab.Size = new System.Drawing.Size(1344, 743);
+			this.ClassicTab.Padding = new System.Windows.Forms.Padding(6);
+			this.ClassicTab.Size = new System.Drawing.Size(1344, 712);
 			this.ClassicTab.TabIndex = 0;
 			this.ClassicTab.Text = "同时指定";
 			this.ClassicTab.UseVisualStyleBackColor = true;
@@ -15379,7 +15408,7 @@ namespace Otomad.VegasScripts.OtomadHelper.V4 {
 			this.table.Controls.Add(this.ClassicReplacedLbl, 0, 3);
 			this.table.Dock = System.Windows.Forms.DockStyle.Fill;
 			this.table.Location = new System.Drawing.Point(6, 6);
-			this.table.Margin = new System.Windows.Forms.Padding(6, 6, 6, 6);
+			this.table.Margin = new System.Windows.Forms.Padding(6);
 			this.table.Name = "table";
 			this.table.Padding = new System.Windows.Forms.Padding(0, 0, 0, 13);
 			this.table.RowCount = 4;
@@ -15387,7 +15416,7 @@ namespace Otomad.VegasScripts.OtomadHelper.V4 {
 			this.table.RowStyles.Add(new System.Windows.Forms.RowStyle());
 			this.table.RowStyles.Add(new System.Windows.Forms.RowStyle(System.Windows.Forms.SizeType.Percent, 100F));
 			this.table.RowStyles.Add(new System.Windows.Forms.RowStyle());
-			this.table.Size = new System.Drawing.Size(1332, 731);
+			this.table.Size = new System.Drawing.Size(1332, 700);
 			this.table.TabIndex = 7;
 			//
 			// ReplacerCombo
@@ -15396,9 +15425,9 @@ namespace Otomad.VegasScripts.OtomadHelper.V4 {
 			this.ReplacerCombo.FormattingEnabled = true;
 			this.ReplacerCombo.ItemHeight = 32;
 			this.ReplacerCombo.Location = new System.Drawing.Point(6, 128);
-			this.ReplacerCombo.Margin = new System.Windows.Forms.Padding(6, 6, 6, 6);
+			this.ReplacerCombo.Margin = new System.Windows.Forms.Padding(6);
 			this.ReplacerCombo.Name = "ReplacerCombo";
-			this.ReplacerCombo.Size = new System.Drawing.Size(1322, 552);
+			this.ReplacerCombo.Size = new System.Drawing.Size(1322, 521);
 			this.ReplacerCombo.TabIndex = 3;
 			this.ReplacerCombo.SelectedIndexChanged += new System.EventHandler(this.ReplacerCombo_SelectedIndexChanged);
 			//
@@ -15431,7 +15460,7 @@ namespace Otomad.VegasScripts.OtomadHelper.V4 {
 			//
 			this.ClassicReplacedLbl.AutoSize = true;
 			this.ClassicReplacedLbl.Dock = System.Windows.Forms.DockStyle.Fill;
-			this.ClassicReplacedLbl.Location = new System.Drawing.Point(6, 686);
+			this.ClassicReplacedLbl.Location = new System.Drawing.Point(6, 655);
 			this.ClassicReplacedLbl.Margin = new System.Windows.Forms.Padding(6, 0, 6, 0);
 			this.ClassicReplacedLbl.Name = "ClassicReplacedLbl";
 			this.ClassicReplacedLbl.Size = new System.Drawing.Size(1322, 32);
@@ -15443,9 +15472,9 @@ namespace Otomad.VegasScripts.OtomadHelper.V4 {
 			//
 			this.SeparationTab.Controls.Add(this.tableLayoutPanel1);
 			this.SeparationTab.Location = new System.Drawing.Point(8, 46);
-			this.SeparationTab.Margin = new System.Windows.Forms.Padding(6, 6, 6, 6);
+			this.SeparationTab.Margin = new System.Windows.Forms.Padding(6);
 			this.SeparationTab.Name = "SeparationTab";
-			this.SeparationTab.Size = new System.Drawing.Size(1344, 743);
+			this.SeparationTab.Size = new System.Drawing.Size(1344, 712);
 			this.SeparationTab.TabIndex = 1;
 			this.SeparationTab.Text = "分别指定";
 			this.SeparationTab.UseVisualStyleBackColor = true;
@@ -15464,7 +15493,7 @@ namespace Otomad.VegasScripts.OtomadHelper.V4 {
 			this.tableLayoutPanel1.Controls.Add(this.flowLayoutPanel1, 0, 0);
 			this.tableLayoutPanel1.Dock = System.Windows.Forms.DockStyle.Top;
 			this.tableLayoutPanel1.Location = new System.Drawing.Point(0, 0);
-			this.tableLayoutPanel1.Margin = new System.Windows.Forms.Padding(6, 6, 6, 6);
+			this.tableLayoutPanel1.Margin = new System.Windows.Forms.Padding(6);
 			this.tableLayoutPanel1.Name = "tableLayoutPanel1";
 			this.tableLayoutPanel1.Padding = new System.Windows.Forms.Padding(6, 16, 6, 6);
 			this.tableLayoutPanel1.RowCount = 7;
@@ -15488,9 +15517,9 @@ namespace Otomad.VegasScripts.OtomadHelper.V4 {
 			this.tableLayoutPanel3.Controls.Add(this.ReplacerIcon, 0, 0);
 			this.tableLayoutPanel3.Dock = System.Windows.Forms.DockStyle.Fill;
 			this.tableLayoutPanel3.Location = new System.Drawing.Point(12, 409);
-			this.tableLayoutPanel3.Margin = new System.Windows.Forms.Padding(6, 6, 6, 6);
+			this.tableLayoutPanel3.Margin = new System.Windows.Forms.Padding(6);
 			this.tableLayoutPanel3.Name = "tableLayoutPanel3";
-			this.tableLayoutPanel3.Padding = new System.Windows.Forms.Padding(19, 19, 19, 19);
+			this.tableLayoutPanel3.Padding = new System.Windows.Forms.Padding(19);
 			this.tableLayoutPanel3.RowCount = 1;
 			this.tableLayoutPanel3.RowStyles.Add(new System.Windows.Forms.RowStyle(System.Windows.Forms.SizeType.Percent, 100F));
 			this.tableLayoutPanel3.Size = new System.Drawing.Size(1320, 146);
@@ -15512,7 +15541,7 @@ namespace Otomad.VegasScripts.OtomadHelper.V4 {
 			//
 			this.ReplacerIcon.Dock = System.Windows.Forms.DockStyle.Fill;
 			this.ReplacerIcon.Location = new System.Drawing.Point(25, 25);
-			this.ReplacerIcon.Margin = new System.Windows.Forms.Padding(6, 6, 6, 6);
+			this.ReplacerIcon.Margin = new System.Windows.Forms.Padding(6);
 			this.ReplacerIcon.MinimumSize = new System.Drawing.Size(96, 96);
 			this.ReplacerIcon.Name = "ReplacerIcon";
 			this.ReplacerIcon.Size = new System.Drawing.Size(96, 96);
@@ -15529,7 +15558,7 @@ namespace Otomad.VegasScripts.OtomadHelper.V4 {
 			this.tableLayoutPanel5.Controls.Add(this.BackToSelect2, 1, 0);
 			this.tableLayoutPanel5.Dock = System.Windows.Forms.DockStyle.Fill;
 			this.tableLayoutPanel5.Location = new System.Drawing.Point(12, 567);
-			this.tableLayoutPanel5.Margin = new System.Windows.Forms.Padding(6, 6, 6, 6);
+			this.tableLayoutPanel5.Margin = new System.Windows.Forms.Padding(6);
 			this.tableLayoutPanel5.Name = "tableLayoutPanel5";
 			this.tableLayoutPanel5.RowCount = 1;
 			this.tableLayoutPanel5.RowStyles.Add(new System.Windows.Forms.RowStyle(System.Windows.Forms.SizeType.Percent, 50F));
@@ -15540,7 +15569,7 @@ namespace Otomad.VegasScripts.OtomadHelper.V4 {
 			//
 			this.SetReplacerBtn.Dock = System.Windows.Forms.DockStyle.Fill;
 			this.SetReplacerBtn.Location = new System.Drawing.Point(6, 6);
-			this.SetReplacerBtn.Margin = new System.Windows.Forms.Padding(6, 6, 6, 6);
+			this.SetReplacerBtn.Margin = new System.Windows.Forms.Padding(6);
 			this.SetReplacerBtn.Name = "SetReplacerBtn";
 			this.SetReplacerBtn.Size = new System.Drawing.Size(648, 60);
 			this.SetReplacerBtn.TabIndex = 0;
@@ -15552,7 +15581,7 @@ namespace Otomad.VegasScripts.OtomadHelper.V4 {
 			//
 			this.BackToSelect2.Dock = System.Windows.Forms.DockStyle.Fill;
 			this.BackToSelect2.Location = new System.Drawing.Point(666, 6);
-			this.BackToSelect2.Margin = new System.Windows.Forms.Padding(6, 6, 6, 6);
+			this.BackToSelect2.Margin = new System.Windows.Forms.Padding(6);
 			this.BackToSelect2.Name = "BackToSelect2";
 			this.BackToSelect2.Size = new System.Drawing.Size(648, 60);
 			this.BackToSelect2.TabIndex = 1;
@@ -15570,12 +15599,12 @@ namespace Otomad.VegasScripts.OtomadHelper.V4 {
 			this.tableLayoutPanel2.Controls.Add(this.ReplacedIcon, 0, 0);
 			this.tableLayoutPanel2.Dock = System.Windows.Forms.DockStyle.Fill;
 			this.tableLayoutPanel2.Location = new System.Drawing.Point(12, 134);
-			this.tableLayoutPanel2.Margin = new System.Windows.Forms.Padding(6, 6, 6, 6);
+			this.tableLayoutPanel2.Margin = new System.Windows.Forms.Padding(6);
 			this.tableLayoutPanel2.Name = "tableLayoutPanel2";
-			this.tableLayoutPanel2.Padding = new System.Windows.Forms.Padding(19, 19, 19, 19);
+			this.tableLayoutPanel2.Padding = new System.Windows.Forms.Padding(19);
 			this.tableLayoutPanel2.RowCount = 1;
 			this.tableLayoutPanel2.RowStyles.Add(new System.Windows.Forms.RowStyle(System.Windows.Forms.SizeType.Percent, 100F));
-			this.tableLayoutPanel2.RowStyles.Add(new System.Windows.Forms.RowStyle(System.Windows.Forms.SizeType.Absolute, 109F));
+			this.tableLayoutPanel2.RowStyles.Add(new System.Windows.Forms.RowStyle(System.Windows.Forms.SizeType.Absolute, 108F));
 			this.tableLayoutPanel2.Size = new System.Drawing.Size(1320, 146);
 			this.tableLayoutPanel2.TabIndex = 6;
 			//
@@ -15595,7 +15624,7 @@ namespace Otomad.VegasScripts.OtomadHelper.V4 {
 			//
 			this.ReplacedIcon.Dock = System.Windows.Forms.DockStyle.Fill;
 			this.ReplacedIcon.Location = new System.Drawing.Point(25, 25);
-			this.ReplacedIcon.Margin = new System.Windows.Forms.Padding(6, 6, 6, 6);
+			this.ReplacedIcon.Margin = new System.Windows.Forms.Padding(6);
 			this.ReplacedIcon.MinimumSize = new System.Drawing.Size(96, 96);
 			this.ReplacedIcon.Name = "ReplacedIcon";
 			this.ReplacedIcon.Size = new System.Drawing.Size(96, 96);
@@ -15633,7 +15662,7 @@ namespace Otomad.VegasScripts.OtomadHelper.V4 {
 			this.tableLayoutPanel4.Controls.Add(this.BackToSelect1, 1, 0);
 			this.tableLayoutPanel4.Dock = System.Windows.Forms.DockStyle.Fill;
 			this.tableLayoutPanel4.Location = new System.Drawing.Point(12, 292);
-			this.tableLayoutPanel4.Margin = new System.Windows.Forms.Padding(6, 6, 6, 6);
+			this.tableLayoutPanel4.Margin = new System.Windows.Forms.Padding(6);
 			this.tableLayoutPanel4.Name = "tableLayoutPanel4";
 			this.tableLayoutPanel4.RowCount = 1;
 			this.tableLayoutPanel4.RowStyles.Add(new System.Windows.Forms.RowStyle(System.Windows.Forms.SizeType.Percent, 50F));
@@ -15644,7 +15673,7 @@ namespace Otomad.VegasScripts.OtomadHelper.V4 {
 			//
 			this.SetReplacedBtn.Dock = System.Windows.Forms.DockStyle.Fill;
 			this.SetReplacedBtn.Location = new System.Drawing.Point(6, 6);
-			this.SetReplacedBtn.Margin = new System.Windows.Forms.Padding(6, 6, 6, 6);
+			this.SetReplacedBtn.Margin = new System.Windows.Forms.Padding(6);
 			this.SetReplacedBtn.Name = "SetReplacedBtn";
 			this.SetReplacedBtn.Size = new System.Drawing.Size(648, 61);
 			this.SetReplacedBtn.TabIndex = 0;
@@ -15656,7 +15685,7 @@ namespace Otomad.VegasScripts.OtomadHelper.V4 {
 			//
 			this.BackToSelect1.Dock = System.Windows.Forms.DockStyle.Fill;
 			this.BackToSelect1.Location = new System.Drawing.Point(666, 6);
-			this.BackToSelect1.Margin = new System.Windows.Forms.Padding(6, 6, 6, 6);
+			this.BackToSelect1.Margin = new System.Windows.Forms.Padding(6);
 			this.BackToSelect1.Name = "BackToSelect1";
 			this.BackToSelect1.Size = new System.Drawing.Size(648, 61);
 			this.BackToSelect1.TabIndex = 1;
@@ -15694,7 +15723,7 @@ namespace Otomad.VegasScripts.OtomadHelper.V4 {
 			this.ViewSelectReplacedRadio.AutoSize = true;
 			this.ViewSelectReplacedRadio.Dock = System.Windows.Forms.DockStyle.Fill;
 			this.ViewSelectReplacedRadio.Location = new System.Drawing.Point(92, 6);
-			this.ViewSelectReplacedRadio.Margin = new System.Windows.Forms.Padding(6, 6, 6, 6);
+			this.ViewSelectReplacedRadio.Margin = new System.Windows.Forms.Padding(6);
 			this.ViewSelectReplacedRadio.Name = "ViewSelectReplacedRadio";
 			this.ViewSelectReplacedRadio.Size = new System.Drawing.Size(141, 36);
 			this.ViewSelectReplacedRadio.TabIndex = 1;
@@ -15707,7 +15736,7 @@ namespace Otomad.VegasScripts.OtomadHelper.V4 {
 			this.ViewSelectReplacerRadio.AutoSize = true;
 			this.ViewSelectReplacerRadio.Dock = System.Windows.Forms.DockStyle.Fill;
 			this.ViewSelectReplacerRadio.Location = new System.Drawing.Point(245, 6);
-			this.ViewSelectReplacerRadio.Margin = new System.Windows.Forms.Padding(6, 6, 6, 6);
+			this.ViewSelectReplacerRadio.Margin = new System.Windows.Forms.Padding(6);
 			this.ViewSelectReplacerRadio.Name = "ViewSelectReplacerRadio";
 			this.ViewSelectReplacerRadio.Size = new System.Drawing.Size(117, 36);
 			this.ViewSelectReplacerRadio.TabIndex = 2;
@@ -15721,7 +15750,7 @@ namespace Otomad.VegasScripts.OtomadHelper.V4 {
 			this.ViewSelectOriginalRadio.Checked = true;
 			this.ViewSelectOriginalRadio.Dock = System.Windows.Forms.DockStyle.Fill;
 			this.ViewSelectOriginalRadio.Location = new System.Drawing.Point(374, 6);
-			this.ViewSelectOriginalRadio.Margin = new System.Windows.Forms.Padding(6, 6, 6, 6);
+			this.ViewSelectOriginalRadio.Margin = new System.Windows.Forms.Padding(6);
 			this.ViewSelectOriginalRadio.Name = "ViewSelectOriginalRadio";
 			this.ViewSelectOriginalRadio.Size = new System.Drawing.Size(117, 36);
 			this.ViewSelectOriginalRadio.TabIndex = 3;
@@ -15730,40 +15759,32 @@ namespace Otomad.VegasScripts.OtomadHelper.V4 {
 			this.ViewSelectOriginalRadio.UseVisualStyleBackColor = true;
 			this.ViewSelectOriginalRadio.CheckedChanged += new System.EventHandler(this.ReplacerCombo_SelectedIndexChanged);
 			//
-			// ReserveOriginalOffsetCheck
-			//
-			this.ReserveOriginalOffsetCheck.AutoSize = true;
-			this.ReserveOriginalOffsetCheck.Dock = System.Windows.Forms.DockStyle.Fill;
-			this.ReserveOriginalOffsetCheck.Location = new System.Drawing.Point(567, 16);
-			this.ReserveOriginalOffsetCheck.Margin = new System.Windows.Forms.Padding(6);
-			this.ReserveOriginalOffsetCheck.Name = "ReserveOriginalOffsetCheck";
-			this.ReserveOriginalOffsetCheck.Size = new System.Drawing.Size(238, 51);
-			this.ReserveOriginalOffsetCheck.TabIndex = 4;
-			this.ReserveOriginalOffsetCheck.Text = "保留原剪辑偏移量";
-			this.ReserveOriginalOffsetCheck.UseVisualStyleBackColor = true;
-			//
 			// ReplaceClipsForm
 			//
 			this.AcceptButton = this.OkBtn;
 			this.AutoScaleDimensions = new System.Drawing.SizeF(192F, 192F);
 			this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Dpi;
 			this.CancelButton = this.CancelBtn;
-			this.ClientSize = new System.Drawing.Size(1392, 896);
+			this.ClientSize = new System.Drawing.Size(1392, 892);
 			this.Controls.Add(this.panel1);
 			this.Controls.Add(this.dock);
 			this.Font = new System.Drawing.Font("Microsoft YaHei UI", 9F);
 			this.Location = new System.Drawing.Point(60, 60);
-			this.Margin = new System.Windows.Forms.Padding(8, 8, 8, 8);
+			this.Margin = new System.Windows.Forms.Padding(8);
 			this.MaximizeBox = false;
 			this.MinimizeBox = false;
-			this.MinimumSize = new System.Drawing.Size(1402, 913);
+			this.MinimumSize = new System.Drawing.Size(1418, 963);
 			this.Name = "ReplaceClipsForm";
 			this.ShowInTaskbar = false;
 			this.StartPosition = System.Windows.Forms.FormStartPosition.Manual;
 			this.Text = "替换轨道素材";
 			this.FormClosing += new System.Windows.Forms.FormClosingEventHandler(this.ReplaceClipsForm_FormClosing);
+			this.Load += new System.EventHandler(this.ReplaceClipsForm_Resize);
+			this.Resize += new System.EventHandler(this.ReplaceClipsForm_Resize);
 			this.dock.ResumeLayout(false);
 			this.dock.PerformLayout();
+			this.DockCheckBoxesFlow.ResumeLayout(false);
+			this.DockCheckBoxesFlow.PerformLayout();
 			this.panel1.ResumeLayout(false);
 			this.tabs.ResumeLayout(false);
 			this.ClassicTab.ResumeLayout(false);
@@ -15825,6 +15846,7 @@ namespace Otomad.VegasScripts.OtomadHelper.V4 {
 		private System.Windows.Forms.RadioButton ViewSelectOriginalRadio;
 		private System.Windows.Forms.CheckBox ReserveOriginalNameCheck;
 		private System.Windows.Forms.CheckBox ReserveOriginalOffsetCheck;
+		private System.Windows.Forms.FlowLayoutPanel DockCheckBoxesFlow;
 	}
 
 	public partial class ReplaceClipsForm : Form, IInterpret, IConfigIniUser {
@@ -15870,6 +15892,12 @@ namespace Otomad.VegasScripts.OtomadHelper.V4 {
 			}
 			ResetSelect();
 			Close();
+		}
+
+		private void ReplaceClipsForm_Resize(object sender, EventArgs e) {
+			bool scrollBarVisible = DockCheckBoxesFlow.HorizontalScroll.Visible;
+			dock.Height = scrollBarVisible ? 110 : 81;
+			DockCheckBoxesFlow.Dock = scrollBarVisible ? DockStyle.Fill : DockStyle.Bottom;
 		}
 
 		private bool IsClassicTab { get { return tabs.SelectedTab == ClassicTab; } }
@@ -19067,10 +19095,10 @@ namespace Otomad.VegasScripts.OtomadHelper.V4 {
 			//
 			this.OkBtn.DialogResult = System.Windows.Forms.DialogResult.OK;
 			this.OkBtn.Dock = System.Windows.Forms.DockStyle.Fill;
-			this.OkBtn.Location = new System.Drawing.Point(474, 10);
-			this.OkBtn.Margin = new System.Windows.Forms.Padding(4);
+			this.OkBtn.Location = new System.Drawing.Point(760, 16);
+			this.OkBtn.Margin = new System.Windows.Forms.Padding(6, 6, 6, 6);
 			this.OkBtn.Name = "OkBtn";
-			this.OkBtn.Size = new System.Drawing.Size(94, 32);
+			this.OkBtn.Size = new System.Drawing.Size(150, 51);
 			this.OkBtn.TabIndex = 1;
 			this.OkBtn.Text = "完成(&O)";
 			this.OkBtn.UseVisualStyleBackColor = true;
@@ -19080,10 +19108,10 @@ namespace Otomad.VegasScripts.OtomadHelper.V4 {
 			//
 			this.CancelBtn.DialogResult = System.Windows.Forms.DialogResult.Cancel;
 			this.CancelBtn.Dock = System.Windows.Forms.DockStyle.Fill;
-			this.CancelBtn.Location = new System.Drawing.Point(576, 10);
-			this.CancelBtn.Margin = new System.Windows.Forms.Padding(4);
+			this.CancelBtn.Location = new System.Drawing.Point(922, 16);
+			this.CancelBtn.Margin = new System.Windows.Forms.Padding(6, 6, 6, 6);
 			this.CancelBtn.Name = "CancelBtn";
-			this.CancelBtn.Size = new System.Drawing.Size(94, 32);
+			this.CancelBtn.Size = new System.Drawing.Size(150, 51);
 			this.CancelBtn.TabIndex = 2;
 			this.CancelBtn.Text = "取消(&C)";
 			this.CancelBtn.UseVisualStyleBackColor = true;
@@ -19099,13 +19127,13 @@ namespace Otomad.VegasScripts.OtomadHelper.V4 {
 			this.dock.Controls.Add(this.OkBtn, 1, 0);
 			this.dock.Controls.Add(this.CancelBtn, 2, 0);
 			this.dock.Dock = System.Windows.Forms.DockStyle.Bottom;
-			this.dock.Location = new System.Drawing.Point(0, 271);
-			this.dock.Margin = new System.Windows.Forms.Padding(4);
+			this.dock.Location = new System.Drawing.Point(0, 471);
+			this.dock.Margin = new System.Windows.Forms.Padding(6, 6, 6, 6);
 			this.dock.Name = "dock";
-			this.dock.Padding = new System.Windows.Forms.Padding(8, 6, 8, 6);
+			this.dock.Padding = new System.Windows.Forms.Padding(13, 10, 13, 10);
 			this.dock.RowCount = 1;
 			this.dock.RowStyles.Add(new System.Windows.Forms.RowStyle(System.Windows.Forms.SizeType.Percent, 100F));
-			this.dock.Size = new System.Drawing.Size(682, 52);
+			this.dock.Size = new System.Drawing.Size(1091, 83);
 			this.dock.TabIndex = 15;
 			//
 			// table
@@ -19117,13 +19145,13 @@ namespace Otomad.VegasScripts.OtomadHelper.V4 {
 			this.table.Controls.Add(this.TimeStretchPitchShiftGroup, 0, 1);
 			this.table.Dock = System.Windows.Forms.DockStyle.Top;
 			this.table.Location = new System.Drawing.Point(0, 0);
-			this.table.Margin = new System.Windows.Forms.Padding(5);
+			this.table.Margin = new System.Windows.Forms.Padding(8, 8, 8, 8);
 			this.table.Name = "table";
-			this.table.Padding = new System.Windows.Forms.Padding(12, 14, 12, 14);
+			this.table.Padding = new System.Windows.Forms.Padding(19, 22, 19, 22);
 			this.table.RowCount = 2;
 			this.table.RowStyles.Add(new System.Windows.Forms.RowStyle());
 			this.table.RowStyles.Add(new System.Windows.Forms.RowStyle());
-			this.table.Size = new System.Drawing.Size(682, 248);
+			this.table.Size = new System.Drawing.Size(1091, 398);
 			this.table.TabIndex = 17;
 			//
 			// InfoLbl
@@ -19131,10 +19159,10 @@ namespace Otomad.VegasScripts.OtomadHelper.V4 {
 			this.InfoLbl.AutoSize = true;
 			this.InfoLbl.Dock = System.Windows.Forms.DockStyle.Fill;
 			this.InfoLbl.Font = new System.Drawing.Font("微软雅黑", 9F);
-			this.InfoLbl.Location = new System.Drawing.Point(12, 22);
-			this.InfoLbl.Margin = new System.Windows.Forms.Padding(0, 8, 0, 8);
+			this.InfoLbl.Location = new System.Drawing.Point(19, 35);
+			this.InfoLbl.Margin = new System.Windows.Forms.Padding(0, 13, 0, 13);
 			this.InfoLbl.Name = "InfoLbl";
-			this.InfoLbl.Size = new System.Drawing.Size(658, 20);
+			this.InfoLbl.Size = new System.Drawing.Size(1053, 32);
 			this.InfoLbl.TabIndex = 0;
 			this.InfoLbl.Text = "仅支持音频事件属性中的调音方法，不支持“移调”插件中的调音方法。";
 			this.InfoLbl.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
@@ -19144,11 +19172,11 @@ namespace Otomad.VegasScripts.OtomadHelper.V4 {
 			this.TimeStretchPitchShiftGroup.AutoSize = true;
 			this.TimeStretchPitchShiftGroup.Controls.Add(this.tableLayoutPanel2);
 			this.TimeStretchPitchShiftGroup.Dock = System.Windows.Forms.DockStyle.Fill;
-			this.TimeStretchPitchShiftGroup.Location = new System.Drawing.Point(16, 54);
-			this.TimeStretchPitchShiftGroup.Margin = new System.Windows.Forms.Padding(4);
+			this.TimeStretchPitchShiftGroup.Location = new System.Drawing.Point(25, 86);
+			this.TimeStretchPitchShiftGroup.Margin = new System.Windows.Forms.Padding(6, 6, 6, 6);
 			this.TimeStretchPitchShiftGroup.Name = "TimeStretchPitchShiftGroup";
-			this.TimeStretchPitchShiftGroup.Padding = new System.Windows.Forms.Padding(6);
-			this.TimeStretchPitchShiftGroup.Size = new System.Drawing.Size(650, 176);
+			this.TimeStretchPitchShiftGroup.Padding = new System.Windows.Forms.Padding(10, 10, 10, 10);
+			this.TimeStretchPitchShiftGroup.Size = new System.Drawing.Size(1041, 284);
 			this.TimeStretchPitchShiftGroup.TabIndex = 1;
 			this.TimeStretchPitchShiftGroup.TabStop = false;
 			this.TimeStretchPitchShiftGroup.Text = "时间拉伸/音调转换";
@@ -19168,25 +19196,25 @@ namespace Otomad.VegasScripts.OtomadHelper.V4 {
 			this.tableLayoutPanel2.Controls.Add(this.MethodCombo, 1, 0);
 			this.tableLayoutPanel2.Controls.Add(this.tableLayoutPanel1, 1, 2);
 			this.tableLayoutPanel2.Dock = System.Windows.Forms.DockStyle.Fill;
-			this.tableLayoutPanel2.Location = new System.Drawing.Point(6, 26);
-			this.tableLayoutPanel2.Margin = new System.Windows.Forms.Padding(4);
+			this.tableLayoutPanel2.Location = new System.Drawing.Point(10, 42);
+			this.tableLayoutPanel2.Margin = new System.Windows.Forms.Padding(6, 6, 6, 6);
 			this.tableLayoutPanel2.Name = "tableLayoutPanel2";
 			this.tableLayoutPanel2.RowCount = 4;
 			this.tableLayoutPanel2.RowStyles.Add(new System.Windows.Forms.RowStyle());
 			this.tableLayoutPanel2.RowStyles.Add(new System.Windows.Forms.RowStyle());
 			this.tableLayoutPanel2.RowStyles.Add(new System.Windows.Forms.RowStyle());
 			this.tableLayoutPanel2.RowStyles.Add(new System.Windows.Forms.RowStyle());
-			this.tableLayoutPanel2.Size = new System.Drawing.Size(638, 144);
+			this.tableLayoutPanel2.Size = new System.Drawing.Size(1021, 232);
 			this.tableLayoutPanel2.TabIndex = 0;
 			//
 			// FormantLockCheck
 			//
 			this.FormantLockCheck.AutoSize = true;
 			this.FormantLockCheck.Dock = System.Windows.Forms.DockStyle.Left;
-			this.FormantLockCheck.Location = new System.Drawing.Point(96, 112);
-			this.FormantLockCheck.Margin = new System.Windows.Forms.Padding(4);
+			this.FormantLockCheck.Location = new System.Drawing.Point(152, 180);
+			this.FormantLockCheck.Margin = new System.Windows.Forms.Padding(6, 6, 6, 6);
 			this.FormantLockCheck.Name = "FormantLockCheck";
-			this.FormantLockCheck.Size = new System.Drawing.Size(106, 28);
+			this.FormantLockCheck.Size = new System.Drawing.Size(166, 46);
 			this.FormantLockCheck.TabIndex = 7;
 			this.FormantLockCheck.Text = "保持共振峰";
 			this.FormantLockCheck.UseVisualStyleBackColor = true;
@@ -19196,10 +19224,10 @@ namespace Otomad.VegasScripts.OtomadHelper.V4 {
 			this.StretchAttrCombo.Dock = System.Windows.Forms.DockStyle.Top;
 			this.StretchAttrCombo.DropDownStyle = System.Windows.Forms.ComboBoxStyle.DropDownList;
 			this.StretchAttrCombo.FormattingEnabled = true;
-			this.StretchAttrCombo.Location = new System.Drawing.Point(96, 40);
-			this.StretchAttrCombo.Margin = new System.Windows.Forms.Padding(4);
+			this.StretchAttrCombo.Location = new System.Drawing.Point(152, 64);
+			this.StretchAttrCombo.Margin = new System.Windows.Forms.Padding(6, 6, 6, 6);
 			this.StretchAttrCombo.Name = "StretchAttrCombo";
-			this.StretchAttrCombo.Size = new System.Drawing.Size(538, 28);
+			this.StretchAttrCombo.Size = new System.Drawing.Size(863, 40);
 			this.StretchAttrCombo.TabIndex = 5;
 			this.StretchAttrCombo.SelectedIndexChanged += new System.EventHandler(this.MethodCombo_SelectedIndexChanged);
 			//
@@ -19207,11 +19235,11 @@ namespace Otomad.VegasScripts.OtomadHelper.V4 {
 			//
 			this.FormantChangeLbl.AutoSize = true;
 			this.FormantChangeLbl.Dock = System.Windows.Forms.DockStyle.Fill;
-			this.FormantChangeLbl.Location = new System.Drawing.Point(4, 108);
-			this.FormantChangeLbl.Margin = new System.Windows.Forms.Padding(4, 0, 4, 0);
-			this.FormantChangeLbl.MinimumSize = new System.Drawing.Size(0, 36);
+			this.FormantChangeLbl.Location = new System.Drawing.Point(6, 174);
+			this.FormantChangeLbl.Margin = new System.Windows.Forms.Padding(6, 0, 6, 0);
+			this.FormantChangeLbl.MinimumSize = new System.Drawing.Size(0, 58);
 			this.FormantChangeLbl.Name = "FormantChangeLbl";
-			this.FormantChangeLbl.Size = new System.Drawing.Size(84, 36);
+			this.FormantChangeLbl.Size = new System.Drawing.Size(134, 58);
 			this.FormantChangeLbl.TabIndex = 3;
 			this.FormantChangeLbl.Text = "共振峰移位";
 			this.FormantChangeLbl.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
@@ -19220,11 +19248,11 @@ namespace Otomad.VegasScripts.OtomadHelper.V4 {
 			//
 			this.PitchChangeLbl.AutoSize = true;
 			this.PitchChangeLbl.Dock = System.Windows.Forms.DockStyle.Fill;
-			this.PitchChangeLbl.Location = new System.Drawing.Point(4, 72);
-			this.PitchChangeLbl.Margin = new System.Windows.Forms.Padding(4, 0, 4, 0);
-			this.PitchChangeLbl.MinimumSize = new System.Drawing.Size(0, 36);
+			this.PitchChangeLbl.Location = new System.Drawing.Point(6, 116);
+			this.PitchChangeLbl.Margin = new System.Windows.Forms.Padding(6, 0, 6, 0);
+			this.PitchChangeLbl.MinimumSize = new System.Drawing.Size(0, 58);
 			this.PitchChangeLbl.Name = "PitchChangeLbl";
-			this.PitchChangeLbl.Size = new System.Drawing.Size(84, 36);
+			this.PitchChangeLbl.Size = new System.Drawing.Size(134, 58);
 			this.PitchChangeLbl.TabIndex = 2;
 			this.PitchChangeLbl.Text = "音调更改";
 			this.PitchChangeLbl.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
@@ -19233,11 +19261,11 @@ namespace Otomad.VegasScripts.OtomadHelper.V4 {
 			//
 			this.StretchAttrLbl.AutoSize = true;
 			this.StretchAttrLbl.Dock = System.Windows.Forms.DockStyle.Fill;
-			this.StretchAttrLbl.Location = new System.Drawing.Point(4, 36);
-			this.StretchAttrLbl.Margin = new System.Windows.Forms.Padding(4, 0, 4, 0);
-			this.StretchAttrLbl.MinimumSize = new System.Drawing.Size(0, 36);
+			this.StretchAttrLbl.Location = new System.Drawing.Point(6, 58);
+			this.StretchAttrLbl.Margin = new System.Windows.Forms.Padding(6, 0, 6, 0);
+			this.StretchAttrLbl.MinimumSize = new System.Drawing.Size(0, 58);
 			this.StretchAttrLbl.Name = "StretchAttrLbl";
-			this.StretchAttrLbl.Size = new System.Drawing.Size(84, 36);
+			this.StretchAttrLbl.Size = new System.Drawing.Size(134, 58);
 			this.StretchAttrLbl.TabIndex = 1;
 			this.StretchAttrLbl.Text = "拉伸属性";
 			this.StretchAttrLbl.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
@@ -19246,11 +19274,11 @@ namespace Otomad.VegasScripts.OtomadHelper.V4 {
 			//
 			this.MethodLbl.AutoSize = true;
 			this.MethodLbl.Dock = System.Windows.Forms.DockStyle.Fill;
-			this.MethodLbl.Location = new System.Drawing.Point(4, 0);
-			this.MethodLbl.Margin = new System.Windows.Forms.Padding(4, 0, 4, 0);
-			this.MethodLbl.MinimumSize = new System.Drawing.Size(0, 36);
+			this.MethodLbl.Location = new System.Drawing.Point(6, 0);
+			this.MethodLbl.Margin = new System.Windows.Forms.Padding(6, 0, 6, 0);
+			this.MethodLbl.MinimumSize = new System.Drawing.Size(0, 58);
 			this.MethodLbl.Name = "MethodLbl";
-			this.MethodLbl.Size = new System.Drawing.Size(84, 36);
+			this.MethodLbl.Size = new System.Drawing.Size(134, 58);
 			this.MethodLbl.TabIndex = 0;
 			this.MethodLbl.Text = "方法";
 			this.MethodLbl.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
@@ -19264,10 +19292,10 @@ namespace Otomad.VegasScripts.OtomadHelper.V4 {
 			"无",
 			"élastique",
 			"古典"});
-			this.MethodCombo.Location = new System.Drawing.Point(96, 4);
-			this.MethodCombo.Margin = new System.Windows.Forms.Padding(4);
+			this.MethodCombo.Location = new System.Drawing.Point(152, 6);
+			this.MethodCombo.Margin = new System.Windows.Forms.Padding(6, 6, 6, 6);
 			this.MethodCombo.Name = "MethodCombo";
-			this.MethodCombo.Size = new System.Drawing.Size(538, 28);
+			this.MethodCombo.Size = new System.Drawing.Size(863, 40);
 			this.MethodCombo.TabIndex = 4;
 			this.MethodCombo.SelectedIndexChanged += new System.EventHandler(this.MethodCombo_SelectedIndexChanged);
 			//
@@ -19277,16 +19305,16 @@ namespace Otomad.VegasScripts.OtomadHelper.V4 {
 			this.tableLayoutPanel1.ColumnCount = 2;
 			this.tableLayoutPanel1.ColumnStyles.Add(new System.Windows.Forms.ColumnStyle());
 			this.tableLayoutPanel1.ColumnStyles.Add(new System.Windows.Forms.ColumnStyle());
-			this.tableLayoutPanel1.ColumnStyles.Add(new System.Windows.Forms.ColumnStyle(System.Windows.Forms.SizeType.Absolute, 20F));
+			this.tableLayoutPanel1.ColumnStyles.Add(new System.Windows.Forms.ColumnStyle(System.Windows.Forms.SizeType.Absolute, 32F));
 			this.tableLayoutPanel1.Controls.Add(this.LockPitchInsteadOfRateCheck, 0, 0);
 			this.tableLayoutPanel1.Controls.Add(this.PitchLockCheck, 0, 0);
 			this.tableLayoutPanel1.Dock = System.Windows.Forms.DockStyle.Fill;
-			this.tableLayoutPanel1.Location = new System.Drawing.Point(92, 72);
+			this.tableLayoutPanel1.Location = new System.Drawing.Point(146, 116);
 			this.tableLayoutPanel1.Margin = new System.Windows.Forms.Padding(0);
 			this.tableLayoutPanel1.Name = "tableLayoutPanel1";
 			this.tableLayoutPanel1.RowCount = 1;
 			this.tableLayoutPanel1.RowStyles.Add(new System.Windows.Forms.RowStyle());
-			this.tableLayoutPanel1.Size = new System.Drawing.Size(546, 36);
+			this.tableLayoutPanel1.Size = new System.Drawing.Size(875, 58);
 			this.tableLayoutPanel1.TabIndex = 8;
 			//
 			// LockPitchInsteadOfRateCheck
@@ -19295,10 +19323,10 @@ namespace Otomad.VegasScripts.OtomadHelper.V4 {
 			this.LockPitchInsteadOfRateCheck.Checked = true;
 			this.LockPitchInsteadOfRateCheck.CheckState = System.Windows.Forms.CheckState.Checked;
 			this.LockPitchInsteadOfRateCheck.Dock = System.Windows.Forms.DockStyle.Left;
-			this.LockPitchInsteadOfRateCheck.Location = new System.Drawing.Point(118, 4);
-			this.LockPitchInsteadOfRateCheck.Margin = new System.Windows.Forms.Padding(4);
+			this.LockPitchInsteadOfRateCheck.Location = new System.Drawing.Point(184, 6);
+			this.LockPitchInsteadOfRateCheck.Margin = new System.Windows.Forms.Padding(6, 6, 6, 6);
 			this.LockPitchInsteadOfRateCheck.Name = "LockPitchInsteadOfRateCheck";
-			this.LockPitchInsteadOfRateCheck.Size = new System.Drawing.Size(166, 28);
+			this.LockPitchInsteadOfRateCheck.Size = new System.Drawing.Size(262, 46);
 			this.LockPitchInsteadOfRateCheck.TabIndex = 8;
 			this.LockPitchInsteadOfRateCheck.Text = "锁定音高而不是速度";
 			this.LockPitchInsteadOfRateCheck.UseVisualStyleBackColor = true;
@@ -19307,10 +19335,10 @@ namespace Otomad.VegasScripts.OtomadHelper.V4 {
 			//
 			this.PitchLockCheck.AutoSize = true;
 			this.PitchLockCheck.Dock = System.Windows.Forms.DockStyle.Fill;
-			this.PitchLockCheck.Location = new System.Drawing.Point(4, 4);
-			this.PitchLockCheck.Margin = new System.Windows.Forms.Padding(4);
+			this.PitchLockCheck.Location = new System.Drawing.Point(6, 6);
+			this.PitchLockCheck.Margin = new System.Windows.Forms.Padding(6, 6, 6, 6);
 			this.PitchLockCheck.Name = "PitchLockCheck";
-			this.PitchLockCheck.Size = new System.Drawing.Size(106, 28);
+			this.PitchLockCheck.Size = new System.Drawing.Size(166, 46);
 			this.PitchLockCheck.TabIndex = 7;
 			this.PitchLockCheck.Text = "锁定以拉伸";
 			this.PitchLockCheck.UseVisualStyleBackColor = true;
@@ -19318,17 +19346,17 @@ namespace Otomad.VegasScripts.OtomadHelper.V4 {
 			// ChangeTuneMethodForm
 			//
 			this.AcceptButton = this.OkBtn;
-			this.AutoScaleDimensions = new System.Drawing.SizeF(120F, 120F);
+			this.AutoScaleDimensions = new System.Drawing.SizeF(192F, 192F);
 			this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Dpi;
 			this.BackColor = System.Drawing.SystemColors.Window;
 			this.CancelButton = this.CancelBtn;
-			this.ClientSize = new System.Drawing.Size(682, 323);
+			this.ClientSize = new System.Drawing.Size(1091, 554);
 			this.Controls.Add(this.table);
 			this.Controls.Add(this.dock);
 			this.Font = new System.Drawing.Font("Microsoft YaHei UI", 9F);
 			this.FormBorderStyle = System.Windows.Forms.FormBorderStyle.FixedSingle;
 			this.Location = new System.Drawing.Point(60, 60);
-			this.Margin = new System.Windows.Forms.Padding(5);
+			this.Margin = new System.Windows.Forms.Padding(8, 8, 8, 8);
 			this.MaximizeBox = false;
 			this.MinimizeBox = false;
 			this.Name = "ChangeTuneMethodForm";
@@ -20279,6 +20307,7 @@ namespace Otomad.VegasScripts.OtomadHelper.V4 {
 			Icon = ConfigForm.icon;
 			ConfigForm.LoadToRevertWhiteTitleBar(this);
 			this.ReserveSystemMenuItems(SystemMenuItemType.MOVE | SystemMenuItemType.SIZE | SystemMenuItemType.CLOSE);
+			ConfigForm.FixListViewColumnHeaderWidthInHighDpi(ClipNameList);
 			Translate();
 			((Action)ReadIni).OnErrorBreak();
 			selectedFirstEvent = parent.GetSelectedEvents().FirstOrDefault();
@@ -24172,6 +24201,9 @@ namespace Otomad.VegasScripts.OtomadHelper.V4 {
 			Icon = parent.configForm.Icon;
 			ConfigForm.LoadToRevertWhiteTitleBar(this);
 			this.ReserveSystemMenuItems(SystemMenuItemType.MOVE | SystemMenuItemType.CLOSE);
+			ListView[] listViews = { VegasTrackList, MidiTrackList, MidiChannelList, MidiInstrumentList };
+			foreach (ListView listView in listViews)
+				ConfigForm.FixListViewColumnHeaderWidthInHighDpi(listView);
 			Translate();
 			cursor = vegas.Transport.CursorPosition;
 			loopMode = vegas.Transport.LoopMode;
@@ -25118,7 +25150,7 @@ namespace Otomad.VegasScripts.OtomadHelper.V4 {
 		/// <remarks>
 		/// 与原 <see cref="MessageBox.Show(string, string, MessageBoxButtons, MessageBoxIcon, MessageBoxDefaultButton)"/> 完全兼容，仅修改标题栏颜色以及字体。
 		/// </remarks>
-		public static DialogResult Show(string text, string caption = "", MessageBoxButtons buttons = MessageBoxButtons.OK, MessageBoxIcon icon = MessageBoxIcon.None, MessageBoxDefaultButton defaultButton = MessageBoxDefaultButton.Button1) {
+		public static DialogResult Show(string text, string caption, MessageBoxButtons buttons = MessageBoxButtons.OK, MessageBoxIcon icon = MessageBoxIcon.None, MessageBoxDefaultButton defaultButton = MessageBoxDefaultButton.Button1) {
 			return Show(text, caption, buttons, null, icon, defaultButton);
 		}
 
@@ -25198,7 +25230,7 @@ namespace Otomad.VegasScripts.OtomadHelper.V4 {
 					}
 					//修改字体
 					if (className == "Button" || className == "Static") {
-						using (Font font = ConfigForm.GetFallbackFont(Lang.str.ui_font, 9F)) {
+						using (Font font = ConfigForm.GetFallbackFont(Lang.str.ui_font, 8.5F)) {
 							Win32FontHelper.SetControlFont(h, font, false);
 						}
 					}
@@ -44196,8 +44228,7 @@ namespace Otomad.VegasScripts.OtomadHelper.V4 {
 			float dpi = Dpi;
 			foreach (ListView listView in new ListView[] { MidiTrackListView, SonarList }) {
 				listView.BeginUpdate();
-				foreach (ColumnHeader control in listView.Columns.Cast<ColumnHeader>())
-					control.Width = (int)(control.Width * dpi);
+				FixListViewColumnHeaderWidthInHighDpi(listView, dpi);
 				// 更改 ListView 列宽时会闪烁或出现残影。
 				listView.EnableDoubleBuffer();
 				listView.ColumnWidthChanging += ListView_ColumnWidthChanged;
@@ -48865,6 +48896,12 @@ namespace Otomad.VegasScripts.OtomadHelper.V4 {
 				new Font(SystemFonts.MessageBoxFont.FontFamily, size, style) :
 				DefaultFont;
 		}
+
+		internal static void FixListViewColumnHeaderWidthInHighDpi(ListView listView, float dpi = float.NaN) {
+			if (float.IsNaN(dpi)) dpi = listView.GetDpi();
+			foreach (ColumnHeader control in listView.Columns.Cast<ColumnHeader>())
+				control.Width = (int)(control.Width * dpi);
+		}
 	}
 
 	#region 翻译
@@ -49832,7 +49869,7 @@ namespace Otomad.VegasScripts.OtomadHelper.V4 {
 			tuning_drum_kits = "视为乐音而调音",
 			no_tuning_drum_kits = "不调音",
 			mute_drum_kits = "不发声",
-			enhance_select_only_drum_kits = "仅强化选择下发声",
+			enhance_select_only_drum_kits = "仅强化选择和鞑靼战法下发声",
 			chorus_crisp = "弹拨 (脆鸣)",
 			splice_position = "分割位置",
 			volume_duck = "音量闪避",
@@ -50755,7 +50792,7 @@ namespace Otomad.VegasScripts.OtomadHelper.V4 {
 				lucky_dip = "Mystery Box",
 				match_cut = "Source Syncopator",
 				linear_map = "Source Orchestra",
-				consonant_time = "Consonant time",
+				consonant_time = "Consonant Time",
 				lucky_dip_track = "Make each track different",
 				lucky_dip_marker = "Switch once per marker",
 				lucky_dip_bar_or_beat = "Switch once per bar or beat",
@@ -50815,6 +50852,83 @@ namespace Otomad.VegasScripts.OtomadHelper.V4 {
 				match_cut_repeat_round = "Total repetition rounds",
 				apply_now = "Apply now",
 				match_cut_repeat_round_tooltip = "Set to 0 means it can loop infinitely.",
+				auto_basepitchWithSheetShift = "！自动校音 (实验性)",
+				auto_basepitchWithSheetShift_tooltip = "！开启后，则手动指定的原始音高值将永远不会被采用，除非检测音高失败。",
+				play = "！播放",
+				stop = "！停止",
+				play_selected_track = "！播放所选音轨",
+				stretch_method = "！拉伸方法",
+				no_tuning_no_stretching = "！不调音*且不拉伸",
+				tuning_drum_kits = "！视为乐音而调音",
+				no_tuning_drum_kits = "！不调音",
+				mute_drum_kits = "！不发声",
+				enhance_select_only_drum_kits = "！仅强化选择和鞑靼战法下发声",
+				chorus_crisp = "！弹拨 (脆鸣)",
+				splice_position = "！分割位置",
+				volume_duck = "！音量闪避",
+				overlap_offset = "！重叠偏移",
+				jario = "！杰力欧风格",
+				standard = "！标准",
+				snappy = "！迅捷",
+				unset = "！不改变",
+				random_effect_1 = "！印度运镜（随机效果）",
+				random = "！随机",
+				random_class = "！随机类",
+				trippy_coloring = "！地府调色",
+				tv_simulator = "！电视模拟器",
+				color_balance = "！色彩平衡",
+				reset_fade_in_crossfade = "！恢复渐入交叉淡化过渡",
+				reset_fade_out_crossfade = "！恢复渐出交叉淡化过渡",
+				set_to_default_form_size = "！立即恢复默认窗体大小",
+				set_to_min_form_size = "！立即设为最小窗体大小",
+				hide_version_on_menu = "！暂时隐藏菜单栏上的版本号",
+				title_bar_material = "！标题栏材质样式",
+				theme_light = "！浅色",
+				theme_dark = "！深色",
+				theme_acrylic = "！亚克力",
+				theme_mica = "！云母",
+				theme_mica_alt = "！云母平替",
+				theme_solid = "！纯色",
+				reverse_the_order = "！反转顺序",
+				options = "！选项",
+				overall_shift = "！整体偏移",
+				semitone = "！半音",
+				lengthenable = "！可延长 (关)",
+				freeze_end_frames = "！冻结尾帧",
+				trim_end_frames = "！截断尾帧",
+				split_then_freeze = "！分割后冻结",
+				split_then_resume = "！分割后续播",
+				pingpong_without_split = "！来回不分割",
+				pingpong_with_split = "！来回且分割",
+				loop_with_split = "！循环且分割",
+				loop_region = "！循环区域占比",
+				fade = "！淡化",
+				idle_effect = "！闲置效果",
+				idle_effect_negative = "！反色",
+				idle_effect_color_invert = "！颜色反转",
+				idle_effect_monochrome = "！黑白",
+				truncate_visual_options = "！截断画面选项",
+				encoding = "！编码　　",
+				system_default_encoding = "！系统默认编码",
+				midi_out_open_exception_header = "！无法打开 Windows MIDI 输出设备。",
+				midi_out_open_exception_1 = "！【错误代码 1：未指定的系统错误】\n原因：Windows 音频子系统发生内部异常。\n解决：请尝试重启 Windows 音频服务（services.msc 中的 Windows Audio），或重启电脑。",
+				midi_out_open_exception_2 = "！【错误代码 2：无效的设备 ID】\n原因：当前电脑未安装任何可用的 MIDI 播放设备，或声卡驱动异常。\n解决：请打开“设备管理器”检查声卡驱动是否正常，并确保系统自带的“Microsoft GS Wavetable Synth”未被禁用。",
+				midi_out_open_exception_4 = "！【错误代码 4：MIDI 音频设备正被占用】\n原因：系统的 MIDI 合成器当前正被其他软件独占使用，或者之前有播放程序异常退出，导致音频设备未能正常释放。\n解决：1. 请关闭可能正在使用音频或 MIDI 的软件（如编曲软件、网页音乐播放器等）后重试；\n2. 打开任务管理器，结束可能残留的相关音频进程；\n3. 如果仍无法解决，请尝试重启 Windows 音频服务（在服务中重启“Windows Audio”）或直接重启电脑以释放被锁定的设备。",
+				midi_out_open_exception_6 = "！【错误代码 6：内存不足】\n原因：系统没有足够的可用内存来分配或锁定 MIDI 缓冲区。\n解决：请关闭部分占用内存较大的应用程序后重试。",
+				midi_out_open_exception_7 = "！【错误代码 7：功能不受支持】\n原因：当前选定的音频设备不支持标准的 MIDI 输出指令。\n解决：请在 Windows 声音设置中更改默认播放设备。",
+				midi_out_open_exception_8 = "！【错误代码 8：无效的错误编号】\n原因：驱动程序返回了系统无法识别的错误状态。\n解决：建议更新或重新安装您的声卡驱动程序。",
+				midi_out_open_exception_11 = "！【错误代码 11：传递了无效的参数】\n原因：调用 midiOutOpen 时传入的标志位或回调函数指针格式不正确。\n解决：属于程序内部 API 传参错误，请检查 P/Invoke 函数签名定义。",
+				midi_out_open_exception_64 = "！【错误代码 64：找不到 MIDI 端口】\n原因：MIDI 映射器无法找到任何可用的底层 MIDI 硬件或软件合成器端口。\n解决：请检查系统中是否存在有效的 MIDI 输出设备，或尝试重启音频服务。",
+				midi_out_open_exception_unknown = "！【错误代码 {0}：未知的 MIDI 设备打开失败】\n原因：底层 Windows 多媒体接口返回了未收录的错误状态。\n解决：请检查声卡驱动状态、系统音量合成器或重启应用程序。",
+				cannot_play = "！无法播放",
+				slant_up = "！斜上扩缩",
+				no_audio_source_for_enhance_select_exception = "！错误：没有音频素材。\n\n当前正在使用强化选择，但是素材来源中不包含任何音频流。如果所需素材中确实不需要音频，则请不要开启强化选择。",
+				no_valid_audio_source_for_enhance_select_exception = "！错误：没有识别到有效音频素材。\n\n强化选择未能从音频中检测到任何平直音高区域或鼓声区域，请更换声音干净的素材或关闭强化选择。",
+				datamosh_extension_pack_not_installed_exception = "！错误：未正确安装数据抹失扩展包。\n\n请正确安装并解压数据抹失扩展包，并将“_internal”文件夹移动到脚本所在目录。或者从菜单中选择自定义的扩展包文件夹的路径。",
+				datamosh_extension_pack_custom_path_failed = "！所选目录并非正确的数据抹失扩展包，请检查目录内文件是否存在缺失。",
+				datamosh_extension_pack_custom_path_succeed = "！已成功指定自定义的数据抹失扩展包路径。\n{0}\n\n请手动重启脚本。",
+				datamosh_extension_pack_reset_succeed = "！已重置数据抹失扩展包至默认路径：脚本所在目录下的“_internal”文件夹。\n{0}\n\n请手动重启脚本。",
+				datamosh_extension_pack = "！数据抹失扩展包",
 			};
 			TChinese = new Lang {
 				__name__ = "繁體中文",
@@ -53495,7 +53609,7 @@ namespace Otomad.VegasScripts.OtomadHelper.V4 {
 				lucky_dip = "Загадочная коробка",
 				match_cut = "Источник синкопатора",
 				linear_map = "Источник Оркестра",
-				consonant_time = "Время согласных",
+				consonant_time = "Время Согласных",
 				lucky_dip_track = "Сделать каждую дорожку уникальной",
 				lucky_dip_marker = "Переключаться один раз для каждого маркера",
 				lucky_dip_bar_or_beat = "Переключаться один раз для каждого такта или доли",
@@ -54408,7 +54522,7 @@ namespace Otomad.VegasScripts.OtomadHelper.V4 {
 				lucky_dip = "Gacha",
 				match_cut = "Nguồn Syncopator",
 				linear_map = "Nguồn Orchestra",
-				consonant_time = "Thời gian phụ âm",
+				consonant_time = "Thời Gian Phụ Âm",
 				lucky_dip_track = "Làm cho mỗi track khác nhau",
 				lucky_dip_marker = "Đổi một lần cho mỗi điểm đánh dấu ",
 				lucky_dip_bar_or_beat = "Đổi vị trí một lần mỗi nhịp hoặc phách",
@@ -54434,8 +54548,8 @@ namespace Otomad.VegasScripts.OtomadHelper.V4 {
 				time_unremapping = "Giải mã thời gian",
 				lotion_bath = "Kỹ thuật tắm bằng sữa dưỡng thể",
 				interval = "Khoảng thời gian",
-				shupelunker = "Kỹ thuật Shupelunker",
-				tartar = "Kỹ thuật Tartar",
+				shupelunker = "Kỹ Thuật Shupelunker",
+				tartar = "Kỹ Thuật Tartar",
 				auto_change_project_ruler_properties = "Tự động thay đổi thuộc tính đo lường của dự án",
 				tempo = "Nhịp độ",
 				multisource_off_info = "Hiện tại là chế độ nguồn đơn cổ điển.\nBạn có thể thử các chế độ nhiều nguồn khác bằng cách chuyển đổi giữa các tab.",
@@ -55321,7 +55435,7 @@ namespace Otomad.VegasScripts.OtomadHelper.V4 {
 				lucky_dip = "Kotak Misteri",
 				match_cut = "Sinkopator Sumber",
 				linear_map = "Orkestra Sumber",
-				consonant_time = "Waktu konsonan",
+				consonant_time = "Waktu Konsonan",
 				lucky_dip_track = "Buat setiap trek berbeda",
 				lucky_dip_marker = "Beralih sekali per penanda",
 				lucky_dip_bar_or_beat = "Beralih sekali per bar atau ketukan",
