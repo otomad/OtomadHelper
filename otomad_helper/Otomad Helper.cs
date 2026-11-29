@@ -45795,18 +45795,18 @@ namespace Otomad.VegasScripts.OtomadHelper.V4 {
 			MidiTrackMultiSelectRadio.Text = str.multi_select;
 			AudioTab.Text = str.audio;
 			AudioParamsGroup.Text = VideoParamsGroup.Text = YtpParamsGroup.Text = str.parameters;
-			Action<Control> UpdateCurveCombo = new Action<Control>(control => {
+			Action<Control> UpdateCurveCombo = control => {
 				ComboBox combo = control as ComboBox;
 				combo.Items.Clear();
 				combo.Items.AddRange(new string[] {
 					str.linear, str.fast, str.slow, str.smooth, str.sharp
 				});
-			});
+			};
 			foreach (TableLayoutPanel table in new TableLayoutPanel[] { AudioParamsTable, VideoParamsTable })
 				foreach (Control control in table.Controls)
 					if (control is ComboBox)
 						UpdateCurveCombo(control);
-			foreach (ComboBox combo in new ComboBox[] { SonarCurveCombo, SonarFadeInCurveCombo, SonarFadeOutCurveCombo, AudioPluckCurveCombo })
+			foreach (ComboBox combo in new ComboBox[] { SonarCurveCombo, SonarFadeInCurveCombo, SonarFadeOutCurveCombo, AudioPluckCurveCombo, VideoTransitionCurveCombo, VideoTransitionReciprocalCurveCombo })
 				UpdateCurveCombo(combo);
 			AudioAutoPanCurveCombo.Items.Clear();
 			AudioAutoPanCurveCombo.Items.AddRange(new string[] {
@@ -46154,6 +46154,7 @@ namespace Otomad.VegasScripts.OtomadHelper.V4 {
 			darkMicaAltMaterialToolStripMenuItem.Text = str.theme_dark + " - " + str.theme_mica_alt;
 			darkSolidMaterialToolStripMenuItem.Text = str.theme_dark + " - " + str.theme_solid;
 			AudioOverallShiftLbl.Text = str.overall_shift;
+			AudioOverallShiftUnitLbl.Text = ShupelunkerOffsetUnitLbl.Text = str.semitone;
 			AudioDrumKitsTuningRadio.Text = str.tuning_drum_kits;
 			AudioDrumKitsNoTuningRadio.Text = str.no_tuning_drum_kits;
 			AudioDrumKitsMuteRadio.Text = str.mute_drum_kits;
@@ -46164,6 +46165,32 @@ namespace Otomad.VegasScripts.OtomadHelper.V4 {
 			MidiEncodingCombo.Items.Add(string.Format("{0} ({1})", str.system_default_encoding, Encoding.Default.EncodingName));
 			MidiEncodingCombo.Items.AddRange(Encoding.GetEncodings());
 			MidiEncodingCombo.SelectedIndex = 0;
+			InsertMarkerLbl.Text = str.insert_marker;
+			InsertMidiMarkerCheck.Text = str.insert_midi_marker;
+			InsertBpmChangeMarkerCheck.Text = str.insert_bpm_change_marker;
+			InsertBeatChangeMarkerCheck.Text = str.insert_beat_change_marker;
+			MultiSourceCombPickerTabs.HeaderTitle = str.multisource_comb_picker;
+			MultiSourceCombOrganizerTabs.HeaderTitle = str.multisource_comb_organizer;
+			EnhanceSelectCheck.Text = str.enhance_select;
+			MultiSourceConfigSelectedAsFirstCheck.Text = str.selected_as_first;
+			AffixAsPitchLbl.Text = str.affix_as_pitch;
+			AffixAsPitchPrefixRadio.Text = str.prefix + " C5-⋯";
+			AffixAsPitchSuffixRadio.Text = str.suffix + " ⋯-C5";
+			ShupelunkerUnallocatedLbl.Text = str.unallocated;
+			ShupelunkerUnallocatedOctavesCheck.Text = str.unallocated_octaves;
+			ShupelunkerUnallocatedFillUpCheck.Text = str.unallocated_fill_up;
+			ShupelunkerUnallocatedFillDownCheck.Text = str.unallocated_fill_down;
+			ShupelunkerUnallocatedDefaultCheck.Text = str.unallocated_default;
+			ShupelunkerExclusiveTrackCheck.Text = TartarExclusiveTrackCheck.Text = str.exclusive_track;
+			ShupelunkerOffsetLbl.Text = str.offset;
+			datamoshPathMenuItem.Text = str.datamosh_extension_pack_custom_path;
+			changeDatamoshPathMenuItem.Text = str.datamosh_extension_pack_custom_change + str.dialog_sign;
+			resetDatamoshPathMenuItem.Text = str.datamosh_extension_pack_custom_reset + str.dialog_sign;
+			CustomDatamoshLocationLink.Text = str.datamosh_extension_pack_custom_path_link;
+			VideoTransitionGroup.Text = str.transition;
+			VideoTransitionAlignLbl.Text = str.alignment;
+			VideoTransitionDurationLbl.Text = str.duration_4ic;
+			VideoTransitionOffBtn.Text = str.turn_off_transition;
 			Text = str.otomad_helper_config;
 		}
 
@@ -49945,6 +49972,32 @@ namespace Otomad.VegasScripts.OtomadHelper.V4 {
 			datamosh_extension_pack_custom_path_succeed = "已成功指定自定义的数据抹失扩展包路径。\n{0}\n\n请手动重启脚本。",
 			datamosh_extension_pack_reset_succeed = "已重置数据抹失扩展包至默认路径：脚本所在目录下的“_internal”文件夹。\n{0}\n\n请手动重启脚本。",
 			datamosh_extension_pack = "数据抹失扩展包",
+			insert_marker = "插入标记",
+			insert_midi_marker = "MIDI 播放列表标记",
+			insert_bpm_change_marker = "速度变化",
+			insert_beat_change_marker = "拍号变化",
+			multisource_comb_picker = "挑取器",
+			multisource_comb_organizer = "组织器",
+			enhance_select = "强化选择 (基于音频特征分析)",
+			selected_as_first = "挑取首项沿用选区首项",
+			affix_as_pitch = "词缀表示音高",
+			prefix = "前缀",
+			suffix = "后缀",
+			unallocated = "未分配区域填充",
+			unallocated_octaves = "八度",
+			unallocated_fill_up = "向上填充",
+			unallocated_fill_down = "向下填充",
+			unallocated_default = "缺省兜底",
+			exclusive_track = "独占轨道",
+			offset = "偏移",
+			datamosh_extension_pack_custom_path = "数据抹失扩展包文件夹路径",
+			datamosh_extension_pack_custom_change = "更改为自定义路径(&C)",
+			datamosh_extension_pack_custom_reset = "重置为默认路径(&R)",
+			datamosh_extension_pack_custom_path_link = "自定义扩展包文件路径",
+			transition = "过渡",
+			alignment = "对齐　　",
+			duration_4ic = "时长　　",
+			turn_off_transition = "关闭",
 			__eol__ = null;
 
 		static Lang() {
@@ -50938,6 +50991,32 @@ namespace Otomad.VegasScripts.OtomadHelper.V4 {
 				datamosh_extension_pack_custom_path_succeed = "！已成功指定自定义的数据抹失扩展包路径。\n{0}\n\n请手动重启脚本。",
 				datamosh_extension_pack_reset_succeed = "！已重置数据抹失扩展包至默认路径：脚本所在目录下的“_internal”文件夹。\n{0}\n\n请手动重启脚本。",
 				datamosh_extension_pack = "！数据抹失扩展包",
+				insert_marker = "！插入标记",
+				insert_midi_marker = "！MIDI 播放列表标记",
+				insert_bpm_change_marker = "！速度变化",
+				insert_beat_change_marker = "！拍号变化",
+				multisource_comb_picker = "！挑取器",
+				multisource_comb_organizer = "！组织器",
+				enhance_select = "！强化选择 (基于音频特征分析)",
+				selected_as_first = "！挑取首项沿用选区首项",
+				affix_as_pitch = "！词缀表示音高",
+				prefix = "！前缀",
+				suffix = "！后缀",
+				unallocated = "！未分配区域填充",
+				unallocated_octaves = "！八度",
+				unallocated_fill_up = "！向上填充",
+				unallocated_fill_down = "！向下填充",
+				unallocated_default = "！缺省兜底",
+				exclusive_track = "！独占轨道",
+				offset = "！偏移",
+				datamosh_extension_pack_custom_path = "！数据抹失扩展包文件夹路径",
+				datamosh_extension_pack_custom_change = "！更改为自定义路径(&C)",
+				datamosh_extension_pack_custom_reset = "！重置为默认路径(&R)",
+				datamosh_extension_pack_custom_path_link = "！自定义扩展包文件路径",
+				transition = "！过渡",
+				alignment = "！对齐　　",
+				duration_4ic = "！时长　　",
+				turn_off_transition = "！关闭",
 			};
 			TChinese = new Lang {
 				__name__ = "繁體中文",
