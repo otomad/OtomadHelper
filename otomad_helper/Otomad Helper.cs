@@ -801,7 +801,7 @@ namespace Otomad.VegasScripts.OtomadHelper.V4 {
 		/// <summary>
 		/// 一对音视频事件的集合。
 		/// </summary>
-		public class EventSet : IEventSetOrTrimmedEventSet {
+		public class EventSet {
 			public AudioEvent audioEvent = null;
 			public VideoEvent videoEvent = null;
 			public double audioLength { get { return audioEvent == null ? 0 : audioEvent.Length.ToMilliseconds(); } }
@@ -974,7 +974,13 @@ namespace Otomad.VegasScripts.OtomadHelper.V4 {
 			public PitchDetector.DrumCandidate DrumCandidate;
 		}
 
-		public class TrimmedEventSet : IEventSetOrTrimmedEventSet {
+		/// <summary>
+		/// 一对音视频事件的集合带有修剪的开始与结束时间。适用于“素材盲盒”模式且禁用“强化选择”。
+		/// </summary>
+		/// <remarks>
+		/// 若 <see cref="StartTime" /> ≥ <see cref="EndTime" />，代表不进行修剪。
+		/// </remarks>
+		public class TrimmedEventSet {
 			public EventSet Source { get; private set; }
 			public double StartTime { get; private set; }
 			public double EndTime { get; private set; }
@@ -985,12 +991,6 @@ namespace Otomad.VegasScripts.OtomadHelper.V4 {
 				Source = source; StartTime = 0; EndTime = 0;
 			}
 		}
-
-		/// <summary>
-		/// 仅原音系战法/鞑靼战法下有用，用于给视觉效果判断音高是否相等。<br />
-		/// 该类型可能是 <see cref="EventSet"/> 或 <see cref="TrimmedEventSet" /> 两者之一。
-		/// </summary>
-		public interface IEventSetOrTrimmedEventSet { }
 
 		/// <summary>
 		/// 包含“一对音视频事件的集合” (<see cref="EventSet" />) 的集合。
@@ -1921,7 +1921,7 @@ namespace Otomad.VegasScripts.OtomadHelper.V4 {
 				bool isDrumKit = noteEvent.Channel == 10;
 				bool directlyChangeActiveSource = CombConfigEnhanceSelect && isDrumKit || CombConfigShupelunkerTartar;
 				PitchDetector.DrumSound curDrumSound = PitchDetector.GetDrumSoundFromMidiNumber(noteOnEvent);
-				IEventSetOrTrimmedEventSet activeShupelunkerTartarSource = null; // 仅原音系/鞑靼下有用，用于给视觉效果判断音高是否相等。该类型可能是 EventSet 或 TrimmedEventSet 两者之一，仅需判断引用是否相等即可，无需类型转换。
+				PvVisualEffect.LastPitchAllowedValue? activeShupelunkerTartarSource = null; // 仅原音系/鞑靼下有用，用于给视觉效果判断音高是否相等。该类型可能是 EventSet 或 TrimmedEventSet 两者之一，仅需判断引用是否相等即可，无需类型转换。
 
 				if (!directlyChangeActiveSource) {
 					#region 素材盲盒
@@ -2305,7 +2305,7 @@ namespace Otomad.VegasScripts.OtomadHelper.V4 {
 						else if (!anims.TryGetValue(videoTrack, out anim))
 							anims.Add(videoTrack, anim = NewAnim());
 						bool pitchHold = anim.EqualsLastPitch(
-							CombConfigShupelunkerTartar ? (PvVisualEffect.LastPitchAllowedValue)activeShupelunkerTartarSource :
+							CombConfigShupelunkerTartar ? activeShupelunkerTartarSource :
 							CombConfigSyncopator && CombConfigSyncopatorAccumulateHarmonics ? pitch :
 							currentUpperNoteNumber
 						);
@@ -6190,17 +6190,22 @@ namespace Otomad.VegasScripts.OtomadHelper.V4 {
 		/// </summary>
 		/// <param name="pitch">给定的音高值。</param>
 		/// <returns>给定的音高值是否与上一次音高值相等。</returns>
-		public bool EqualsLastPitch(LastPitchAllowedValue pitchWrapper) {
-			object pitch = pitchWrapper.Value;
+		public bool EqualsLastPitch(LastPitchAllowedValue? pitchWrapper) {
+			object pitch = LastPitchAllowedValue.GetValue(pitchWrapper);
 			isPitchHold = object.Equals(lastPitch, pitch);
 			lastPitch = pitch;
 			if (IsPitchHoldEffects || IsPitchNotHoldEffects) PitchHoldNext(IsPitchHoldEffects);
 			return isPitchHold;
 		}
 
+		/// <summary>
+		/// 用于给视觉效果判断音高是否相等，仅在方法 <see cref="EqualsLastPitch" /> 中调用。<br />
+		/// 当类型是 <see cref="EventSet"/> 或 <see cref="TrimmedEventSet" /> 两者之一时，仅原音系战法/鞑靼战法下有用。
+		/// </summary>
 		public struct LastPitchAllowedValue {
-			internal object Value { get; private set; }
-			public LastPitchAllowedValue(object value) { Value = value; }
+			private object _value;
+			private LastPitchAllowedValue(object value) { _value = value; }
+			internal static object GetValue(LastPitchAllowedValue? wrapper) { return wrapper.HasValue ? wrapper.Value._value : null; }
 
 			// 隐式转换：允许调用者直接传原始数据，无需手动包装。
 			public static implicit operator LastPitchAllowedValue(int v) { return new LastPitchAllowedValue(v); }
