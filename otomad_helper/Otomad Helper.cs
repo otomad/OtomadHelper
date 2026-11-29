@@ -1764,7 +1764,7 @@ namespace Otomad.VegasScripts.OtomadHelper.V4 {
 				} else {
 					seeds = seeds ?? baseShuffledSeed;
 					int stepOffset = isCalledByMysteryBox ? -1 : -2; // 未知原因造成的步数偏移量，而且还跟挑取模式有关。
-					activeSource = Randoms.SourceRandomSelector.GetRandomInPool(eventSets, step + stepOffset, ref syncopatorRound, seeds);
+					activeSource = Randoms.SourceRandomSelector.GetRandomInPool(eventSets, Math.Max(step + stepOffset, 0), ref syncopatorRound, seeds);
 				}
 			};
 			#endregion
@@ -1774,9 +1774,9 @@ namespace Otomad.VegasScripts.OtomadHelper.V4 {
 			int prevMarkerIndex = -1;
 			Action<long> NextMysteryBoxSource = step => {
 				if (CombConfigSyncopatorPicker) // 踩点
-					NextSourceByOrder(CombConfigSyncopatorOrder, baseShuffledSeed, CombConfigMysteryBox && CombConfigMysteryBoxTrack ? step + MidiConfigTracks.CurrentChannel : step, true, true);
-				else if (CombConfigEnhanceSelect) // 强化选择
-					NextSourceByOrder(CombConfigMysteryBoxLotionBath ? SyncopatorOrder.SEQUENTIAL : SyncopatorOrder.SHUFFLED, baseShuffledSeed, CombConfigMysteryBox && CombConfigMysteryBoxTrack ? step + MidiConfigTracks.CurrentChannel : step, true, true);
+					NextSourceByOrder(CombConfigSyncopatorOrder, baseShuffledSeed, CombConfigMysteryBoxTrack ? step + MidiConfigTracks.CurrentChannel : step, true, true);
+				else if (CombConfigEnhanceSelect) // 素材盲盒 - 强化选择
+					NextSourceByOrder(CombConfigMysteryBoxLotionBath ? SyncopatorOrder.SEQUENTIAL : SyncopatorOrder.SHUFFLED, baseShuffledSeed, CombConfigMysteryBoxTrack ? step+1 + MidiConfigTracks.CurrentChannel : step+1, true, true);
 				else if (CombConfigMysteryBoxLotionBath) { // 素材盲盒 - 润肤浴战法
 					int _;
 					NextSequentialSourceByStep(CombConfigMysteryBoxLotionBathInterval.Value, !CombConfigMysteryBoxTrack ? step : step + MidiConfigTracks.CurrentChannel, out activeSource, out _, out sourceStartTime);
@@ -1790,10 +1790,10 @@ namespace Otomad.VegasScripts.OtomadHelper.V4 {
 					sourceEndTime = sourceStartTime + maxLength;
 				}
 			};
-			if (CombConfigMysteryBox && CombConfigMysteryBoxTrack && !CombConfigMysteryBoxLotionBath && !isFirstGeneratedTrack)
+			if (CombConfigMysteryBoxTrack && !CombConfigMysteryBoxLotionBath && !isFirstGeneratedTrack)
 				NextMysteryBoxSource(-1);
-			if (CombConfigMysteryBoxPicker && CombConfigEnhanceSelect && !CombConfigMysteryBoxLotionBath)
-				NextMysteryBoxSource(1);
+			if (CombConfigEnhanceSelect && !CombConfigMysteryBoxLotionBath)
+				NextMysteryBoxSource(0);
 			#endregion
 
 			#region 素材乐团
