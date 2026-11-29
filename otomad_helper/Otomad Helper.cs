@@ -849,7 +849,7 @@ namespace Otomad.VegasScripts.OtomadHelper.V4 {
 				return other.audioEvent == audioEvent && other.videoEvent == videoEvent;
 			}
 			public override int GetHashCode() {
-				return audioEvent.GetHashCode() ^ videoEvent.GetHashCode();
+				return (audioEvent != null ? audioEvent.GetHashCode() : 0) ^ (videoEvent != null ? videoEvent.GetHashCode() : 0);
 			}
 			/// <summary>
 			/// 在轨道事件集合数组中消除重复的轨道事件集合对象。
@@ -951,8 +951,8 @@ namespace Otomad.VegasScripts.OtomadHelper.V4 {
 			public TrimmedEventSet(EventSet source, double start, double end) {
 				Source = source; StartTime = start; EndTime = end;
 			}
-			public static implicit operator TrimmedEventSet(EventSet source) {
-				return new TrimmedEventSet(source, 0, 0);
+			public TrimmedEventSet(EventSet source) {
+				Source = source; StartTime = 0; EndTime = 0;
 			}
 		}
 
@@ -1660,8 +1660,8 @@ namespace Otomad.VegasScripts.OtomadHelper.V4 {
 			if (enhancedAnalysis != null) {
 				VideoTrack vTrack;
 				AudioTrack aTrack;
-				vegas.Project.Tracks.Add(aTrack = new AudioTrack(vegas.Project, 0, "hhhhh"));
-				vegas.Project.Tracks.Add(vTrack = new VideoTrack(vegas.Project, 0, "hhhhh"));
+				vegas.Project.Tracks.Add(aTrack = new AudioTrack(vegas.Project, 0, "<TEST>"));
+				vegas.Project.Tracks.Add(vTrack = new VideoTrack(vegas.Project, 0, "<TEST>"));
 				foreach (PitchDetector.PitchRegion region in enhancedAnalysis.PitchRegions) {
 					AudioEvent evt = Track_Append(aTrack, region.Source.Source.audioEvent, TimecodeZero, true);
 					VideoEvent vEvt = Track_Append(vTrack, region.Source.Source.videoEvent, TimecodeZero, true);
@@ -1702,6 +1702,19 @@ namespace Otomad.VegasScripts.OtomadHelper.V4 {
 					shupelunkerUnallocatedDefault: CombConfigShupelunkerUnallocatedDefault,
 					shupelunkerOffset: CombConfigShupelunkerOffset
 				);
+				#if TEST // 测试原音系战法能否找到特定音高。
+				VideoTrack vTrack;
+				AudioTrack aTrack;
+				vegas.Project.Tracks.Add(aTrack = new AudioTrack(vegas.Project, 0, "<TEST>"));
+				vegas.Project.Tracks.Add(vTrack = new VideoTrack(vegas.Project, 0, "<TEST>"));
+				foreach (var entry in shupelunkerMap.EachKeys) {
+					if (entry.Value == null) continue;
+					AudioEvent evt = Track_Append(aTrack, entry.Value.audioEvent, TimecodeZero, true);
+					VideoEvent vEvt = Track_Append(vTrack, entry.Value.videoEvent, TimecodeZero, true);
+					evt.ActiveTake.Name = vEvt.ActiveTake.Name = entry.Key.ToString();
+				}
+				return false;
+				#endif
 			} else if (CombConfigTartar && tartarMap == null) {
 				tartarMap = new TartarTacticsOrganizer(tartarAllowReuse: CombConfigTartarAllowReuse);
 			}
@@ -1817,11 +1830,11 @@ namespace Otomad.VegasScripts.OtomadHelper.V4 {
 					if (CombConfigSyncopatorPicker) { // 踩点
 						if (CombConfigSyncopatorOrder != SyncopatorOrder.SHUFFLED) {
 							int index = CombConfigSyncopatorOrder == SyncopatorOrder.SEQUENTIAL ? tartarIndex : eventSets.Count - 1 - tartarIndex;
-							return CombConfigTartarAllowReuse ? eventSets.ElementWrappedAt(index) : eventSets.ElementAtOrDefault(index);
+							return new TrimmedEventSet(CombConfigTartarAllowReuse ? eventSets.ElementWrappedAt(index) : eventSets.ElementAtOrDefault(index));
 						} else {
 							long tartarRound = 0;
 							EventSet source = Randoms.SourceRandomSelector.GetRandomInPool(eventSets, tartarIndex, ref tartarRound, baseShuffledSeed);
-							return CombConfigTartarAllowReuse || tartarRound == 0 ? source : null;
+							return CombConfigTartarAllowReuse || tartarRound == 0 ? new TrimmedEventSet(source) : null;
 						}
 					} else if (!isFirstGeneratedTrack) { // 素材盲盒
 						NextMysteryBoxSource(tartarIndex);
@@ -1872,6 +1885,7 @@ namespace Otomad.VegasScripts.OtomadHelper.V4 {
 				bool isDrumKit = noteEvent.Channel == 10;
 				bool directlyChangeActiveSource = CombConfigEnhanceSelect && isDrumKit || CombConfigShupelunkerTartar;
 				PitchDetector.DrumSound curDrumSound = PitchDetector.GetDrumSoundFromMidiNumber(noteOnEvent);
+				object activeShupelunkerTartarSource = null; // 仅原音系/鞑靼下有用，用于给视觉效果判断音高是否相等。该 object 类型可能是 EventSet 或 TrimmedEventSet 两者之一，仅需判断引用是否相等即可，无需类型转换。
 
 				if (!directlyChangeActiveSource) {
 					#region 素材盲盒
@@ -1950,15 +1964,16 @@ namespace Otomad.VegasScripts.OtomadHelper.V4 {
 					else if (CombConfigShupelunker && shupelunkerMap != null) {
 						EventSet nextSource = shupelunkerMap[noteEvent.NoteNumber];
 						if (nextSource == null) continue;
-						else activeSource = nextSource;
+						else activeShupelunkerTartarSource = activeSource = nextSource;
 					}
 					#endregion
 
 					#region 鞑靼战法
 					else if (CombConfigTartar && tartarMap != null) {
-						TrimmedEventSet nextSource = shupelunkerMap[noteEvent.NoteNumber];
+						TrimmedEventSet nextSource = tartarMap[noteEvent.NoteNumber];
 						if (nextSource == null) continue;
 						else {
+							activeShupelunkerTartarSource = nextSource;
 							activeSource = nextSource.Source;
 							sourceStartTime = nextSource.StartTime;
 							sourceEndTime = nextSource.EndTime;
@@ -2253,7 +2268,11 @@ namespace Otomad.VegasScripts.OtomadHelper.V4 {
 						if (SheetConfig) anim = animForStaff;
 						else if (!anims.TryGetValue(videoTrack, out anim))
 							anims.Add(videoTrack, anim = NewAnim());
-						bool pitchHold = anim.EqualsLastPitch(CombConfigSyncopator && CombConfigSyncopatorAccumulateHarmonics ? pitch : currentUpperNoteNumber);
+						bool pitchHold = anim.EqualsLastPitch(
+							CombConfigShupelunkerTartar ? activeShupelunkerTartarSource :
+							CombConfigSyncopator && CombConfigSyncopatorAccumulateHarmonics ? pitch :
+							currentUpperNoteNumber
+						);
 						double originalRate = videoEvent.PlaybackRate;
 						if (adjustTime) AdjustDeviation(videoEvent, sourceStartTime, sourceEndTime);
 						if (VConfigStretch == StretchType.FLEXING_AND_EXTENDING && duration != videoLength ||
@@ -5905,7 +5924,6 @@ namespace Otomad.VegasScripts.OtomadHelper.V4 {
 		public readonly PrveValues fxes;
 		private readonly int[] steps;
 		private readonly int[] durations;
-		private int lastPitch = -1; // Double.NaN ???
 		private bool isPitchHold = false;
 		private bool isUsing = false;
 
@@ -6130,13 +6148,14 @@ namespace Otomad.VegasScripts.OtomadHelper.V4 {
 			return null;
 		}
 
+		private object lastPitch = -1; // Double.NaN ???
 		/// <summary>
 		/// 判断给定的音高值是否与上一次音高值相等。同时将给定的音高值自动设为上一次音高值。
 		/// </summary>
 		/// <param name="pitch">给定的音高值。</param>
 		/// <returns>给定的音高值是否与上一次音高值相等。</returns>
-		public bool EqualsLastPitch(int pitch) {
-			isPitchHold = lastPitch == pitch;
+		public bool EqualsLastPitch(object pitch) {
+			isPitchHold = lastPitch.Equals(pitch);
 			lastPitch = pitch;
 			if (IsPitchHoldEffects || IsPitchNotHoldEffects) PitchHoldNext(IsPitchHoldEffects);
 			return isPitchHold;
@@ -8841,6 +8860,20 @@ namespace Otomad.VegasScripts.OtomadHelper.V4 {
 
 			foreach (int key in keysToRemove)
 				dict.Remove(key);
+		}
+
+		/// <summary>
+		/// 按顺序遍历所有 MIDI 中能表示的所有音高的键值对。
+		/// </summary>
+		public IEnumerable<KeyValuePair<int, T>> EachKeys {
+			get {
+				T value;
+				return AllKeys.Select(key => new KeyValuePair<int, T>(key, dict.TryGetValue(key, out value) ? value : null)); // 不要用 this[key]，以免鞑靼战法提前分配资源了。
+			}
+		}
+
+		internal string _Debug() {
+			return new string(AllKeys.Select(key => ContainsKey(key) ? '1' : '0').ToArray());
 		}
 	}
 
@@ -44617,7 +44650,7 @@ namespace Otomad.VegasScripts.OtomadHelper.V4 {
 			AffixAsPitch = configIni.Read("AffixAsPitch", AffixAsPitch.OFF);
 			if (configIni.Read("TartarRatherThanShupelunker", false)) TartarRadio.Checked = true;
 			else ShupelunkerRadio.Checked = true;
-			ShupelunkerUnallocatedOctavesCheck.Checked = configIni.Read("ShupelunkerUnallocatedOctaves", false);
+			ShupelunkerUnallocatedOctavesCheck.Checked = configIni.Read("ShupelunkerUnallocatedOctaves", true);
 			ShupelunkerUnallocatedFillUpCheck.Checked = configIni.Read("ShupelunkerUnallocatedFillUp", true);
 			ShupelunkerUnallocatedFillDownCheck.Checked = configIni.Read("ShupelunkerUnallocatedFillDown", true);
 			ShupelunkerUnallocatedDefaultCheck.Checked = configIni.Read("ShupelunkerUnallocatedDefault", true);
@@ -48553,7 +48586,7 @@ namespace Otomad.VegasScripts.OtomadHelper.V4 {
 		}
 
 		private void UpdateAudioAutoBasePitchCheckEnabled() {
-			AudioAutoBasePitchCheck.Status = EnhanceSelectCheck.Checked ? RememberedCheckBox.StatusType.True : RememberedCheckBox.StatusType.Unlocked;
+			AudioAutoBasePitchCheck.Status = MultisourceCombPicker == MultisourceCombMode.MYSTERY_BOX && EnhanceSelectCheck.Checked ? RememberedCheckBox.StatusType.True : RememberedCheckBox.StatusType.Unlocked;
 			if (AudioAutoBasePitchCheck.Status == RememberedCheckBox.StatusType.Unlocked) AudioAutoBasePitchCheck.Enabled = AudioMainKeyCombo.Enabled;
 		}
 
