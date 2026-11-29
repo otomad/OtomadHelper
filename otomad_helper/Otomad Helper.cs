@@ -801,7 +801,7 @@ namespace Otomad.VegasScripts.OtomadHelper.V4 {
 		/// <summary>
 		/// 一对音视频事件的集合。
 		/// </summary>
-		public class EventSet {
+		public class EventSet : IEventSetOrTrimmedEventSet {
 			public AudioEvent audioEvent = null;
 			public VideoEvent videoEvent = null;
 			public double audioLength { get { return audioEvent == null ? 0 : audioEvent.Length.ToMilliseconds(); } }
@@ -913,9 +913,15 @@ namespace Otomad.VegasScripts.OtomadHelper.V4 {
 			/// 音频事件的媒体文件。
 			/// </summary>
 			/// <remarks>
-			/// 为什么单独需要该属性？因为在每次调用 <see cref="GetAutoBasePitch" /> 时直接获取 <see cref="TrackEvent.ActiveTake" />.<see cref="Media" /> 的属性巨慢，只能在首次获取时将其缓存下来。
+			/// 为什么单独需要该字段？因为在每次调用 <see cref="GetAutoBasePitch" /> 时直接获取 <see cref="TrackEvent.ActiveTake" />.<see cref="Media" /> 的属性<b>巨慢</b>，只能在首次获取时将其缓存下来。
 			/// </remarks>
 			private Media _audioMedia;
+			/// <summary>
+			/// 根据音频自动获取其音高（不保证准确性）。
+			/// </summary>
+			/// <param name="offset">提取音高关键点的素材偏移量。</param>
+			/// <param name="isMysteryBox">是否是“素材盲盒”模式且未启用“强化选择”？</param>
+			/// <returns>如果可以获取相应音高，返回音高的 <see cref="double" /> 值（带有音分差异）；如果不能获取到音高，返回 <see langword="null" />。</returns>
 			public double? GetAutoBasePitch(double offset, bool isMysteryBox = false) {
 				if (audioEvent == null || audioEvent.ActiveTake == null || !(_audioMedia = _audioMedia ?? audioEvent.ActiveTake.Media).IsLocalMedia()) return null;
 				string path = _audioMedia.FilePath;
@@ -926,7 +932,31 @@ namespace Otomad.VegasScripts.OtomadHelper.V4 {
 				return PitchDetector.GetPitchAt(path, ms, useFullCurve: isMysteryBox);
 			}
 
+			/// <summary>
+			/// 缓存的词缀表示音高值。
+			/// </summary>
+			/// <remarks>
+			/// <list type="bullet">
+			/// <item>
+			/// <term>-1</term>
+			/// <description>数据未初始化。</description>
+			/// </item>
+			/// <item>
+			/// <term><see langword="null" /></term>
+			/// <description>未检测到有效词缀数据，后续直接触发回退，不再重新检测。</description>
+			/// </item>
+			/// <item>
+			/// <term>其它</term>
+			/// <description>已成功获取了的词缀表示的音高值。</description>
+			/// </item>
+			/// </list>
+			/// </remarks>
 			private double? _affixAsPitch = -1;
+			/// <summary>
+			/// 从事件名称的词缀中获取音高。
+			/// </summary>
+			/// <param name="affix">词缀来源于前缀还是后缀。</param>
+			/// <returns>如果可以获取词缀所表示的相应音高，返回音高值；如果不能，返回 <see langword="null" />。</returns>
 			public double? GetPitchFromAffix(AffixAsPitch affix) {
 				if (_affixAsPitch == -1)
 					_affixAsPitch =
@@ -936,7 +966,7 @@ namespace Otomad.VegasScripts.OtomadHelper.V4 {
 			}
 
 			/// <summary>
-			/// 已知其音高，无需再次重复计算。
+			/// 已通过其它途径确定其音高，无需再次重复计算。
 			/// </summary>
 			public double? KnownPitch;
 
@@ -944,7 +974,7 @@ namespace Otomad.VegasScripts.OtomadHelper.V4 {
 			public PitchDetector.DrumCandidate DrumCandidate;
 		}
 
-		public class TrimmedEventSet {
+		public class TrimmedEventSet : IEventSetOrTrimmedEventSet {
 			public EventSet Source { get; private set; }
 			public double StartTime { get; private set; }
 			public double EndTime { get; private set; }
@@ -955,6 +985,12 @@ namespace Otomad.VegasScripts.OtomadHelper.V4 {
 				Source = source; StartTime = 0; EndTime = 0;
 			}
 		}
+
+		/// <summary>
+		/// 仅原音系战法/鞑靼战法下有用，用于给视觉效果判断音高是否相等。<br />
+		/// 该类型可能是 <see cref="EventSet"/> 或 <see cref="TrimmedEventSet" /> 两者之一。
+		/// </summary>
+		public interface IEventSetOrTrimmedEventSet { }
 
 		/// <summary>
 		/// 包含“一对音视频事件的集合” (<see cref="EventSet" />) 的集合。
@@ -1885,7 +1921,7 @@ namespace Otomad.VegasScripts.OtomadHelper.V4 {
 				bool isDrumKit = noteEvent.Channel == 10;
 				bool directlyChangeActiveSource = CombConfigEnhanceSelect && isDrumKit || CombConfigShupelunkerTartar;
 				PitchDetector.DrumSound curDrumSound = PitchDetector.GetDrumSoundFromMidiNumber(noteOnEvent);
-				object activeShupelunkerTartarSource = null; // 仅原音系/鞑靼下有用，用于给视觉效果判断音高是否相等。该 object 类型可能是 EventSet 或 TrimmedEventSet 两者之一，仅需判断引用是否相等即可，无需类型转换。
+				IEventSetOrTrimmedEventSet activeShupelunkerTartarSource = null; // 仅原音系/鞑靼下有用，用于给视觉效果判断音高是否相等。该类型可能是 EventSet 或 TrimmedEventSet 两者之一，仅需判断引用是否相等即可，无需类型转换。
 
 				if (!directlyChangeActiveSource) {
 					#region 素材盲盒
@@ -2269,7 +2305,7 @@ namespace Otomad.VegasScripts.OtomadHelper.V4 {
 						else if (!anims.TryGetValue(videoTrack, out anim))
 							anims.Add(videoTrack, anim = NewAnim());
 						bool pitchHold = anim.EqualsLastPitch(
-							CombConfigShupelunkerTartar ? activeShupelunkerTartarSource :
+							CombConfigShupelunkerTartar ? (PvVisualEffect.LastPitchAllowedValue)activeShupelunkerTartarSource :
 							CombConfigSyncopator && CombConfigSyncopatorAccumulateHarmonics ? pitch :
 							currentUpperNoteNumber
 						);
@@ -6148,17 +6184,28 @@ namespace Otomad.VegasScripts.OtomadHelper.V4 {
 			return null;
 		}
 
-		private object lastPitch = -1; // Double.NaN ???
+		private object lastPitch = -1;
 		/// <summary>
 		/// 判断给定的音高值是否与上一次音高值相等。同时将给定的音高值自动设为上一次音高值。
 		/// </summary>
 		/// <param name="pitch">给定的音高值。</param>
 		/// <returns>给定的音高值是否与上一次音高值相等。</returns>
-		public bool EqualsLastPitch(object pitch) {
-			isPitchHold = lastPitch == null ? pitch == null : lastPitch.Equals(pitch);
+		public bool EqualsLastPitch(LastPitchAllowedValue pitchWrapper) {
+			object pitch = pitchWrapper.Value;
+			isPitchHold = object.Equals(lastPitch, pitch);
 			lastPitch = pitch;
 			if (IsPitchHoldEffects || IsPitchNotHoldEffects) PitchHoldNext(IsPitchHoldEffects);
 			return isPitchHold;
+		}
+
+		public struct LastPitchAllowedValue {
+			internal object Value { get; private set; }
+			public LastPitchAllowedValue(object value) { Value = value; }
+
+			// 隐式转换：允许调用者直接传原始数据，无需手动包装。
+			public static implicit operator LastPitchAllowedValue(int v) { return new LastPitchAllowedValue(v); }
+			public static implicit operator LastPitchAllowedValue(EntryPoint.EventSet v) { return new LastPitchAllowedValue(v); }
+			public static implicit operator LastPitchAllowedValue(EntryPoint.TrimmedEventSet v) { return new LastPitchAllowedValue(v); }
 		}
 
 		[AttributeUsage(AttributeTargets.Field)]
