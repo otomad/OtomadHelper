@@ -44382,6 +44382,7 @@ namespace Otomad.VegasScripts.OtomadHelper.V4 {
 				combo.AutoSelectOff();
 			visualTruncate.TruncateOptionRadioCheckedChanged += on => VideoFreezeLastFrameBtn.ForeColor = on ? Color.Green : Color.Red;
 			visualTruncate.InvokeTruncateOptionRadioCheckedChanged();
+			Tabs.SelectedIndexChanged += ConfigForm_Resize;
 			#if VEGAS_ENVIRONMENT
 			((Action)ReadIni).OnErrorBreak();
 			#endif
@@ -47183,12 +47184,14 @@ namespace Otomad.VegasScripts.OtomadHelper.V4 {
 			WarningInfoLabel.MaximumSize = new Size(Tabs.SelectedTab.Size.Width - MARGIN, 0);
 
 			// 处理 FlowLayoutPanel 的换行问题。
-			MidiConfigTablePanel.RowStyles[MidiConfigTablePanel.GetRow(MidiBpmFlowPanel)] = new RowStyle();
-			MidiConfigTablePanel.RowStyles[MidiConfigTablePanel.GetRow(MidiBpmFlowPanel)] = new RowStyle(SizeType.Absolute, MidiBpmFlowPanel.Height);
-			IEnumerable<FlowLayoutPanel> audioTuningFlows = AudioTuneTablePanel.Controls.OfType<FlowLayoutPanel>();
-			foreach (FlowLayoutPanel flow in audioTuningFlows) {
-				AudioTuneTablePanel.RowStyles[AudioTuneTablePanel.GetRow(flow)] = new RowStyle();
-				AudioTuneTablePanel.RowStyles[AudioTuneTablePanel.GetRow(flow)] = new RowStyle(SizeType.Absolute, flow.Height);
+			foreach (TableLayoutPanel table in new TableLayoutPanel[] { AudioTuneTablePanel, MidiConfigTablePanel })
+				FixFlowLayoutPanelsWrappingHeightInTableLayoutPanel(table);
+		}
+
+		private static void FixFlowLayoutPanelsWrappingHeightInTableLayoutPanel(TableLayoutPanel table) {
+			foreach (FlowLayoutPanel flow in table.Controls.OfType<FlowLayoutPanel>()) {
+				table.RowStyles[table.GetRow(flow)] = new RowStyle();
+				table.RowStyles[table.GetRow(flow)] = new RowStyle(SizeType.Absolute, flow.Height);
 			}
 		}
 
