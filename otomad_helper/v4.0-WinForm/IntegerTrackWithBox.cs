@@ -192,7 +192,7 @@ namespace Otomad.VegasScripts.OtomadHelper.V4 {
 		/// 由于用户控件 (<see cref="UserControl" />) 的限制，无法使用外部的 <see cref="System.Windows.Forms.ToolTip.SetToolTip" /> 方法为此控件设置工具提示文本，请改用此属性来设置。
 		/// </remarks>
 		[Description("当鼠标悬停在此控件上时显示的文本。")]
-		public string TooltipText {
+		public string ToolTipText {
 			get {
 				return ToolTip.GetToolTip(this);
 			}

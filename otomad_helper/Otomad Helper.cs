@@ -12960,7 +12960,7 @@ namespace Otomad.VegasScripts.OtomadHelper.V4 {
 
 	#region 原生复制/移动轨道方法（适用于 Vegas Pro 22 及以下版本）
 	// See: https://github.com/wcz123694578/Cutie
-	#if !VER_GEQ_23
+#if !VER_GEQ_23
 	namespace NativeTrackLocators {
 		/// <summary>解析旧版复制命令的完整处理入口，不调用底层流克隆函数。</summary>
 		internal sealed class NativeDuplicateLocator {
@@ -13604,7 +13604,7 @@ namespace Otomad.VegasScripts.OtomadHelper.V4 {
 			}
 		}
 	}
-	#endif
+#endif
 	#endregion
 
 	#region 其它自定义控件部分
@@ -13632,9 +13632,11 @@ namespace Otomad.VegasScripts.OtomadHelper.V4 {
 		/// 使用代码编辑器修改此方法的内容。
 		/// </summary>
 		private void InitializeComponent() {
+			this.components = new System.ComponentModel.Container();
 			this.tableLayoutPanel = new System.Windows.Forms.TableLayoutPanel();
 			this.Track = new System.Windows.Forms.TrackBar();
 			this.Numeric = new System.Windows.Forms.NumericUpDown();
+			this.ToolTip = new System.Windows.Forms.ToolTip(this.components);
 			this.tableLayoutPanel.SuspendLayout();
 			((System.ComponentModel.ISupportInitialize)(this.Track)).BeginInit();
 			((System.ComponentModel.ISupportInitialize)(this.Numeric)).BeginInit();
@@ -13659,8 +13661,7 @@ namespace Otomad.VegasScripts.OtomadHelper.V4 {
 			//
 			// Track
 			//
-			//this.Track.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(249)))), ((int)(((byte)(249)))), ((int)(((byte)(249)))));
-			this.Track.BackColor = Color.Yellow;
+			this.Track.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(249)))), ((int)(((byte)(249)))), ((int)(((byte)(249)))));
 			this.Track.Dock = System.Windows.Forms.DockStyle.Fill;
 			this.Track.Location = new System.Drawing.Point(0, 0);
 			this.Track.Margin = new System.Windows.Forms.Padding(0, 0, 4, 0);
@@ -13682,6 +13683,12 @@ namespace Otomad.VegasScripts.OtomadHelper.V4 {
 			this.Numeric.Size = new System.Drawing.Size(75, 27);
 			this.Numeric.TabIndex = 1;
 			this.Numeric.ValueChanged += new System.EventHandler(this.Numeric_ValueChanged);
+			//
+			// ToolTip
+			//
+			this.ToolTip.AutoPopDelay = 60000;
+			this.ToolTip.InitialDelay = 0;
+			this.ToolTip.ReshowDelay = 0;
 			//
 			// IntegerTrackWithBox
 			//
@@ -13706,6 +13713,7 @@ namespace Otomad.VegasScripts.OtomadHelper.V4 {
 		private System.Windows.Forms.TableLayoutPanel tableLayoutPanel;
 		private System.Windows.Forms.TrackBar Track;
 		private System.Windows.Forms.NumericUpDown Numeric;
+		private System.Windows.Forms.ToolTip ToolTip;
 	}
 
 	[ToolboxBitmap(typeof(TrackBar))]
@@ -13715,6 +13723,9 @@ namespace Otomad.VegasScripts.OtomadHelper.V4 {
 			Track.MouseClick += new MouseEventHandler(Track_MouseClick);
 			Numeric.MouseWheel += AutoLayoutTracksGridForm.NumericUpDown_MouseWheel;
 			Layout += IntegerTrackWithBox_Layout;
+			tooltipTargets = new Control[] { this, tableLayoutPanel, Track, Numeric };
+			HideOtherToolTips += IntegerTrackWithBox_HideOtherToolTips;
+			ToolTip.Popup += ToolTip_Popup;
 		}
 
 		private void IntegerTrackWithBox_Layout(object sender, LayoutEventArgs e) {
@@ -13859,6 +13870,37 @@ namespace Otomad.VegasScripts.OtomadHelper.V4 {
 		}
 		protected virtual void OnValueChanged(EventArgs e) {
 			if (onValueChanged != null) onValueChanged.Invoke(this, e);
+		}
+
+		private delegate void HideOtherToolTipsEventHandler(IntegerTrackWithBox instance);
+		private static event HideOtherToolTipsEventHandler HideOtherToolTips;
+
+		/// <inheritdoc cref="TabPage.ToolTipText" />
+		/// <remarks>
+		/// 由于用户控件 (<see cref="UserControl" />) 的限制，无法使用外部的 <see cref="System.Windows.Forms.ToolTip.SetToolTip" /> 方法为此控件设置工具提示文本，请改用此属性来设置。
+		/// </remarks>
+		[Description("当鼠标悬停在此控件上时显示的文本。")]
+		public string ToolTipText {
+			get {
+				return ToolTip.GetToolTip(this);
+			}
+			set {
+				foreach (Control control in tooltipTargets)
+					ToolTip.SetToolTip(control, value);
+			}
+		}
+
+		private readonly Control[] tooltipTargets;
+
+		private void ToolTip_Popup(object sender, PopupEventArgs e) {
+			if (HideOtherToolTips != null) HideOtherToolTips(this);
+		}
+
+		private void IntegerTrackWithBox_HideOtherToolTips(IntegerTrackWithBox instance) {
+			if (instance == this || ToolTip == null || IsDisposed) return;
+			foreach (Control control in tooltipTargets)
+				if (control != null)
+					ToolTip.Hide(control);
 		}
 	}
 
@@ -31711,7 +31753,7 @@ namespace Otomad.VegasScripts.OtomadHelper.V4 {
 			ToolTip.SetToolTip(PingPongWithoutSplitRadio, str.pingpong_without_split_tooltip);
 			ToolTip.SetToolTip(PingPongWithSplitRadio, str.pingpong_with_split_tooltip);
 			ToolTip.SetToolTip(LoopWithSplitRadio, str.loop_with_split_tooltip);
-			ToolTip.SetToolTip(LoopRegionTrack, str.loop_region_tooltip);
+			LoopRegionTrack.ToolTipText = str.loop_region_tooltip;
 			ToolTip.SetToolTip(IdleEffectGroup, str.truncate_idle_effect_tooltip);
 			Text = str.truncate_visual_options;
 		}
@@ -46255,12 +46297,12 @@ namespace Otomad.VegasScripts.OtomadHelper.V4 {
 			OverflowToolTip.SetToolTip(AudioPreferredTrackCombo, str.preferred_track_tooltip);
 			OverflowToolTip.SetToolTip(VideoPreferredTrackCombo, str.preferred_track_tooltip);
 			OverflowToolTip.SetToolTip(VideoTransitionGroup, str.transition_tooltip);
-			OverflowToolTip.SetToolTip(VideoTransitionAlignBox, str.transition_alignment_tooltip);
+			VideoTransitionAlignBox.ToolTipText = str.transition_alignment_tooltip;
 			Balloon.SetToolTip(VideoTransitionDurationTxt, str.transition_duration_tooltip);
 			OverflowToolTip.SetToolTip(AudioPluckGroup, str.chorus_crisp_tooltip);
-			OverflowToolTip.SetToolTip(AudioPluckSpliceBox, str.splice_position_tooltip);
-			OverflowToolTip.SetToolTip(AudioPluckDuckBox, str.volume_duck_tooltip);
-			OverflowToolTip.SetToolTip(AudioPluckOffsetBox, str.overlap_offset_tooltip);
+			AudioPluckSpliceBox.ToolTipText = str.splice_position_tooltip;
+			AudioPluckDuckBox.ToolTipText = str.volume_duck_tooltip;
+			AudioPluckOffsetBox.ToolTipText = str.overlap_offset_tooltip;
 			Balloon.SetToolTip(AudioStretchMethodCombo, str.stretch_method_tooltip);
 			OverflowToolTip.SetToolTip(AudioReserveFormantCheck, str.reserve_formant_tooltip);
 			OverflowToolTip.SetToolTip(AudioVocalFryCheck, str.vocal_fry_tooltip);
