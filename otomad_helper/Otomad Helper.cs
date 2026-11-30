@@ -37148,6 +37148,7 @@ namespace Otomad.VegasScripts.OtomadHelper.V4 {
 			// AudioTuneGroup
 			//
 			this.AudioTuneGroup.AutoSize = true;
+			this.AudioTuneGroup.AutoSizeMode = System.Windows.Forms.AutoSizeMode.GrowAndShrink;
 			this.AudioTuneGroup.Controls.Add(this.AudioTuneTablePanel);
 			this.AudioTuneGroup.Dock = System.Windows.Forms.DockStyle.Top;
 			this.AudioTuneGroup.Location = new System.Drawing.Point(8, 404);
@@ -37161,6 +37162,7 @@ namespace Otomad.VegasScripts.OtomadHelper.V4 {
 			// AudioTuneTablePanel
 			//
 			this.AudioTuneTablePanel.AutoSize = true;
+			this.AudioTuneTablePanel.AutoSizeMode = System.Windows.Forms.AutoSizeMode.GrowAndShrink;
 			this.AudioTuneTablePanel.ColumnCount = 2;
 			this.AudioTuneTablePanel.ColumnStyles.Add(new System.Windows.Forms.ColumnStyle());
 			this.AudioTuneTablePanel.ColumnStyles.Add(new System.Windows.Forms.ColumnStyle(System.Windows.Forms.SizeType.Percent, 100F));
@@ -37182,7 +37184,7 @@ namespace Otomad.VegasScripts.OtomadHelper.V4 {
 			this.AudioTuneTablePanel.Controls.Add(this.tableLayoutPanel17, 1, 6);
 			this.AudioTuneTablePanel.Controls.Add(this.AudioPreviewAttrLbl, 0, 7);
 			this.AudioTuneTablePanel.Controls.Add(this.AudioPreviewAttrLayoutPanel, 1, 7);
-			this.AudioTuneTablePanel.Dock = System.Windows.Forms.DockStyle.Fill;
+			this.AudioTuneTablePanel.Dock = System.Windows.Forms.DockStyle.Top;
 			this.AudioTuneTablePanel.Location = new System.Drawing.Point(8, 40);
 			this.AudioTuneTablePanel.Margin = new System.Windows.Forms.Padding(6);
 			this.AudioTuneTablePanel.Name = "AudioTuneTablePanel";
@@ -37214,6 +37216,7 @@ namespace Otomad.VegasScripts.OtomadHelper.V4 {
 			// flowLayoutPanel7
 			//
 			this.flowLayoutPanel7.AutoSize = true;
+			this.flowLayoutPanel7.AutoSizeMode = System.Windows.Forms.AutoSizeMode.GrowAndShrink;
 			this.flowLayoutPanel7.Controls.Add(this.AudioDrumKitsTuningRadio);
 			this.flowLayoutPanel7.Controls.Add(this.AudioDrumKitsNoTuningRadio);
 			this.flowLayoutPanel7.Controls.Add(this.AudioDrumKitsMuteRadio);
@@ -37269,7 +37272,7 @@ namespace Otomad.VegasScripts.OtomadHelper.V4 {
 			this.AudioDrumKitsEnhanceSelectOnlyRadio.Location = new System.Drawing.Point(468, 3);
 			this.AudioDrumKitsEnhanceSelectOnlyRadio.MinimumSize = new System.Drawing.Size(0, 48);
 			this.AudioDrumKitsEnhanceSelectOnlyRadio.Name = "AudioDrumKitsEnhanceSelectOnlyRadio";
-			this.AudioDrumKitsEnhanceSelectOnlyRadio.Size = new System.Drawing.Size(237, 48);
+			this.AudioDrumKitsEnhanceSelectOnlyRadio.Size = new System.Drawing.Size(357, 48);
 			this.AudioDrumKitsEnhanceSelectOnlyRadio.TabIndex = 7;
 			this.AudioDrumKitsEnhanceSelectOnlyRadio.TabStop = true;
 			this.AudioDrumKitsEnhanceSelectOnlyRadio.Text = "仅强化选择和鞑靼战法下发声";
@@ -37380,6 +37383,7 @@ namespace Otomad.VegasScripts.OtomadHelper.V4 {
 			// flowLayoutPanel10
 			//
 			this.flowLayoutPanel10.AutoSize = true;
+			this.flowLayoutPanel10.AutoSizeMode = System.Windows.Forms.AutoSizeMode.GrowAndShrink;
 			this.flowLayoutPanel10.Controls.Add(this.AudioLockStretchPitchCheck);
 			this.flowLayoutPanel10.Controls.Add(this.AudioReserveFormantCheck);
 			this.flowLayoutPanel10.Controls.Add(this.AudioVocalFryCheck);
@@ -37441,6 +37445,7 @@ namespace Otomad.VegasScripts.OtomadHelper.V4 {
 			// flowLayoutPanel6
 			//
 			this.flowLayoutPanel6.AutoSize = true;
+			this.flowLayoutPanel6.AutoSizeMode = System.Windows.Forms.AutoSizeMode.GrowAndShrink;
 			this.flowLayoutPanel6.Controls.Add(this.AudioMainKeyCombo);
 			this.flowLayoutPanel6.Controls.Add(this.AudioMainOctaveCombo);
 			this.flowLayoutPanel6.Controls.Add(this.AudioBasePitchIntervalLbl);
@@ -37652,6 +37657,7 @@ namespace Otomad.VegasScripts.OtomadHelper.V4 {
 			// AudioPreviewAttrLayoutPanel
 			//
 			this.AudioPreviewAttrLayoutPanel.AutoSize = true;
+			this.AudioPreviewAttrLayoutPanel.AutoSizeMode = System.Windows.Forms.AutoSizeMode.GrowAndShrink;
 			this.AudioPreviewAttrLayoutPanel.Controls.Add(this.PreviewBeepEngineCombo);
 			this.AudioPreviewAttrLayoutPanel.Controls.Add(this.PreviewBeepWaveFormCombo);
 			this.AudioPreviewAttrLayoutPanel.Controls.Add(this.PreviewBeepDurationBox);
@@ -47177,10 +47183,13 @@ namespace Otomad.VegasScripts.OtomadHelper.V4 {
 			WarningInfoLabel.MaximumSize = new Size(Tabs.SelectedTab.Size.Width - MARGIN, 0);
 
 			// 处理 FlowLayoutPanel 的换行问题。
-			AudioTuneTablePanel.RowStyles[AudioTuneTablePanel.GetRow(AudioPreviewAttrLayoutPanel)] = new RowStyle();
-			AudioTuneTablePanel.RowStyles[AudioTuneTablePanel.GetRow(AudioPreviewAttrLayoutPanel)] = new RowStyle(SizeType.Absolute, AudioPreviewAttrLayoutPanel.Height);
 			MidiConfigTablePanel.RowStyles[MidiConfigTablePanel.GetRow(MidiBpmFlowPanel)] = new RowStyle();
 			MidiConfigTablePanel.RowStyles[MidiConfigTablePanel.GetRow(MidiBpmFlowPanel)] = new RowStyle(SizeType.Absolute, MidiBpmFlowPanel.Height);
+			IEnumerable<FlowLayoutPanel> audioTuningFlows = AudioTuneTablePanel.Controls.OfType<FlowLayoutPanel>();
+			foreach (FlowLayoutPanel flow in audioTuningFlows) {
+				AudioTuneTablePanel.RowStyles[AudioTuneTablePanel.GetRow(flow)] = new RowStyle();
+				AudioTuneTablePanel.RowStyles[AudioTuneTablePanel.GetRow(flow)] = new RowStyle(SizeType.Absolute, flow.Height);
+			}
 		}
 
 		private AudioStretchMethod previousAudioTuneMethod = default(AudioStretchMethod);
