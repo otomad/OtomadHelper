@@ -55,9 +55,9 @@ namespace Otomad.VegasScripts.OtomadHelper.V4 {
 			this.IdleEffectTable.SuspendLayout();
 			this.LoopRegionTable.SuspendLayout();
 			this.SuspendLayout();
-			//
+			// 
 			// tableLayoutPanel1
-			//
+			// 
 			this.tableLayoutPanel1.AutoSize = true;
 			this.tableLayoutPanel1.BackColor = System.Drawing.Color.Transparent;
 			this.tableLayoutPanel1.ColumnCount = 2;
@@ -68,7 +68,7 @@ namespace Otomad.VegasScripts.OtomadHelper.V4 {
 			this.tableLayoutPanel1.ColumnStyles.Add(new System.Windows.Forms.ColumnStyle(System.Windows.Forms.SizeType.Absolute, 20F));
 			this.tableLayoutPanel1.Controls.Add(this.CloseBtn, 1, 0);
 			this.tableLayoutPanel1.Dock = System.Windows.Forms.DockStyle.Bottom;
-			this.tableLayoutPanel1.Location = new System.Drawing.Point(0, 595);
+			this.tableLayoutPanel1.Location = new System.Drawing.Point(0, 642);
 			this.tableLayoutPanel1.Margin = new System.Windows.Forms.Padding(6);
 			this.tableLayoutPanel1.Name = "tableLayoutPanel1";
 			this.tableLayoutPanel1.Padding = new System.Windows.Forms.Padding(8, 8, 8, 4);
@@ -76,9 +76,9 @@ namespace Otomad.VegasScripts.OtomadHelper.V4 {
 			this.tableLayoutPanel1.RowStyles.Add(new System.Windows.Forms.RowStyle(System.Windows.Forms.SizeType.Percent, 100F));
 			this.tableLayoutPanel1.Size = new System.Drawing.Size(731, 80);
 			this.tableLayoutPanel1.TabIndex = 1;
-			//
+			// 
 			// CloseBtn
-			//
+			// 
 			this.CloseBtn.AutoSize = true;
 			this.CloseBtn.DialogResult = System.Windows.Forms.DialogResult.OK;
 			this.CloseBtn.Dock = System.Windows.Forms.DockStyle.Fill;
@@ -89,9 +89,9 @@ namespace Otomad.VegasScripts.OtomadHelper.V4 {
 			this.CloseBtn.TabIndex = 0;
 			this.CloseBtn.Text = "关闭(&C)";
 			this.CloseBtn.UseVisualStyleBackColor = true;
-			//
+			// 
 			// OptionsTable
-			//
+			// 
 			this.OptionsTable.AutoSize = true;
 			this.OptionsTable.ColumnCount = 2;
 			this.OptionsTable.ColumnStyles.Add(new System.Windows.Forms.ColumnStyle(System.Windows.Forms.SizeType.Percent, 50F));
@@ -113,117 +113,117 @@ namespace Otomad.VegasScripts.OtomadHelper.V4 {
 			this.OptionsTable.RowStyles.Add(new System.Windows.Forms.RowStyle());
 			this.OptionsTable.RowStyles.Add(new System.Windows.Forms.RowStyle());
 			this.OptionsTable.RowStyles.Add(new System.Windows.Forms.RowStyle());
-			this.OptionsTable.Size = new System.Drawing.Size(707, 204);
+			this.OptionsTable.Size = new System.Drawing.Size(707, 244);
 			this.OptionsTable.TabIndex = 2;
-			//
+			// 
 			// LoopWithSplitRadio
-			//
+			// 
 			this.LoopWithSplitRadio.AutoSize = true;
 			this.LoopWithSplitRadio.Dock = System.Windows.Forms.DockStyle.Fill;
-			this.LoopWithSplitRadio.Location = new System.Drawing.Point(356, 156);
-			this.LoopWithSplitRadio.MinimumSize = new System.Drawing.Size(0, 45);
+			this.LoopWithSplitRadio.Location = new System.Drawing.Point(356, 186);
+			this.LoopWithSplitRadio.MinimumSize = new System.Drawing.Size(0, 55);
 			this.LoopWithSplitRadio.Name = "LoopWithSplitRadio";
-			this.LoopWithSplitRadio.Size = new System.Drawing.Size(338, 45);
+			this.LoopWithSplitRadio.Size = new System.Drawing.Size(338, 55);
 			this.LoopWithSplitRadio.TabIndex = 7;
 			this.LoopWithSplitRadio.Text = "循环且分割";
 			this.LoopWithSplitRadio.UseVisualStyleBackColor = true;
 			this.LoopWithSplitRadio.CheckedChanged += new System.EventHandler(this.Option_CheckedChanged);
-			//
+			// 
 			// PingPongWithSplitRadio
-			//
+			// 
 			this.PingPongWithSplitRadio.AutoSize = true;
 			this.PingPongWithSplitRadio.Dock = System.Windows.Forms.DockStyle.Fill;
-			this.PingPongWithSplitRadio.Location = new System.Drawing.Point(13, 156);
-			this.PingPongWithSplitRadio.MinimumSize = new System.Drawing.Size(0, 45);
+			this.PingPongWithSplitRadio.Location = new System.Drawing.Point(13, 186);
+			this.PingPongWithSplitRadio.MinimumSize = new System.Drawing.Size(0, 55);
 			this.PingPongWithSplitRadio.Name = "PingPongWithSplitRadio";
-			this.PingPongWithSplitRadio.Size = new System.Drawing.Size(337, 45);
+			this.PingPongWithSplitRadio.Size = new System.Drawing.Size(337, 55);
 			this.PingPongWithSplitRadio.TabIndex = 6;
 			this.PingPongWithSplitRadio.Text = "来回且分割";
 			this.PingPongWithSplitRadio.UseVisualStyleBackColor = true;
 			this.PingPongWithSplitRadio.CheckedChanged += new System.EventHandler(this.Option_CheckedChanged);
-			//
+			// 
 			// PingPongWithoutSplitRadio
-			//
+			// 
 			this.PingPongWithoutSplitRadio.AutoSize = true;
 			this.PingPongWithoutSplitRadio.Dock = System.Windows.Forms.DockStyle.Fill;
-			this.PingPongWithoutSplitRadio.Location = new System.Drawing.Point(356, 105);
-			this.PingPongWithoutSplitRadio.MinimumSize = new System.Drawing.Size(0, 45);
+			this.PingPongWithoutSplitRadio.Location = new System.Drawing.Point(356, 125);
+			this.PingPongWithoutSplitRadio.MinimumSize = new System.Drawing.Size(0, 55);
 			this.PingPongWithoutSplitRadio.Name = "PingPongWithoutSplitRadio";
-			this.PingPongWithoutSplitRadio.Size = new System.Drawing.Size(338, 45);
+			this.PingPongWithoutSplitRadio.Size = new System.Drawing.Size(338, 55);
 			this.PingPongWithoutSplitRadio.TabIndex = 5;
 			this.PingPongWithoutSplitRadio.Text = "来回不分割";
 			this.PingPongWithoutSplitRadio.UseVisualStyleBackColor = true;
 			this.PingPongWithoutSplitRadio.CheckedChanged += new System.EventHandler(this.Option_CheckedChanged);
-			//
+			// 
 			// SplitThenResumeRadio
-			//
+			// 
 			this.SplitThenResumeRadio.AutoSize = true;
 			this.SplitThenResumeRadio.Dock = System.Windows.Forms.DockStyle.Fill;
-			this.SplitThenResumeRadio.Location = new System.Drawing.Point(13, 105);
-			this.SplitThenResumeRadio.MinimumSize = new System.Drawing.Size(0, 45);
+			this.SplitThenResumeRadio.Location = new System.Drawing.Point(13, 125);
+			this.SplitThenResumeRadio.MinimumSize = new System.Drawing.Size(0, 55);
 			this.SplitThenResumeRadio.Name = "SplitThenResumeRadio";
-			this.SplitThenResumeRadio.Size = new System.Drawing.Size(337, 45);
+			this.SplitThenResumeRadio.Size = new System.Drawing.Size(337, 55);
 			this.SplitThenResumeRadio.TabIndex = 4;
 			this.SplitThenResumeRadio.Text = "分割后续播";
 			this.SplitThenResumeRadio.UseVisualStyleBackColor = true;
 			this.SplitThenResumeRadio.CheckedChanged += new System.EventHandler(this.Option_CheckedChanged);
-			//
+			// 
 			// SplitThenFreezeRadio
-			//
+			// 
 			this.SplitThenFreezeRadio.AutoSize = true;
 			this.SplitThenFreezeRadio.Dock = System.Windows.Forms.DockStyle.Fill;
-			this.SplitThenFreezeRadio.Location = new System.Drawing.Point(356, 54);
-			this.SplitThenFreezeRadio.MinimumSize = new System.Drawing.Size(0, 45);
+			this.SplitThenFreezeRadio.Location = new System.Drawing.Point(356, 64);
+			this.SplitThenFreezeRadio.MinimumSize = new System.Drawing.Size(0, 55);
 			this.SplitThenFreezeRadio.Name = "SplitThenFreezeRadio";
-			this.SplitThenFreezeRadio.Size = new System.Drawing.Size(338, 45);
+			this.SplitThenFreezeRadio.Size = new System.Drawing.Size(338, 55);
 			this.SplitThenFreezeRadio.TabIndex = 3;
 			this.SplitThenFreezeRadio.Text = "分割后冻结";
 			this.SplitThenFreezeRadio.UseVisualStyleBackColor = true;
 			this.SplitThenFreezeRadio.CheckedChanged += new System.EventHandler(this.Option_CheckedChanged);
-			//
+			// 
 			// TrimEndFramesRadio
-			//
+			// 
 			this.TrimEndFramesRadio.AutoSize = true;
 			this.TrimEndFramesRadio.Dock = System.Windows.Forms.DockStyle.Fill;
-			this.TrimEndFramesRadio.Location = new System.Drawing.Point(13, 54);
-			this.TrimEndFramesRadio.MinimumSize = new System.Drawing.Size(0, 45);
+			this.TrimEndFramesRadio.Location = new System.Drawing.Point(13, 64);
+			this.TrimEndFramesRadio.MinimumSize = new System.Drawing.Size(0, 55);
 			this.TrimEndFramesRadio.Name = "TrimEndFramesRadio";
-			this.TrimEndFramesRadio.Size = new System.Drawing.Size(337, 45);
+			this.TrimEndFramesRadio.Size = new System.Drawing.Size(337, 55);
 			this.TrimEndFramesRadio.TabIndex = 2;
 			this.TrimEndFramesRadio.Text = "截断尾帧";
 			this.TrimEndFramesRadio.UseVisualStyleBackColor = true;
 			this.TrimEndFramesRadio.CheckedChanged += new System.EventHandler(this.Option_CheckedChanged);
-			//
+			// 
 			// FreezeEndFramesRadio
-			//
+			// 
 			this.FreezeEndFramesRadio.AutoSize = true;
 			this.FreezeEndFramesRadio.Dock = System.Windows.Forms.DockStyle.Fill;
 			this.FreezeEndFramesRadio.Location = new System.Drawing.Point(356, 3);
-			this.FreezeEndFramesRadio.MinimumSize = new System.Drawing.Size(0, 45);
+			this.FreezeEndFramesRadio.MinimumSize = new System.Drawing.Size(0, 55);
 			this.FreezeEndFramesRadio.Name = "FreezeEndFramesRadio";
-			this.FreezeEndFramesRadio.Size = new System.Drawing.Size(338, 45);
+			this.FreezeEndFramesRadio.Size = new System.Drawing.Size(338, 55);
 			this.FreezeEndFramesRadio.TabIndex = 1;
 			this.FreezeEndFramesRadio.Text = "冻结尾帧";
 			this.FreezeEndFramesRadio.UseVisualStyleBackColor = true;
 			this.FreezeEndFramesRadio.CheckedChanged += new System.EventHandler(this.Option_CheckedChanged);
-			//
+			// 
 			// LengthenableRadio
-			//
+			// 
 			this.LengthenableRadio.AutoSize = true;
 			this.LengthenableRadio.Checked = true;
 			this.LengthenableRadio.Dock = System.Windows.Forms.DockStyle.Fill;
 			this.LengthenableRadio.Location = new System.Drawing.Point(13, 3);
-			this.LengthenableRadio.MinimumSize = new System.Drawing.Size(0, 45);
+			this.LengthenableRadio.MinimumSize = new System.Drawing.Size(0, 55);
 			this.LengthenableRadio.Name = "LengthenableRadio";
-			this.LengthenableRadio.Size = new System.Drawing.Size(337, 45);
+			this.LengthenableRadio.Size = new System.Drawing.Size(337, 55);
 			this.LengthenableRadio.TabIndex = 0;
 			this.LengthenableRadio.TabStop = true;
 			this.LengthenableRadio.Text = "可延长 (关)";
 			this.LengthenableRadio.UseVisualStyleBackColor = true;
 			this.LengthenableRadio.CheckedChanged += new System.EventHandler(this.Option_CheckedChanged);
-			//
+			// 
 			// panel1
-			//
+			// 
 			this.panel1.Controls.Add(this.IdleEffectGroup);
 			this.panel1.Controls.Add(this.LoopRegionTable);
 			this.panel1.Controls.Add(this.OptionsTable);
@@ -231,24 +231,24 @@ namespace Otomad.VegasScripts.OtomadHelper.V4 {
 			this.panel1.Location = new System.Drawing.Point(0, 0);
 			this.panel1.Name = "panel1";
 			this.panel1.Padding = new System.Windows.Forms.Padding(12);
-			this.panel1.Size = new System.Drawing.Size(731, 595);
+			this.panel1.Size = new System.Drawing.Size(731, 642);
 			this.panel1.TabIndex = 3;
-			//
+			// 
 			// IdleEffectGroup
-			//
+			// 
 			this.IdleEffectGroup.AutoSize = true;
 			this.IdleEffectGroup.Controls.Add(this.IdleEffectTable);
 			this.IdleEffectGroup.Dock = System.Windows.Forms.DockStyle.Top;
-			this.IdleEffectGroup.Location = new System.Drawing.Point(12, 322);
+			this.IdleEffectGroup.Location = new System.Drawing.Point(12, 362);
 			this.IdleEffectGroup.Name = "IdleEffectGroup";
 			this.IdleEffectGroup.Padding = new System.Windows.Forms.Padding(12, 0, 12, 12);
 			this.IdleEffectGroup.Size = new System.Drawing.Size(707, 242);
 			this.IdleEffectGroup.TabIndex = 3;
 			this.IdleEffectGroup.TabStop = false;
 			this.IdleEffectGroup.Text = "闲置效果";
-			//
+			// 
 			// IdleEffectTable
-			//
+			// 
 			this.IdleEffectTable.AutoSize = true;
 			this.IdleEffectTable.ColumnCount = 2;
 			this.IdleEffectTable.ColumnStyles.Add(new System.Windows.Forms.ColumnStyle());
@@ -268,9 +268,9 @@ namespace Otomad.VegasScripts.OtomadHelper.V4 {
 			this.IdleEffectTable.RowStyles.Add(new System.Windows.Forms.RowStyle(System.Windows.Forms.SizeType.Percent, 33.33334F));
 			this.IdleEffectTable.Size = new System.Drawing.Size(683, 198);
 			this.IdleEffectTable.TabIndex = 3;
-			//
+			// 
 			// NegativeCheck
-			//
+			// 
 			this.NegativeCheck.AutoSize = true;
 			this.NegativeCheck.Dock = System.Windows.Forms.DockStyle.Fill;
 			this.NegativeCheck.Location = new System.Drawing.Point(3, 134);
@@ -281,9 +281,9 @@ namespace Otomad.VegasScripts.OtomadHelper.V4 {
 			this.NegativeCheck.Text = "反色";
 			this.NegativeCheck.UseVisualStyleBackColor = true;
 			this.NegativeCheck.CheckedChanged += new System.EventHandler(this.IdleEffect_CheckedChanged);
-			//
+			// 
 			// FadeTrack
-			//
+			// 
 			this.FadeTrack.BackColor = System.Drawing.Color.Transparent;
 			this.FadeTrack.DefaultValue = new decimal(new int[] {
             50,
@@ -314,9 +314,9 @@ namespace Otomad.VegasScripts.OtomadHelper.V4 {
             0,
             0,
             0});
-			//
+			// 
 			// FadeCheck
-			//
+			// 
 			this.FadeCheck.AutoSize = true;
 			this.FadeCheck.Dock = System.Windows.Forms.DockStyle.Fill;
 			this.FadeCheck.Location = new System.Drawing.Point(3, 68);
@@ -327,9 +327,9 @@ namespace Otomad.VegasScripts.OtomadHelper.V4 {
 			this.FadeCheck.Text = "淡化";
 			this.FadeCheck.UseVisualStyleBackColor = true;
 			this.FadeCheck.CheckedChanged += new System.EventHandler(this.IdleEffect_CheckedChanged);
-			//
+			// 
 			// MonochromeTrack
-			//
+			// 
 			this.MonochromeTrack.BackColor = System.Drawing.Color.Transparent;
 			this.MonochromeTrack.DefaultValue = new decimal(new int[] {
             100,
@@ -360,9 +360,9 @@ namespace Otomad.VegasScripts.OtomadHelper.V4 {
             0,
             0,
             0});
-			//
+			// 
 			// MonochromeCheck
-			//
+			// 
 			this.MonochromeCheck.AutoSize = true;
 			this.MonochromeCheck.Dock = System.Windows.Forms.DockStyle.Fill;
 			this.MonochromeCheck.Location = new System.Drawing.Point(3, 3);
@@ -373,9 +373,9 @@ namespace Otomad.VegasScripts.OtomadHelper.V4 {
 			this.MonochromeCheck.Text = "黑白";
 			this.MonochromeCheck.UseVisualStyleBackColor = true;
 			this.MonochromeCheck.CheckedChanged += new System.EventHandler(this.IdleEffect_CheckedChanged);
-			//
+			// 
 			// NegativeCombo
-			//
+			// 
 			this.NegativeCombo.Dock = System.Windows.Forms.DockStyle.Left;
 			this.NegativeCombo.DropDownStyle = System.Windows.Forms.ComboBoxStyle.DropDownList;
 			this.NegativeCombo.FormattingEnabled = true;
@@ -389,9 +389,9 @@ namespace Otomad.VegasScripts.OtomadHelper.V4 {
 			this.NegativeCombo.Name = "NegativeCombo";
 			this.NegativeCombo.Size = new System.Drawing.Size(300, 40);
 			this.NegativeCombo.TabIndex = 7;
-			//
+			// 
 			// LoopRegionTable
-			//
+			// 
 			this.LoopRegionTable.AutoSize = true;
 			this.LoopRegionTable.ColumnCount = 2;
 			this.LoopRegionTable.ColumnStyles.Add(new System.Windows.Forms.ColumnStyle());
@@ -399,16 +399,16 @@ namespace Otomad.VegasScripts.OtomadHelper.V4 {
 			this.LoopRegionTable.Controls.Add(this.LoopRegionTrack, 1, 0);
 			this.LoopRegionTable.Controls.Add(this.LoopRegionLbl, 0, 0);
 			this.LoopRegionTable.Dock = System.Windows.Forms.DockStyle.Top;
-			this.LoopRegionTable.Location = new System.Drawing.Point(12, 216);
+			this.LoopRegionTable.Location = new System.Drawing.Point(12, 256);
 			this.LoopRegionTable.Name = "LoopRegionTable";
 			this.LoopRegionTable.Padding = new System.Windows.Forms.Padding(6, 20, 12, 20);
 			this.LoopRegionTable.RowCount = 1;
 			this.LoopRegionTable.RowStyles.Add(new System.Windows.Forms.RowStyle());
 			this.LoopRegionTable.Size = new System.Drawing.Size(707, 106);
 			this.LoopRegionTable.TabIndex = 4;
-			//
+			// 
 			// LoopRegionTrack
-			//
+			// 
 			this.LoopRegionTrack.BackColor = System.Drawing.Color.Transparent;
 			this.LoopRegionTrack.DefaultValue = new decimal(new int[] {
             50,
@@ -440,9 +440,9 @@ namespace Otomad.VegasScripts.OtomadHelper.V4 {
             0,
             0,
             0});
-			//
+			// 
 			// LoopRegionLbl
-			//
+			// 
 			this.LoopRegionLbl.AutoSize = true;
 			this.LoopRegionLbl.Dock = System.Windows.Forms.DockStyle.Fill;
 			this.LoopRegionLbl.Location = new System.Drawing.Point(6, 20);
@@ -452,20 +452,20 @@ namespace Otomad.VegasScripts.OtomadHelper.V4 {
 			this.LoopRegionLbl.TabIndex = 4;
 			this.LoopRegionLbl.Text = "循环区域占比";
 			this.LoopRegionLbl.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
-			//
+			// 
 			// ToolTip
-			//
+			// 
 			this.ToolTip.AutoPopDelay = 60000;
 			this.ToolTip.InitialDelay = 0;
 			this.ToolTip.ReshowDelay = 0;
-			//
+			// 
 			// VisualTruncateOptionsForm
-			//
+			// 
 			this.AcceptButton = this.CloseBtn;
 			this.AutoScaleDimensions = new System.Drawing.SizeF(192F, 192F);
 			this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Dpi;
 			this.CancelButton = this.CloseBtn;
-			this.ClientSize = new System.Drawing.Size(731, 675);
+			this.ClientSize = new System.Drawing.Size(731, 722);
 			this.Controls.Add(this.panel1);
 			this.Controls.Add(this.tableLayoutPanel1);
 			this.DoubleBuffered = true;
