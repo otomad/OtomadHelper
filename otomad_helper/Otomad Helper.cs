@@ -26930,7 +26930,7 @@ namespace Otomad.VegasScripts.OtomadHelper.V4 {
 	/// <threadsafety static="true" instance="false" />
 	[DefaultProperty("MainInstruction"), DefaultEvent("ButtonClicked"), Description("Displays a task dialog.")]
 	public partial class TaskDialog : Component, IWin32Window {
-		public static DialogResult ShowWithCommandLinks(string text, string caption = "", string content = "", MessageBoxButtons buttons = MessageBoxButtons.OK, string[] buttonTitles = null, TaskDialogIcon icon = TaskDialogIcon.Custom, MessageBoxDefaultButton defaultButton = MessageBoxDefaultButton.Button1, Icon customIcon = null) {
+		public static DialogResult ShowWithCommandLinks(string text, string caption = "", string content = "", MessageBoxButtons buttons = MessageBoxButtons.OK, string[] buttonTitles = null, TaskDialogIcon icon = TaskDialogIcon.Custom, MessageBoxDefaultButton defaultButton = MessageBoxDefaultButton.Button1, Icon customIcon = null, Action<TaskDialog> Customize = null) {
 			TaskDialog taskDialog = new TaskDialog {
 				WindowTitle = caption,
 				MainInstruction = text,
@@ -26956,6 +26956,7 @@ namespace Otomad.VegasScripts.OtomadHelper.V4 {
 				};
 				taskDialog.Buttons.Add(button);
 			}
+			if (Customize != null) Customize(taskDialog);
 			TaskDialogButton resultButton = taskDialog.ShowDialog();
 			return resultButton == null ? DialogResult.Cancel : resultButton.DialogResult;
 		}
@@ -34286,6 +34287,7 @@ namespace Otomad.VegasScripts.OtomadHelper.V4 {
 			this.LuckyDipBarOrBeatPeriodLbl.TabIndex = 14;
 			this.LuckyDipBarOrBeatPeriodLbl.Text = "周期";
 			this.LuckyDipBarOrBeatPeriodLbl.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
+			this.LuckyDipBarOrBeatPeriodLbl.UseMnemonic = false;
 			//
 			// LuckyDipBarOrBeatPeriodBox
 			//
@@ -34329,6 +34331,7 @@ namespace Otomad.VegasScripts.OtomadHelper.V4 {
 			this.LuckyDipBarOrBeatPreparationLbl.TabIndex = 14;
 			this.LuckyDipBarOrBeatPreparationLbl.Text = "预备";
 			this.LuckyDipBarOrBeatPreparationLbl.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
+			this.LuckyDipBarOrBeatPreparationLbl.UseMnemonic = false;
 			//
 			// LuckyDipBarOrBeatPreparationBox
 			//
@@ -34410,6 +34413,7 @@ namespace Otomad.VegasScripts.OtomadHelper.V4 {
 			this.MatchCutRepeatLbl.TabIndex = 14;
 			this.MatchCutRepeatLbl.Text = "每段重复次数";
 			this.MatchCutRepeatLbl.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
+			this.MatchCutRepeatLbl.UseMnemonic = false;
 			//
 			// MatchCutRepeatBox
 			//
@@ -34463,6 +34467,7 @@ namespace Otomad.VegasScripts.OtomadHelper.V4 {
 			this.MatchCutRepeatRoundLbl.TabIndex = 14;
 			this.MatchCutRepeatRoundLbl.Text = "每轮重复总数";
 			this.MatchCutRepeatRoundLbl.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
+			this.MatchCutRepeatRoundLbl.UseMnemonic = false;
 			//
 			// MatchCutRepeatRoundBox
 			//
@@ -34541,6 +34546,7 @@ namespace Otomad.VegasScripts.OtomadHelper.V4 {
 			this.MatchCutSustainCacheCapacityLbl.TabIndex = 14;
 			this.MatchCutSustainCacheCapacityLbl.Text = "音高缓存容量";
 			this.MatchCutSustainCacheCapacityLbl.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
+			this.MatchCutSustainCacheCapacityLbl.UseMnemonic = false;
 			//
 			// MatchCutSustainCacheCapacityBox
 			//
@@ -34656,6 +34662,7 @@ namespace Otomad.VegasScripts.OtomadHelper.V4 {
 			this.ShupelunkerUnallocatedLbl.TabIndex = 13;
 			this.ShupelunkerUnallocatedLbl.Text = "未分配区域填充";
 			this.ShupelunkerUnallocatedLbl.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
+			this.ShupelunkerUnallocatedLbl.UseMnemonic = false;
 			//
 			// ShupelunkerUnallocatedOctavesCheck
 			//
@@ -34730,6 +34737,7 @@ namespace Otomad.VegasScripts.OtomadHelper.V4 {
 			this.ShupelunkerOffsetLbl.TabIndex = 19;
 			this.ShupelunkerOffsetLbl.Text = "偏移";
 			this.ShupelunkerOffsetLbl.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
+			this.ShupelunkerOffsetLbl.UseMnemonic = false;
 			//
 			// ShupelunkerOffsetCombo
 			//
@@ -34772,6 +34780,7 @@ namespace Otomad.VegasScripts.OtomadHelper.V4 {
 			this.ShupelunkerOffsetUnitLbl.TabIndex = 18;
 			this.ShupelunkerOffsetUnitLbl.Text = "半音";
 			this.ShupelunkerOffsetUnitLbl.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
+			this.ShupelunkerOffsetUnitLbl.UseMnemonic = false;
 			//
 			// ShupelunkerExclusiveTrackCheck
 			//
@@ -34926,6 +34935,7 @@ namespace Otomad.VegasScripts.OtomadHelper.V4 {
 			this.MultiSourceOffInfoLbl.Size = new System.Drawing.Size(518, 67);
 			this.MultiSourceOffInfoLbl.TabIndex = 3;
 			this.MultiSourceOffInfoLbl.Text = "当前是经典单素材模式。\r\n你可以通过切换选项卡以尝试其它多素材模式。";
+			this.MultiSourceOffInfoLbl.UseMnemonic = false;
 			//
 			// MysteryBoxTab
 			//
@@ -35007,6 +35017,7 @@ namespace Otomad.VegasScripts.OtomadHelper.V4 {
 			this.LuckyDipLotionBathIntervalLbl.TabIndex = 14;
 			this.LuckyDipLotionBathIntervalLbl.Text = "间隔";
 			this.LuckyDipLotionBathIntervalLbl.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
+			this.LuckyDipLotionBathIntervalLbl.UseMnemonic = false;
 			//
 			// LuckyDipLotionBathIntervalBox
 			//
@@ -35069,6 +35080,7 @@ namespace Otomad.VegasScripts.OtomadHelper.V4 {
 			this.MatchCutOrderLbl.TabIndex = 13;
 			this.MatchCutOrderLbl.Text = "次序";
 			this.MatchCutOrderLbl.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
+			this.MatchCutOrderLbl.UseMnemonic = false;
 			//
 			// MatchCutOrderSequentialRadio
 			//
@@ -35134,6 +35146,7 @@ namespace Otomad.VegasScripts.OtomadHelper.V4 {
 			this.AffixAsPitchLbl.TabIndex = 13;
 			this.AffixAsPitchLbl.Text = "词缀表示音高";
 			this.AffixAsPitchLbl.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
+			this.AffixAsPitchLbl.UseMnemonic = false;
 			//
 			// AffixAsPitchOffRadio
 			//
@@ -35306,6 +35319,7 @@ namespace Otomad.VegasScripts.OtomadHelper.V4 {
 			this.AudioBusTrackLbl.TabIndex = 20;
 			this.AudioBusTrackLbl.Text = "音频总线轨道";
 			this.AudioBusTrackLbl.TextAlign = System.Drawing.ContentAlignment.BottomLeft;
+			this.AudioBusTrackLbl.UseMnemonic = false;
 			//
 			// flowLayoutPanel16
 			//
@@ -35422,6 +35436,7 @@ namespace Otomad.VegasScripts.OtomadHelper.V4 {
 			this.MoveCursorAfterCompletionLbl.TabIndex = 17;
 			this.MoveCursorAfterCompletionLbl.Text = "生成完成后将光标移动到";
 			this.MoveCursorAfterCompletionLbl.TextAlign = System.Drawing.ContentAlignment.BottomLeft;
+			this.MoveCursorAfterCompletionLbl.UseMnemonic = false;
 			//
 			// flowLayoutPanel12
 			//
@@ -35487,6 +35502,7 @@ namespace Otomad.VegasScripts.OtomadHelper.V4 {
 			this.TrackGroupLbl.TabIndex = 12;
 			this.TrackGroupLbl.Text = "轨道组";
 			this.TrackGroupLbl.TextAlign = System.Drawing.ContentAlignment.BottomLeft;
+			this.TrackGroupLbl.UseMnemonic = false;
 			//
 			// ChooseSourceLbl
 			//
@@ -35498,6 +35514,7 @@ namespace Otomad.VegasScripts.OtomadHelper.V4 {
 			this.ChooseSourceLbl.TabIndex = 0;
 			this.ChooseSourceLbl.Text = "选择素材来源";
 			this.ChooseSourceLbl.TextAlign = System.Drawing.ContentAlignment.BottomLeft;
+			this.ChooseSourceLbl.UseMnemonic = false;
 			//
 			// tableLayoutPanel4
 			//
@@ -35567,6 +35584,7 @@ namespace Otomad.VegasScripts.OtomadHelper.V4 {
 			this.SourceStartTimeLbl.TabIndex = 0;
 			this.SourceStartTimeLbl.Text = "入点秒数";
 			this.SourceStartTimeLbl.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
+			this.SourceStartTimeLbl.UseMnemonic = false;
 			//
 			// SourceStartTimeText
 			//
@@ -35588,6 +35606,7 @@ namespace Otomad.VegasScripts.OtomadHelper.V4 {
 			this.SourceEndTimeLbl.TabIndex = 2;
 			this.SourceEndTimeLbl.Text = "出点秒数";
 			this.SourceEndTimeLbl.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
+			this.SourceEndTimeLbl.UseMnemonic = false;
 			//
 			// SourceEndTimeText
 			//
@@ -35609,6 +35628,7 @@ namespace Otomad.VegasScripts.OtomadHelper.V4 {
 			this.GenerateAtLbl.TabIndex = 8;
 			this.GenerateAtLbl.Text = "设定生成开始位置";
 			this.GenerateAtLbl.TextAlign = System.Drawing.ContentAlignment.BottomLeft;
+			this.GenerateAtLbl.UseMnemonic = false;
 			//
 			// flowLayoutPanel9
 			//
@@ -35753,6 +35773,7 @@ namespace Otomad.VegasScripts.OtomadHelper.V4 {
 			this.WarningInfoLabel.Padding = new System.Windows.Forms.Padding(8);
 			this.WarningInfoLabel.Size = new System.Drawing.Size(16, 56);
 			this.WarningInfoLabel.TabIndex = 3;
+			this.WarningInfoLabel.UseMnemonic = false;
 			//
 			// ScoreTab
 			//
@@ -35763,7 +35784,7 @@ namespace Otomad.VegasScripts.OtomadHelper.V4 {
 			this.ScoreTab.Location = new System.Drawing.Point(8, 46);
 			this.ScoreTab.Name = "ScoreTab";
 			this.ScoreTab.Padding = new System.Windows.Forms.Padding(8);
-			this.ScoreTab.Size = new System.Drawing.Size(1126, 1162);
+			this.ScoreTab.Size = new System.Drawing.Size(1126, 1160);
 			this.ScoreTab.TabIndex = 8;
 			this.ScoreTab.Text = "乐曲";
 			this.ScoreTab.UseVisualStyleBackColor = true;
@@ -35791,7 +35812,7 @@ namespace Otomad.VegasScripts.OtomadHelper.V4 {
 			this.MidiTrackListView.MultiSelect = false;
 			this.MidiTrackListView.Name = "MidiTrackListView";
 			this.MidiTrackListView.ShowItemToolTips = true;
-			this.MidiTrackListView.Size = new System.Drawing.Size(1110, 394);
+			this.MidiTrackListView.Size = new System.Drawing.Size(1110, 392);
 			this.MidiTrackListView.TabIndex = 23;
 			this.MidiTrackListView.UseCompatibleStateImageBehavior = false;
 			this.MidiTrackListView.View = System.Windows.Forms.View.Details;
@@ -35940,6 +35961,7 @@ namespace Otomad.VegasScripts.OtomadHelper.V4 {
 			this.MidiTrackSelectInfo.TabIndex = 19;
 			this.MidiTrackSelectInfo.Text = "已选中 1 条音轨";
 			this.MidiTrackSelectInfo.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
+			this.MidiTrackSelectInfo.UseMnemonic = false;
 			//
 			// MidiTrackInvertSelectionButton
 			//
@@ -35974,7 +35996,7 @@ namespace Otomad.VegasScripts.OtomadHelper.V4 {
 			this.MidiAutoLayoutTracksGroup.Controls.Add(this.tableLayoutPanel22);
 			this.MidiAutoLayoutTracksGroup.Dock = System.Windows.Forms.DockStyle.Bottom;
 			this.MidiAutoLayoutTracksGroup.Enabled = false;
-			this.MidiAutoLayoutTracksGroup.Location = new System.Drawing.Point(8, 1016);
+			this.MidiAutoLayoutTracksGroup.Location = new System.Drawing.Point(8, 1014);
 			this.MidiAutoLayoutTracksGroup.Name = "MidiAutoLayoutTracksGroup";
 			this.MidiAutoLayoutTracksGroup.Size = new System.Drawing.Size(1110, 138);
 			this.MidiAutoLayoutTracksGroup.TabIndex = 20;
@@ -36079,6 +36101,7 @@ namespace Otomad.VegasScripts.OtomadHelper.V4 {
 			this.MidiAutoLayoutTracksInfo.Size = new System.Drawing.Size(1082, 32);
 			this.MidiAutoLayoutTracksInfo.TabIndex = 0;
 			this.MidiAutoLayoutTracksInfo.Text = "仅在生成视频且不启用五线谱可视化效果时有效。";
+			this.MidiAutoLayoutTracksInfo.UseMnemonic = false;
 			//
 			// MidiConfigGroup
 			//
@@ -36172,6 +36195,7 @@ namespace Otomad.VegasScripts.OtomadHelper.V4 {
 			this.MidiEncodingLbl.TabIndex = 4;
 			this.MidiEncodingLbl.Text = "编码　　";
 			this.MidiEncodingLbl.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
+			this.MidiEncodingLbl.UseMnemonic = false;
 			//
 			// tableLayoutPanel5
 			//
@@ -36218,6 +36242,7 @@ namespace Otomad.VegasScripts.OtomadHelper.V4 {
 			this.InsertMarkerLbl.TabIndex = 4;
 			this.InsertMarkerLbl.Text = "插入标记";
 			this.InsertMarkerLbl.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
+			this.InsertMarkerLbl.UseMnemonic = false;
 			//
 			// InsertMidiMarkerCheck
 			//
@@ -36253,6 +36278,7 @@ namespace Otomad.VegasScripts.OtomadHelper.V4 {
 			this.RestrictLengthLbl.TabIndex = 14;
 			this.RestrictLengthLbl.Text = "限制音符长度";
 			this.RestrictLengthLbl.TextAlign = System.Drawing.ContentAlignment.BottomLeft;
+			this.RestrictLengthLbl.UseMnemonic = false;
 			//
 			// ChooseMidiLbl
 			//
@@ -36264,6 +36290,7 @@ namespace Otomad.VegasScripts.OtomadHelper.V4 {
 			this.ChooseMidiLbl.TabIndex = 0;
 			this.ChooseMidiLbl.Text = "选择 MIDI 文件";
 			this.ChooseMidiLbl.TextAlign = System.Drawing.ContentAlignment.BottomLeft;
+			this.ChooseMidiLbl.UseMnemonic = false;
 			//
 			// tableLayoutPanel6
 			//
@@ -36330,6 +36357,7 @@ namespace Otomad.VegasScripts.OtomadHelper.V4 {
 			this.MidiStartSecondLbl.TabIndex = 0;
 			this.MidiStartSecondLbl.Text = "起始秒数";
 			this.MidiStartSecondLbl.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
+			this.MidiStartSecondLbl.UseMnemonic = false;
 			//
 			// MidiStartSecondBox
 			//
@@ -36353,6 +36381,7 @@ namespace Otomad.VegasScripts.OtomadHelper.V4 {
 			this.MidiEndSecondLbl.TabIndex = 2;
 			this.MidiEndSecondLbl.Text = "终止秒数";
 			this.MidiEndSecondLbl.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
+			this.MidiEndSecondLbl.UseMnemonic = false;
 			//
 			// MidiEndSecondBox
 			//
@@ -36396,6 +36425,7 @@ namespace Otomad.VegasScripts.OtomadHelper.V4 {
 			this.MidiAutoChangeProjectPropertiesLbl.TabIndex = 4;
 			this.MidiAutoChangeProjectPropertiesLbl.Text = "自动更改项目标尺属性";
 			this.MidiAutoChangeProjectPropertiesLbl.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
+			this.MidiAutoChangeProjectPropertiesLbl.UseMnemonic = false;
 			//
 			// MidiAutoChangeProjectBpmCheck
 			//
@@ -36443,6 +36473,7 @@ namespace Otomad.VegasScripts.OtomadHelper.V4 {
 			this.MidiBpmLbl.TabIndex = 10;
 			this.MidiBpmLbl.Text = "设定 BPM 速度为";
 			this.MidiBpmLbl.TextAlign = System.Drawing.ContentAlignment.BottomLeft;
+			this.MidiBpmLbl.UseMnemonic = false;
 			//
 			// MidiBpmFlowPanel
 			//
@@ -36613,6 +36644,7 @@ namespace Otomad.VegasScripts.OtomadHelper.V4 {
 			this.MidiBeatLbl.TabIndex = 3;
 			this.MidiBeatLbl.Text = "拍号　　";
 			this.MidiBeatLbl.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
+			this.MidiBeatLbl.UseMnemonic = false;
 			//
 			// MidiBeatTxt
 			//
@@ -36624,6 +36656,7 @@ namespace Otomad.VegasScripts.OtomadHelper.V4 {
 			this.MidiBeatTxt.TabIndex = 5;
 			this.MidiBeatTxt.Text = "无";
 			this.MidiBeatTxt.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
+			this.MidiBeatTxt.UseMnemonic = false;
 			//
 			// RestrictLengthFlow
 			//
@@ -36704,7 +36737,7 @@ namespace Otomad.VegasScripts.OtomadHelper.V4 {
 			this.AudioTab.Location = new System.Drawing.Point(8, 46);
 			this.AudioTab.Name = "AudioTab";
 			this.AudioTab.Padding = new System.Windows.Forms.Padding(8);
-			this.AudioTab.Size = new System.Drawing.Size(1126, 1162);
+			this.AudioTab.Size = new System.Drawing.Size(1126, 1160);
 			this.AudioTab.TabIndex = 1;
 			this.AudioTab.Text = "音频";
 			this.AudioTab.UseVisualStyleBackColor = true;
@@ -36808,6 +36841,7 @@ namespace Otomad.VegasScripts.OtomadHelper.V4 {
 			this.AudioPluckOffsetLbl.TabIndex = 9;
 			this.AudioPluckOffsetLbl.Text = "重叠偏移";
 			this.AudioPluckOffsetLbl.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
+			this.AudioPluckOffsetLbl.UseMnemonic = false;
 			//
 			// AudioPluckPresetsBtn
 			//
@@ -36838,6 +36872,7 @@ namespace Otomad.VegasScripts.OtomadHelper.V4 {
 			this.AudioPluckSpliceLbl.TabIndex = 0;
 			this.AudioPluckSpliceLbl.Text = "分割位置";
 			this.AudioPluckSpliceLbl.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
+			this.AudioPluckSpliceLbl.UseMnemonic = false;
 			//
 			// AudioPluckSpliceBox
 			//
@@ -36882,6 +36917,7 @@ namespace Otomad.VegasScripts.OtomadHelper.V4 {
 			this.AudioPluckDuckLbl.TabIndex = 1;
 			this.AudioPluckDuckLbl.Text = "音量闪避";
 			this.AudioPluckDuckLbl.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
+			this.AudioPluckDuckLbl.UseMnemonic = false;
 			//
 			// AudioPluckDuckBox
 			//
@@ -36978,6 +37014,7 @@ namespace Otomad.VegasScripts.OtomadHelper.V4 {
 			this.AudioFadeInLbl.TabIndex = 0;
 			this.AudioFadeInLbl.Text = "渐入　　";
 			this.AudioFadeInLbl.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
+			this.AudioFadeInLbl.UseMnemonic = false;
 			//
 			// AudioFadeInBox
 			//
@@ -37039,6 +37076,7 @@ namespace Otomad.VegasScripts.OtomadHelper.V4 {
 			this.AudioFadeOutLbl.TabIndex = 1;
 			this.AudioFadeOutLbl.Text = "渐出　　";
 			this.AudioFadeOutLbl.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
+			this.AudioFadeOutLbl.UseMnemonic = false;
 			//
 			// AudioFadeOutBox
 			//
@@ -37212,6 +37250,7 @@ namespace Otomad.VegasScripts.OtomadHelper.V4 {
 			this.AudioDrumKitsChannelLbl.TabIndex = 19;
 			this.AudioDrumKitsChannelLbl.Text = "鼓组通道";
 			this.AudioDrumKitsChannelLbl.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
+			this.AudioDrumKitsChannelLbl.UseMnemonic = false;
 			//
 			// flowLayoutPanel7
 			//
@@ -37276,6 +37315,7 @@ namespace Otomad.VegasScripts.OtomadHelper.V4 {
 			this.AudioDrumKitsEnhanceSelectOnlyRadio.TabIndex = 7;
 			this.AudioDrumKitsEnhanceSelectOnlyRadio.TabStop = true;
 			this.AudioDrumKitsEnhanceSelectOnlyRadio.Text = "仅强化选择和鞑靼战法下发声";
+			this.AudioDrumKitsEnhanceSelectOnlyRadio.UseMnemonic = false;
 			this.AudioDrumKitsEnhanceSelectOnlyRadio.UseVisualStyleBackColor = true;
 			//
 			// AudioStretchMethodCombo
@@ -37305,6 +37345,7 @@ namespace Otomad.VegasScripts.OtomadHelper.V4 {
 			this.AudioStretchMethodLbl.TabIndex = 15;
 			this.AudioStretchMethodLbl.Text = "拉伸方法";
 			this.AudioStretchMethodLbl.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
+			this.AudioStretchMethodLbl.UseMnemonic = false;
 			//
 			// AudioAltMethodCombo
 			//
@@ -37333,6 +37374,7 @@ namespace Otomad.VegasScripts.OtomadHelper.V4 {
 			this.AudioAltMethodLbl.TabIndex = 11;
 			this.AudioAltMethodLbl.Text = "超出音域";
 			this.AudioAltMethodLbl.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
+			this.AudioAltMethodLbl.UseMnemonic = false;
 			//
 			// AudioTuneMethodLbl
 			//
@@ -37345,6 +37387,7 @@ namespace Otomad.VegasScripts.OtomadHelper.V4 {
 			this.AudioTuneMethodLbl.TabIndex = 0;
 			this.AudioTuneMethodLbl.Text = "调音方法";
 			this.AudioTuneMethodLbl.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
+			this.AudioTuneMethodLbl.UseMnemonic = false;
 			//
 			// AudioStretchAttrLbl
 			//
@@ -37357,6 +37400,7 @@ namespace Otomad.VegasScripts.OtomadHelper.V4 {
 			this.AudioStretchAttrLbl.TabIndex = 6;
 			this.AudioStretchAttrLbl.Text = "拉伸属性";
 			this.AudioStretchAttrLbl.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
+			this.AudioStretchAttrLbl.UseMnemonic = false;
 			//
 			// AudioStretchAttrCombo
 			//
@@ -37379,6 +37423,7 @@ namespace Otomad.VegasScripts.OtomadHelper.V4 {
 			this.AudioLockAttrLbl.TabIndex = 8;
 			this.AudioLockAttrLbl.Text = "锁定属性";
 			this.AudioLockAttrLbl.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
+			this.AudioLockAttrLbl.UseMnemonic = false;
 			//
 			// flowLayoutPanel10
 			//
@@ -37441,6 +37486,7 @@ namespace Otomad.VegasScripts.OtomadHelper.V4 {
 			this.AudioBasePitchLbl.TabIndex = 1;
 			this.AudioBasePitchLbl.Text = "原始音高";
 			this.AudioBasePitchLbl.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
+			this.AudioBasePitchLbl.UseMnemonic = false;
 			//
 			// flowLayoutPanel6
 			//
@@ -37517,6 +37563,7 @@ namespace Otomad.VegasScripts.OtomadHelper.V4 {
 			this.AudioBasePitchIntervalLbl.TabIndex = 5;
 			this.AudioBasePitchIntervalLbl.Text = "±0";
 			this.AudioBasePitchIntervalLbl.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
+			this.AudioBasePitchIntervalLbl.UseMnemonic = false;
 			//
 			// AudioAutoBasePitchCheck
 			//
@@ -37557,6 +37604,7 @@ namespace Otomad.VegasScripts.OtomadHelper.V4 {
 			this.AudioOverallShiftLbl.TabIndex = 17;
 			this.AudioOverallShiftLbl.Text = "整体偏移";
 			this.AudioOverallShiftLbl.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
+			this.AudioOverallShiftLbl.UseMnemonic = false;
 			//
 			// AudioOverallShiftCombo
 			//
@@ -37600,6 +37648,7 @@ namespace Otomad.VegasScripts.OtomadHelper.V4 {
 			this.AudioOverallShiftUnitLbl.TabIndex = 18;
 			this.AudioOverallShiftUnitLbl.Text = "半音";
 			this.AudioOverallShiftUnitLbl.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
+			this.AudioOverallShiftUnitLbl.UseMnemonic = false;
 			//
 			// AudioPreviewLbl
 			//
@@ -37612,6 +37661,7 @@ namespace Otomad.VegasScripts.OtomadHelper.V4 {
 			this.AudioPreviewLbl.TabIndex = 9;
 			this.AudioPreviewLbl.Text = "预听";
 			this.AudioPreviewLbl.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
+			this.AudioPreviewLbl.UseMnemonic = false;
 			//
 			// tableLayoutPanel17
 			//
@@ -37653,6 +37703,7 @@ namespace Otomad.VegasScripts.OtomadHelper.V4 {
 			this.AudioPreviewAttrLbl.TabIndex = 10;
 			this.AudioPreviewAttrLbl.Text = "预听属性";
 			this.AudioPreviewAttrLbl.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
+			this.AudioPreviewAttrLbl.UseMnemonic = false;
 			//
 			// AudioPreviewAttrLayoutPanel
 			//
@@ -37781,6 +37832,7 @@ namespace Otomad.VegasScripts.OtomadHelper.V4 {
 			this.AudioGainTildeLbl.TabIndex = 8;
 			this.AudioGainTildeLbl.Text = "~";
 			this.AudioGainTildeLbl.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
+			this.AudioGainTildeLbl.UseMnemonic = false;
 			//
 			// AudioVelocityTildeLbl
 			//
@@ -37793,6 +37845,7 @@ namespace Otomad.VegasScripts.OtomadHelper.V4 {
 			this.AudioVelocityTildeLbl.TabIndex = 7;
 			this.AudioVelocityTildeLbl.Text = "~";
 			this.AudioVelocityTildeLbl.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
+			this.AudioVelocityTildeLbl.UseMnemonic = false;
 			//
 			// AudioGainMoreBox
 			//
@@ -37883,6 +37936,7 @@ namespace Otomad.VegasScripts.OtomadHelper.V4 {
 			this.AudioGainLbl.TabIndex = 2;
 			this.AudioGainLbl.Text = "音量增益";
 			this.AudioGainLbl.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
+			this.AudioGainLbl.UseMnemonic = false;
 			//
 			// AudioVelocityLbl
 			//
@@ -37895,6 +37949,7 @@ namespace Otomad.VegasScripts.OtomadHelper.V4 {
 			this.AudioVelocityLbl.TabIndex = 1;
 			this.AudioVelocityLbl.Text = "音符力度";
 			this.AudioVelocityLbl.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
+			this.AudioVelocityLbl.UseMnemonic = false;
 			//
 			// flowLayoutPanel14
 			//
@@ -37976,6 +38031,7 @@ namespace Otomad.VegasScripts.OtomadHelper.V4 {
 			this.AudioPreferredTrackLbl.TabIndex = 3;
 			this.AudioPreferredTrackLbl.Text = "首选轨道";
 			this.AudioPreferredTrackLbl.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
+			this.AudioPreferredTrackLbl.UseMnemonic = false;
 			//
 			// AudioPreferredTrackCombo
 			//
@@ -38013,6 +38069,7 @@ namespace Otomad.VegasScripts.OtomadHelper.V4 {
 			this.AudioScratchLbl.TabIndex = 2;
 			this.AudioScratchLbl.Text = "拉伸音频";
 			this.AudioScratchLbl.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
+			this.AudioScratchLbl.UseMnemonic = false;
 			//
 			// AudioScratchCombo
 			//
@@ -38040,6 +38097,7 @@ namespace Otomad.VegasScripts.OtomadHelper.V4 {
 			this.AudioLegatoLbl.TabIndex = 0;
 			this.AudioLegatoLbl.Text = "填补间隙";
 			this.AudioLegatoLbl.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
+			this.AudioLegatoLbl.UseMnemonic = false;
 			//
 			// AudioLegatoCombo
 			//
@@ -38225,7 +38283,7 @@ namespace Otomad.VegasScripts.OtomadHelper.V4 {
 			this.VideoTab.Location = new System.Drawing.Point(8, 46);
 			this.VideoTab.Name = "VideoTab";
 			this.VideoTab.Padding = new System.Windows.Forms.Padding(8);
-			this.VideoTab.Size = new System.Drawing.Size(1126, 1162);
+			this.VideoTab.Size = new System.Drawing.Size(1126, 1160);
 			this.VideoTab.TabIndex = 2;
 			this.VideoTab.Text = "画面";
 			this.VideoTab.UseVisualStyleBackColor = true;
@@ -38338,6 +38396,7 @@ namespace Otomad.VegasScripts.OtomadHelper.V4 {
 			this.VideoTransitionDurationLbl.TabIndex = 9;
 			this.VideoTransitionDurationLbl.Text = "时长　　";
 			this.VideoTransitionDurationLbl.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
+			this.VideoTransitionDurationLbl.UseMnemonic = false;
 			//
 			// VideoTransitionAlignLbl
 			//
@@ -38350,6 +38409,7 @@ namespace Otomad.VegasScripts.OtomadHelper.V4 {
 			this.VideoTransitionAlignLbl.TabIndex = 1;
 			this.VideoTransitionAlignLbl.Text = "对齐　　";
 			this.VideoTransitionAlignLbl.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
+			this.VideoTransitionAlignLbl.UseMnemonic = false;
 			//
 			// VideoTransitionAlignBox
 			//
@@ -38567,6 +38627,7 @@ namespace Otomad.VegasScripts.OtomadHelper.V4 {
 			this.RestrictKeyframesLengthLbl.TabIndex = 45;
 			this.RestrictKeyframesLengthLbl.Text = "限制关键帧长度";
 			this.RestrictKeyframesLengthLbl.TextAlign = System.Drawing.ContentAlignment.BottomLeft;
+			this.RestrictKeyframesLengthLbl.UseMnemonic = false;
 			//
 			// VideoFadeInTimeTxt
 			//
@@ -38936,6 +38997,7 @@ namespace Otomad.VegasScripts.OtomadHelper.V4 {
 			this.VideoStartThresholdLbl.TabIndex = 32;
 			this.VideoStartThresholdLbl.Text = "起始阈值";
 			this.VideoStartThresholdLbl.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
+			this.VideoStartThresholdLbl.UseMnemonic = false;
 			//
 			// VideoEndThresholdLbl
 			//
@@ -38947,6 +39009,7 @@ namespace Otomad.VegasScripts.OtomadHelper.V4 {
 			this.VideoEndThresholdLbl.TabIndex = 31;
 			this.VideoEndThresholdLbl.Text = "终止阈值";
 			this.VideoEndThresholdLbl.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
+			this.VideoEndThresholdLbl.UseMnemonic = false;
 			//
 			// VideoEndSaturationLbl
 			//
@@ -38958,6 +39021,7 @@ namespace Otomad.VegasScripts.OtomadHelper.V4 {
 			this.VideoEndSaturationLbl.TabIndex = 30;
 			this.VideoEndSaturationLbl.Text = "终止饱和";
 			this.VideoEndSaturationLbl.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
+			this.VideoEndSaturationLbl.UseMnemonic = false;
 			//
 			// VideoEndContrastLbl
 			//
@@ -38969,6 +39033,7 @@ namespace Otomad.VegasScripts.OtomadHelper.V4 {
 			this.VideoEndContrastLbl.TabIndex = 29;
 			this.VideoEndContrastLbl.Text = "终止对比";
 			this.VideoEndContrastLbl.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
+			this.VideoEndContrastLbl.UseMnemonic = false;
 			//
 			// VideoStartContrastLbl
 			//
@@ -38980,6 +39045,7 @@ namespace Otomad.VegasScripts.OtomadHelper.V4 {
 			this.VideoStartContrastLbl.TabIndex = 28;
 			this.VideoStartContrastLbl.Text = "起始对比";
 			this.VideoStartContrastLbl.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
+			this.VideoStartContrastLbl.UseMnemonic = false;
 			//
 			// VideoStartHueLbl
 			//
@@ -38991,6 +39057,7 @@ namespace Otomad.VegasScripts.OtomadHelper.V4 {
 			this.VideoStartHueLbl.TabIndex = 27;
 			this.VideoStartHueLbl.Text = "起始色相";
 			this.VideoStartHueLbl.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
+			this.VideoStartHueLbl.UseMnemonic = false;
 			//
 			// VideoStartSaturationLbl
 			//
@@ -39002,6 +39069,7 @@ namespace Otomad.VegasScripts.OtomadHelper.V4 {
 			this.VideoStartSaturationLbl.TabIndex = 26;
 			this.VideoStartSaturationLbl.Text = "起始饱和";
 			this.VideoStartSaturationLbl.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
+			this.VideoStartSaturationLbl.UseMnemonic = false;
 			//
 			// VideoEndHueLbl
 			//
@@ -39013,6 +39081,7 @@ namespace Otomad.VegasScripts.OtomadHelper.V4 {
 			this.VideoEndHueLbl.TabIndex = 25;
 			this.VideoEndHueLbl.Text = "终止色相";
 			this.VideoEndHueLbl.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
+			this.VideoEndHueLbl.UseMnemonic = false;
 			//
 			// VideoFadeInLbl
 			//
@@ -39025,6 +39094,7 @@ namespace Otomad.VegasScripts.OtomadHelper.V4 {
 			this.VideoFadeInLbl.TabIndex = 0;
 			this.VideoFadeInLbl.Text = "渐入　　";
 			this.VideoFadeInLbl.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
+			this.VideoFadeInLbl.UseMnemonic = false;
 			//
 			// VideoFadeInBox
 			//
@@ -39087,6 +39157,7 @@ namespace Otomad.VegasScripts.OtomadHelper.V4 {
 			this.VideoFadeOutLbl.TabIndex = 1;
 			this.VideoFadeOutLbl.Text = "渐出　　";
 			this.VideoFadeOutLbl.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
+			this.VideoFadeOutLbl.UseMnemonic = false;
 			//
 			// VideoFadeOutBox
 			//
@@ -39149,6 +39220,7 @@ namespace Otomad.VegasScripts.OtomadHelper.V4 {
 			this.VideoGlowLbl.TabIndex = 23;
 			this.VideoGlowLbl.Text = "发光";
 			this.VideoGlowLbl.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
+			this.VideoGlowLbl.UseMnemonic = false;
 			//
 			// VideoGlowBox
 			//
@@ -39210,6 +39282,7 @@ namespace Otomad.VegasScripts.OtomadHelper.V4 {
 			this.VideoGlowBrightLbl.TabIndex = 24;
 			this.VideoGlowBrightLbl.Text = "发光亮度";
 			this.VideoGlowBrightLbl.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
+			this.VideoGlowBrightLbl.UseMnemonic = false;
 			//
 			// VideoGlowBrightBox
 			//
@@ -39255,6 +39328,7 @@ namespace Otomad.VegasScripts.OtomadHelper.V4 {
 			this.VideoStartSizeLbl.TabIndex = 6;
 			this.VideoStartSizeLbl.Text = "起始尺寸";
 			this.VideoStartSizeLbl.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
+			this.VideoStartSizeLbl.UseMnemonic = false;
 			//
 			// VideoStartSizeBox
 			//
@@ -39316,6 +39390,7 @@ namespace Otomad.VegasScripts.OtomadHelper.V4 {
 			this.VideoEndSizeLbl.TabIndex = 7;
 			this.VideoEndSizeLbl.Text = "终止尺寸";
 			this.VideoEndSizeLbl.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
+			this.VideoEndSizeLbl.UseMnemonic = false;
 			//
 			// VideoEndSizeBox
 			//
@@ -39361,6 +39436,7 @@ namespace Otomad.VegasScripts.OtomadHelper.V4 {
 			this.VideoStartRotationLbl.TabIndex = 8;
 			this.VideoStartRotationLbl.Text = "起始旋转";
 			this.VideoStartRotationLbl.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
+			this.VideoStartRotationLbl.UseMnemonic = false;
 			//
 			// VideoStartRotationBox
 			//
@@ -39405,6 +39481,7 @@ namespace Otomad.VegasScripts.OtomadHelper.V4 {
 			this.VideoEndRotationLbl.TabIndex = 9;
 			this.VideoEndRotationLbl.Text = "终止旋转";
 			this.VideoEndRotationLbl.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
+			this.VideoEndRotationLbl.UseMnemonic = false;
 			//
 			// VideoEndRotationBox
 			//
@@ -39450,6 +39527,7 @@ namespace Otomad.VegasScripts.OtomadHelper.V4 {
 			this.VideoStartHorizontalTransLbl.TabIndex = 12;
 			this.VideoStartHorizontalTransLbl.Text = "起始平移";
 			this.VideoStartHorizontalTransLbl.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
+			this.VideoStartHorizontalTransLbl.UseMnemonic = false;
 			//
 			// VideoStartHorizontalTransBox
 			//
@@ -39494,6 +39572,7 @@ namespace Otomad.VegasScripts.OtomadHelper.V4 {
 			this.VideoEndHorizontalTransLbl.TabIndex = 10;
 			this.VideoEndHorizontalTransLbl.Text = "终止平移";
 			this.VideoEndHorizontalTransLbl.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
+			this.VideoEndHorizontalTransLbl.UseMnemonic = false;
 			//
 			// VideoEndHorizontalTransBox
 			//
@@ -39539,6 +39618,7 @@ namespace Otomad.VegasScripts.OtomadHelper.V4 {
 			this.VideoStartVerticalTransLbl.TabIndex = 11;
 			this.VideoStartVerticalTransLbl.Text = "起始直移";
 			this.VideoStartVerticalTransLbl.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
+			this.VideoStartVerticalTransLbl.UseMnemonic = false;
 			//
 			// VideoStartVerticalTransBox
 			//
@@ -39583,6 +39663,7 @@ namespace Otomad.VegasScripts.OtomadHelper.V4 {
 			this.VideoEndVerticalTransLbl.TabIndex = 13;
 			this.VideoEndVerticalTransLbl.Text = "终止直移";
 			this.VideoEndVerticalTransLbl.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
+			this.VideoEndVerticalTransLbl.UseMnemonic = false;
 			//
 			// VideoEndVerticalTransBox
 			//
@@ -39729,6 +39810,7 @@ namespace Otomad.VegasScripts.OtomadHelper.V4 {
 			this.VideoEffectLbl.TabIndex = 0;
 			this.VideoEffectLbl.Text = "视觉效果";
 			this.VideoEffectLbl.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
+			this.VideoEffectLbl.UseMnemonic = false;
 			//
 			// VideoEffectInitialValueLbl
 			//
@@ -39741,6 +39823,7 @@ namespace Otomad.VegasScripts.OtomadHelper.V4 {
 			this.VideoEffectInitialValueLbl.TabIndex = 1;
 			this.VideoEffectInitialValueLbl.Text = "初始值";
 			this.VideoEffectInitialValueLbl.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
+			this.VideoEffectInitialValueLbl.UseMnemonic = false;
 			//
 			// VideoEffectCombo
 			//
@@ -39924,6 +40007,7 @@ namespace Otomad.VegasScripts.OtomadHelper.V4 {
 			this.VideoGainTildeLbl.TabIndex = 8;
 			this.VideoGainTildeLbl.Text = "~";
 			this.VideoGainTildeLbl.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
+			this.VideoGainTildeLbl.UseMnemonic = false;
 			//
 			// VideoVelocityTildeLbl
 			//
@@ -39936,6 +40020,7 @@ namespace Otomad.VegasScripts.OtomadHelper.V4 {
 			this.VideoVelocityTildeLbl.TabIndex = 7;
 			this.VideoVelocityTildeLbl.Text = "~";
 			this.VideoVelocityTildeLbl.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
+			this.VideoVelocityTildeLbl.UseMnemonic = false;
 			//
 			// VideoGainMoreBox
 			//
@@ -40026,6 +40111,7 @@ namespace Otomad.VegasScripts.OtomadHelper.V4 {
 			this.VideoGainLbl.TabIndex = 2;
 			this.VideoGainLbl.Text = "不透明度";
 			this.VideoGainLbl.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
+			this.VideoGainLbl.UseMnemonic = false;
 			//
 			// VideoVelocityLbl
 			//
@@ -40038,6 +40124,7 @@ namespace Otomad.VegasScripts.OtomadHelper.V4 {
 			this.VideoVelocityLbl.TabIndex = 1;
 			this.VideoVelocityLbl.Text = "音符力度";
 			this.VideoVelocityLbl.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
+			this.VideoVelocityLbl.UseMnemonic = false;
 			//
 			// VideoPreferredTrackPanel
 			//
@@ -40067,6 +40154,7 @@ namespace Otomad.VegasScripts.OtomadHelper.V4 {
 			this.VideoPreferredTrackLbl.TabIndex = 3;
 			this.VideoPreferredTrackLbl.Text = "首选轨道";
 			this.VideoPreferredTrackLbl.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
+			this.VideoPreferredTrackLbl.UseMnemonic = false;
 			//
 			// VideoPreferredTrackCombo
 			//
@@ -40106,6 +40194,7 @@ namespace Otomad.VegasScripts.OtomadHelper.V4 {
 			this.VideoScratchLbl.TabIndex = 4;
 			this.VideoScratchLbl.Text = "拉伸视频";
 			this.VideoScratchLbl.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
+			this.VideoScratchLbl.UseMnemonic = false;
 			//
 			// VideoScratchCombo
 			//
@@ -40133,6 +40222,7 @@ namespace Otomad.VegasScripts.OtomadHelper.V4 {
 			this.VideoLegatoLbl.TabIndex = 0;
 			this.VideoLegatoLbl.Text = "填补间隙";
 			this.VideoLegatoLbl.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
+			this.VideoLegatoLbl.UseMnemonic = false;
 			//
 			// VideoLegatoCombo
 			//
@@ -40160,6 +40250,7 @@ namespace Otomad.VegasScripts.OtomadHelper.V4 {
 			this.VideoFreezeLastFrameLbl.TabIndex = 5;
 			this.VideoFreezeLastFrameLbl.Text = "截断画面";
 			this.VideoFreezeLastFrameLbl.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
+			this.VideoFreezeLastFrameLbl.UseMnemonic = false;
 			//
 			// VideoFreezeLastFrameBtn
 			//
@@ -40332,7 +40423,7 @@ namespace Otomad.VegasScripts.OtomadHelper.V4 {
 			this.SheetTab.Location = new System.Drawing.Point(8, 46);
 			this.SheetTab.Name = "SheetTab";
 			this.SheetTab.Padding = new System.Windows.Forms.Padding(8);
-			this.SheetTab.Size = new System.Drawing.Size(1126, 1162);
+			this.SheetTab.Size = new System.Drawing.Size(1126, 1160);
 			this.SheetTab.TabIndex = 3;
 			this.SheetTab.Text = "五线谱";
 			this.SheetTab.UseVisualStyleBackColor = true;
@@ -40408,6 +40499,7 @@ namespace Otomad.VegasScripts.OtomadHelper.V4 {
 			this.StaffClefColorLbl.TabIndex = 12;
 			this.StaffClefColorLbl.Text = "谱号颜色";
 			this.StaffClefColorLbl.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
+			this.StaffClefColorLbl.UseMnemonic = false;
 			//
 			// StaffClefScaleBox
 			//
@@ -40451,6 +40543,7 @@ namespace Otomad.VegasScripts.OtomadHelper.V4 {
 			this.StaffClefScaleLbl.TabIndex = 5;
 			this.StaffClefScaleLbl.Text = "谱号缩放";
 			this.StaffClefScaleLbl.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
+			this.StaffClefScaleLbl.UseMnemonic = false;
 			//
 			// StaffLinesParamsGroup
 			//
@@ -40523,6 +40616,7 @@ namespace Otomad.VegasScripts.OtomadHelper.V4 {
 			this.StaffLineColorLbl.TabIndex = 12;
 			this.StaffLineColorLbl.Text = "谱线颜色";
 			this.StaffLineColorLbl.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
+			this.StaffLineColorLbl.UseMnemonic = false;
 			//
 			// StaffLineThicknessBox
 			//
@@ -40561,6 +40655,7 @@ namespace Otomad.VegasScripts.OtomadHelper.V4 {
 			this.StaffLineThicknessLbl.TabIndex = 5;
 			this.StaffLineThicknessLbl.Text = "谱线粗细";
 			this.StaffLineThicknessLbl.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
+			this.StaffLineThicknessLbl.UseMnemonic = false;
 			//
 			// StaffNotesParamsGroup
 			//
@@ -40645,6 +40740,7 @@ namespace Otomad.VegasScripts.OtomadHelper.V4 {
 			this.StaffSurfacePaddingRightLbl.TabIndex = 14;
 			this.StaffSurfacePaddingRightLbl.Text = "谱右边距";
 			this.StaffSurfacePaddingRightLbl.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
+			this.StaffSurfacePaddingRightLbl.UseMnemonic = false;
 			//
 			// StaffClefLbl
 			//
@@ -40657,6 +40753,7 @@ namespace Otomad.VegasScripts.OtomadHelper.V4 {
 			this.StaffClefLbl.TabIndex = 0;
 			this.StaffClefLbl.Text = "谱号";
 			this.StaffClefLbl.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
+			this.StaffClefLbl.UseMnemonic = false;
 			//
 			// StaffClefCombo
 			//
@@ -40683,6 +40780,7 @@ namespace Otomad.VegasScripts.OtomadHelper.V4 {
 			this.StaffLineSpacingLbl.TabIndex = 1;
 			this.StaffLineSpacingLbl.Text = "谱线间距";
 			this.StaffLineSpacingLbl.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
+			this.StaffLineSpacingLbl.UseMnemonic = false;
 			//
 			// StaffLineSpacingBox
 			//
@@ -40747,6 +40845,7 @@ namespace Otomad.VegasScripts.OtomadHelper.V4 {
 			this.StaffSurfacePaddingLeftLbl.TabIndex = 5;
 			this.StaffSurfacePaddingLeftLbl.Text = "谱左边距";
 			this.StaffSurfacePaddingLeftLbl.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
+			this.StaffSurfacePaddingLeftLbl.UseMnemonic = false;
 			//
 			// StaffSurfacePaddingLeftBox
 			//
@@ -40785,6 +40884,7 @@ namespace Otomad.VegasScripts.OtomadHelper.V4 {
 			this.StaffSurfacePositionLbl.TabIndex = 2;
 			this.StaffSurfacePositionLbl.Text = "谱面位置";
 			this.StaffSurfacePositionLbl.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
+			this.StaffSurfacePositionLbl.UseMnemonic = false;
 			//
 			// StaffNotesShiftLbl
 			//
@@ -40797,6 +40897,7 @@ namespace Otomad.VegasScripts.OtomadHelper.V4 {
 			this.StaffNotesShiftLbl.TabIndex = 12;
 			this.StaffNotesShiftLbl.Text = "音符偏移";
 			this.StaffNotesShiftLbl.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
+			this.StaffNotesShiftLbl.UseMnemonic = false;
 			//
 			// StaffNotesShiftBox
 			//
@@ -40890,6 +40991,7 @@ namespace Otomad.VegasScripts.OtomadHelper.V4 {
 			this.SheetConfigInfoLabel.TabIndex = 4;
 			this.SheetConfigInfoLabel.Text = "欲开启五线谱视觉效果，需要先开启“生成视频”选项。\r\n开启本功能会禁用映像节奏视觉效果和视频拉伸选项。";
 			this.SheetConfigInfoLabel.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
+			this.SheetConfigInfoLabel.UseMnemonic = false;
 			//
 			// SonarTab
 			//
@@ -40897,7 +40999,7 @@ namespace Otomad.VegasScripts.OtomadHelper.V4 {
 			this.SonarTab.Location = new System.Drawing.Point(8, 46);
 			this.SonarTab.Name = "SonarTab";
 			this.SonarTab.Padding = new System.Windows.Forms.Padding(8);
-			this.SonarTab.Size = new System.Drawing.Size(1126, 1162);
+			this.SonarTab.Size = new System.Drawing.Size(1126, 1160);
 			this.SonarTab.TabIndex = 6;
 			this.SonarTab.Text = "声呐";
 			this.SonarTab.UseVisualStyleBackColor = true;
@@ -40919,7 +41021,7 @@ namespace Otomad.VegasScripts.OtomadHelper.V4 {
 			this.tableLayoutPanel11.RowStyles.Add(new System.Windows.Forms.RowStyle(System.Windows.Forms.SizeType.Percent, 100F));
 			this.tableLayoutPanel11.RowStyles.Add(new System.Windows.Forms.RowStyle());
 			this.tableLayoutPanel11.RowStyles.Add(new System.Windows.Forms.RowStyle());
-			this.tableLayoutPanel11.Size = new System.Drawing.Size(1110, 1146);
+			this.tableLayoutPanel11.Size = new System.Drawing.Size(1110, 1144);
 			this.tableLayoutPanel11.TabIndex = 0;
 			//
 			// SonarSwitchesFlow
@@ -41022,7 +41124,7 @@ namespace Otomad.VegasScripts.OtomadHelper.V4 {
 			this.SonarList.Location = new System.Drawing.Point(3, 58);
 			this.SonarList.Name = "SonarList";
 			this.SonarList.ShowItemToolTips = true;
-			this.SonarList.Size = new System.Drawing.Size(1104, 487);
+			this.SonarList.Size = new System.Drawing.Size(1104, 485);
 			this.SonarList.TabIndex = 1;
 			this.SonarList.UseCompatibleStateImageBehavior = false;
 			this.SonarList.View = System.Windows.Forms.View.Details;
@@ -41058,7 +41160,7 @@ namespace Otomad.VegasScripts.OtomadHelper.V4 {
 			this.SonarButtonsTable.Controls.Add(this.SonarDeleteBtn, 1, 0);
 			this.SonarButtonsTable.Controls.Add(this.SonarResetBtn, 0, 0);
 			this.SonarButtonsTable.Dock = System.Windows.Forms.DockStyle.Fill;
-			this.SonarButtonsTable.Location = new System.Drawing.Point(3, 551);
+			this.SonarButtonsTable.Location = new System.Drawing.Point(3, 549);
 			this.SonarButtonsTable.Name = "SonarButtonsTable";
 			this.SonarButtonsTable.Padding = new System.Windows.Forms.Padding(0, 3, 0, 3);
 			this.SonarButtonsTable.RowCount = 1;
@@ -41137,7 +41239,7 @@ namespace Otomad.VegasScripts.OtomadHelper.V4 {
 			this.SonarParamsGroup.AutoSize = true;
 			this.SonarParamsGroup.Controls.Add(this.SonarParamsPanel);
 			this.SonarParamsGroup.Dock = System.Windows.Forms.DockStyle.Fill;
-			this.SonarParamsGroup.Location = new System.Drawing.Point(3, 625);
+			this.SonarParamsGroup.Location = new System.Drawing.Point(3, 623);
 			this.SonarParamsGroup.Name = "SonarParamsGroup";
 			this.SonarParamsGroup.Size = new System.Drawing.Size(1104, 518);
 			this.SonarParamsGroup.TabIndex = 3;
@@ -41263,6 +41365,7 @@ namespace Otomad.VegasScripts.OtomadHelper.V4 {
 			this.SonarFadeOutCurveLbl.TabIndex = 48;
 			this.SonarFadeOutCurveLbl.Text = "渐出曲线";
 			this.SonarFadeOutCurveLbl.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
+			this.SonarFadeOutCurveLbl.UseMnemonic = false;
 			//
 			// SonarFadeInCurveCombo
 			//
@@ -41293,6 +41396,7 @@ namespace Otomad.VegasScripts.OtomadHelper.V4 {
 			this.SonarFadeInCurveLbl.TabIndex = 47;
 			this.SonarFadeInCurveLbl.Text = "渐入曲线";
 			this.SonarFadeInCurveLbl.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
+			this.SonarFadeInCurveLbl.UseMnemonic = false;
 			//
 			// SonarFadeOutBox
 			//
@@ -41322,6 +41426,7 @@ namespace Otomad.VegasScripts.OtomadHelper.V4 {
 			this.SonarFadeOutLbl.TabIndex = 25;
 			this.SonarFadeOutLbl.Text = "渐出";
 			this.SonarFadeOutLbl.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
+			this.SonarFadeOutLbl.UseMnemonic = false;
 			//
 			// SonarFadeInBox
 			//
@@ -41351,6 +41456,7 @@ namespace Otomad.VegasScripts.OtomadHelper.V4 {
 			this.SonarFadeInLbl.TabIndex = 23;
 			this.SonarFadeInLbl.Text = "渐入";
 			this.SonarFadeInLbl.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
+			this.SonarFadeInLbl.UseMnemonic = false;
 			//
 			// SonarRotation2Box
 			//
@@ -41390,6 +41496,7 @@ namespace Otomad.VegasScripts.OtomadHelper.V4 {
 			this.SonarRotation2Lbl.TabIndex = 44;
 			this.SonarRotation2Lbl.Text = "起始旋转双数";
 			this.SonarRotation2Lbl.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
+			this.SonarRotation2Lbl.UseMnemonic = false;
 			//
 			// SonarRotationBox
 			//
@@ -41429,6 +41536,7 @@ namespace Otomad.VegasScripts.OtomadHelper.V4 {
 			this.SonarRotationLbl.TabIndex = 19;
 			this.SonarRotationLbl.Text = "起始旋转单数";
 			this.SonarRotationLbl.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
+			this.SonarRotationLbl.UseMnemonic = false;
 			//
 			// SonarYPreOffset2Box
 			//
@@ -41468,6 +41576,7 @@ namespace Otomad.VegasScripts.OtomadHelper.V4 {
 			this.SonarYPreOffset2Lbl.TabIndex = 39;
 			this.SonarYPreOffset2Lbl.Text = "预先垂直偏移双数";
 			this.SonarYPreOffset2Lbl.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
+			this.SonarYPreOffset2Lbl.UseMnemonic = false;
 			//
 			// SonarXPreOffset2Box
 			//
@@ -41507,6 +41616,7 @@ namespace Otomad.VegasScripts.OtomadHelper.V4 {
 			this.SonarXPreOffset2Lbl.TabIndex = 38;
 			this.SonarXPreOffset2Lbl.Text = "预先水平偏移双数";
 			this.SonarXPreOffset2Lbl.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
+			this.SonarXPreOffset2Lbl.UseMnemonic = false;
 			//
 			// SonarYPreOffsetBox
 			//
@@ -41546,6 +41656,7 @@ namespace Otomad.VegasScripts.OtomadHelper.V4 {
 			this.SonarYPreOffsetLbl.TabIndex = 37;
 			this.SonarYPreOffsetLbl.Text = "预先垂直偏移单数";
 			this.SonarYPreOffsetLbl.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
+			this.SonarYPreOffsetLbl.UseMnemonic = false;
 			//
 			// SonarXPreOffsetBox
 			//
@@ -41585,6 +41696,7 @@ namespace Otomad.VegasScripts.OtomadHelper.V4 {
 			this.SonarXPreOffsetLbl.TabIndex = 36;
 			this.SonarXPreOffsetLbl.Text = "预先水平偏移单数";
 			this.SonarXPreOffsetLbl.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
+			this.SonarXPreOffsetLbl.UseMnemonic = false;
 			//
 			// SonarYOffset2Box
 			//
@@ -41619,6 +41731,7 @@ namespace Otomad.VegasScripts.OtomadHelper.V4 {
 			this.SonarYOffset2Lbl.TabIndex = 33;
 			this.SonarYOffset2Lbl.Text = "起始垂直偏移双数";
 			this.SonarYOffset2Lbl.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
+			this.SonarYOffset2Lbl.UseMnemonic = false;
 			//
 			// SonarXOffset2Box
 			//
@@ -41653,6 +41766,7 @@ namespace Otomad.VegasScripts.OtomadHelper.V4 {
 			this.SonarXOffset2Lbl.TabIndex = 32;
 			this.SonarXOffset2Lbl.Text = "起始水平偏移双数";
 			this.SonarXOffset2Lbl.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
+			this.SonarXOffset2Lbl.UseMnemonic = false;
 			//
 			// SonarYOffsetBox
 			//
@@ -41687,6 +41801,7 @@ namespace Otomad.VegasScripts.OtomadHelper.V4 {
 			this.SonarYOffsetLbl.TabIndex = 17;
 			this.SonarYOffsetLbl.Text = "起始垂直偏移单数";
 			this.SonarYOffsetLbl.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
+			this.SonarYOffsetLbl.UseMnemonic = false;
 			//
 			// SonarXOffsetBox
 			//
@@ -41721,6 +41836,7 @@ namespace Otomad.VegasScripts.OtomadHelper.V4 {
 			this.SonarXOffsetLbl.TabIndex = 15;
 			this.SonarXOffsetLbl.Text = "起始水平偏移单数";
 			this.SonarXOffsetLbl.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
+			this.SonarXOffsetLbl.UseMnemonic = false;
 			//
 			// SonarYPosBox
 			//
@@ -41760,6 +41876,7 @@ namespace Otomad.VegasScripts.OtomadHelper.V4 {
 			this.SonarYPosLbl.TabIndex = 13;
 			this.SonarYPosLbl.Text = "垂直中心";
 			this.SonarYPosLbl.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
+			this.SonarYPosLbl.UseMnemonic = false;
 			//
 			// SonarXPosBox
 			//
@@ -41799,6 +41916,7 @@ namespace Otomad.VegasScripts.OtomadHelper.V4 {
 			this.SonarXPosLbl.TabIndex = 11;
 			this.SonarXPosLbl.Text = "水平中心";
 			this.SonarXPosLbl.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
+			this.SonarXPosLbl.UseMnemonic = false;
 			//
 			// SonarEndSizeBox
 			//
@@ -41828,6 +41946,7 @@ namespace Otomad.VegasScripts.OtomadHelper.V4 {
 			this.SonarEndSizeLbl.TabIndex = 29;
 			this.SonarEndSizeLbl.Text = "终止大小";
 			this.SonarEndSizeLbl.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
+			this.SonarEndSizeLbl.UseMnemonic = false;
 			//
 			// SonarEndBorderBox
 			//
@@ -41857,6 +41976,7 @@ namespace Otomad.VegasScripts.OtomadHelper.V4 {
 			this.SonarEndBorderLbl.TabIndex = 28;
 			this.SonarEndBorderLbl.Text = "终止边框";
 			this.SonarEndBorderLbl.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
+			this.SonarEndBorderLbl.UseMnemonic = false;
 			//
 			// SonarSizeBox
 			//
@@ -41886,6 +42006,7 @@ namespace Otomad.VegasScripts.OtomadHelper.V4 {
 			this.SonarSizeLbl.TabIndex = 9;
 			this.SonarSizeLbl.Text = "起始大小";
 			this.SonarSizeLbl.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
+			this.SonarSizeLbl.UseMnemonic = false;
 			//
 			// SonarBorderBox
 			//
@@ -41915,6 +42036,7 @@ namespace Otomad.VegasScripts.OtomadHelper.V4 {
 			this.SonarBorderLbl.TabIndex = 7;
 			this.SonarBorderLbl.Text = "起始边框";
 			this.SonarBorderLbl.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
+			this.SonarBorderLbl.UseMnemonic = false;
 			//
 			// SonarCurveCombo
 			//
@@ -41945,6 +42067,7 @@ namespace Otomad.VegasScripts.OtomadHelper.V4 {
 			this.SonarCurveLbl.TabIndex = 21;
 			this.SonarCurveLbl.Text = "曲线";
 			this.SonarCurveLbl.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
+			this.SonarCurveLbl.UseMnemonic = false;
 			//
 			// SonarDurationTxt
 			//
@@ -41966,6 +42089,7 @@ namespace Otomad.VegasScripts.OtomadHelper.V4 {
 			this.SonarDurationLbl.TabIndex = 27;
 			this.SonarDurationLbl.Text = "持续时间";
 			this.SonarDurationLbl.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
+			this.SonarDurationLbl.UseMnemonic = false;
 			//
 			// SonarColorBtn
 			//
@@ -41988,6 +42112,7 @@ namespace Otomad.VegasScripts.OtomadHelper.V4 {
 			this.SonarColorLbl.TabIndex = 5;
 			this.SonarColorLbl.Text = "颜色";
 			this.SonarColorLbl.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
+			this.SonarColorLbl.UseMnemonic = false;
 			//
 			// SonarShapeCombo
 			//
@@ -42026,6 +42151,7 @@ namespace Otomad.VegasScripts.OtomadHelper.V4 {
 			this.SonarShapeLbl.TabIndex = 3;
 			this.SonarShapeLbl.Text = "形状";
 			this.SonarShapeLbl.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
+			this.SonarShapeLbl.UseMnemonic = false;
 			//
 			// SonarDrumSoundCombo
 			//
@@ -42108,6 +42234,7 @@ namespace Otomad.VegasScripts.OtomadHelper.V4 {
 			this.SonarDrumSoundLbl.TabIndex = 1;
 			this.SonarDrumSoundLbl.Text = "匹配鼓声";
 			this.SonarDrumSoundLbl.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
+			this.SonarDrumSoundLbl.UseMnemonic = false;
 			//
 			// YtpTab
 			//
@@ -42120,7 +42247,7 @@ namespace Otomad.VegasScripts.OtomadHelper.V4 {
 			this.YtpTab.Location = new System.Drawing.Point(8, 46);
 			this.YtpTab.Name = "YtpTab";
 			this.YtpTab.Padding = new System.Windows.Forms.Padding(8);
-			this.YtpTab.Size = new System.Drawing.Size(1126, 1162);
+			this.YtpTab.Size = new System.Drawing.Size(1126, 1160);
 			this.YtpTab.TabIndex = 5;
 			this.YtpTab.Text = "YTP";
 			this.YtpTab.UseVisualStyleBackColor = true;
@@ -42172,6 +42299,7 @@ namespace Otomad.VegasScripts.OtomadHelper.V4 {
 			this.YtpMinLenLbl.TabIndex = 5;
 			this.YtpMinLenLbl.Text = "最小长度";
 			this.YtpMinLenLbl.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
+			this.YtpMinLenLbl.UseMnemonic = false;
 			//
 			// YtpClipsCountLbl
 			//
@@ -42184,6 +42312,7 @@ namespace Otomad.VegasScripts.OtomadHelper.V4 {
 			this.YtpClipsCountLbl.TabIndex = 10;
 			this.YtpClipsCountLbl.Text = "剪辑数目";
 			this.YtpClipsCountLbl.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
+			this.YtpClipsCountLbl.UseMnemonic = false;
 			//
 			// YtpClipsCountBox
 			//
@@ -42256,6 +42385,7 @@ namespace Otomad.VegasScripts.OtomadHelper.V4 {
 			this.YtpMaxLenLbl.TabIndex = 2;
 			this.YtpMaxLenLbl.Text = "最大长度";
 			this.YtpMaxLenLbl.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
+			this.YtpMaxLenLbl.UseMnemonic = false;
 			//
 			// YtpMaxLenBox
 			//
@@ -42363,6 +42493,7 @@ namespace Otomad.VegasScripts.OtomadHelper.V4 {
 			this.YtpSelectInfo.TabIndex = 13;
 			this.YtpSelectInfo.Text = "已选中 0 项媒体素材。";
 			this.YtpSelectInfo.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
+			this.YtpSelectInfo.UseMnemonic = false;
 			//
 			// YtpLbl
 			//
@@ -42375,6 +42506,7 @@ namespace Otomad.VegasScripts.OtomadHelper.V4 {
 			this.YtpLbl.Size = new System.Drawing.Size(827, 76);
 			this.YtpLbl.TabIndex = 10;
 			this.YtpLbl.Text = "在当前选项卡下单击“完成”按钮，将会生成 YTP 而不是音 MAD / YTPMV。\r\n除“生成音频”“生成视频”外其它的参数设置并不会在 YTP 中使用。";
+			this.YtpLbl.UseMnemonic = false;
 			//
 			// MoshTab
 			//
@@ -42385,7 +42517,7 @@ namespace Otomad.VegasScripts.OtomadHelper.V4 {
 			this.MoshTab.Location = new System.Drawing.Point(8, 46);
 			this.MoshTab.Name = "MoshTab";
 			this.MoshTab.Padding = new System.Windows.Forms.Padding(3);
-			this.MoshTab.Size = new System.Drawing.Size(1126, 1162);
+			this.MoshTab.Size = new System.Drawing.Size(1126, 1160);
 			this.MoshTab.TabIndex = 7;
 			this.MoshTab.Text = "抹失";
 			this.MoshTab.UseVisualStyleBackColor = true;
@@ -42481,6 +42613,7 @@ namespace Otomad.VegasScripts.OtomadHelper.V4 {
 			this.DatamoshClipsFolderInfo.Size = new System.Drawing.Size(1058, 32);
 			this.DatamoshClipsFolderInfo.TabIndex = 5;
 			this.DatamoshClipsFolderInfo.Text = "请先指定一个用于存放生成的数据抹失片段的文件夹。";
+			this.DatamoshClipsFolderInfo.UseMnemonic = false;
 			//
 			// DatamoshClipsFolderTxt
 			//
@@ -42672,6 +42805,7 @@ namespace Otomad.VegasScripts.OtomadHelper.V4 {
 			this.DatamoshNotInstalledInfo.Size = new System.Drawing.Size(1080, 32);
 			this.DatamoshNotInstalledInfo.TabIndex = 2;
 			this.DatamoshNotInstalledInfo.Text = "未安装数据抹失扩展包，下载后方可使用全部功能。";
+			this.DatamoshNotInstalledInfo.UseMnemonic = false;
 			//
 			// DownloadDatamoshLink
 			//
@@ -42696,6 +42830,7 @@ namespace Otomad.VegasScripts.OtomadHelper.V4 {
 			this.DatamoshInfoLbl.Size = new System.Drawing.Size(1086, 42);
 			this.DatamoshInfoLbl.TabIndex = 10;
 			this.DatamoshInfoLbl.Text = "数据抹失是一种磨损素材以产生故障效果的技术。";
+			this.DatamoshInfoLbl.UseMnemonic = false;
 			this.DatamoshInfoLbl.MouseEnter += new System.EventHandler(this.DatamoshInfoLbl_MouseEnter);
 			this.DatamoshInfoLbl.MouseLeave += new System.EventHandler(this.DatamoshInfoLbl_MouseLeave);
 			//
@@ -42708,7 +42843,7 @@ namespace Otomad.VegasScripts.OtomadHelper.V4 {
 			this.HelperTab.Location = new System.Drawing.Point(8, 46);
 			this.HelperTab.Name = "HelperTab";
 			this.HelperTab.Padding = new System.Windows.Forms.Padding(1, 6, 1, 6);
-			this.HelperTab.Size = new System.Drawing.Size(1126, 1162);
+			this.HelperTab.Size = new System.Drawing.Size(1126, 1160);
 			this.HelperTab.TabIndex = 4;
 			this.HelperTab.Text = "工具";
 			this.HelperTab.UseVisualStyleBackColor = true;
@@ -42823,6 +42958,7 @@ namespace Otomad.VegasScripts.OtomadHelper.V4 {
 			this.AutoLayoutTracksLbl.TabIndex = 1;
 			this.AutoLayoutTracksLbl.Text = "类 YTPMV 风格自动布局选中的轨道。";
 			this.AutoLayoutTracksLbl.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
+			this.AutoLayoutTracksLbl.UseMnemonic = false;
 			//
 			// AutoLayoutTracksSelectInfo
 			//
@@ -42836,6 +42972,7 @@ namespace Otomad.VegasScripts.OtomadHelper.V4 {
 			this.AutoLayoutTracksSelectInfo.TabIndex = 7;
 			this.AutoLayoutTracksSelectInfo.Text = "已选中 0 个视频轨道。";
 			this.AutoLayoutTracksSelectInfo.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
+			this.AutoLayoutTracksSelectInfo.UseMnemonic = false;
 			//
 			// AutoLayoutTracksButtons
 			//
@@ -43115,6 +43252,7 @@ namespace Otomad.VegasScripts.OtomadHelper.V4 {
 			this.HelperLbl.Size = new System.Drawing.Size(1078, 40);
 			this.HelperLbl.TabIndex = 2;
 			this.HelperLbl.Text = "以下功能只是一些独立的辅助功能，与其它生成音视频的参数无关。";
+			this.HelperLbl.UseMnemonic = false;
 			//
 			// TrackLegatoMenu
 			//
@@ -45661,7 +45799,11 @@ namespace Otomad.VegasScripts.OtomadHelper.V4 {
 			Language = Language; // 禁止套娃！
 			if (_earthIcon == null) _earthIcon = GetEarthIcon();
 			Icon icon = _earthIcon;
-			DialogResult result = TaskDialog.ShowWithCommandLinks(Lang.str.restart_to_effect_language, Lang.str.__name__, "", MessageBoxButtons.YesNoCancel, new string[] { Lang.str.yes_to_restart_to_effect_language, Lang.str.no_to_restart_to_effect_language, Lang.str.cancel }, TaskDialogIcon.Custom, MessageBoxDefaultButton.Button3, icon);
+			DialogResult result = TaskDialog.ShowWithCommandLinks(Lang.str.restart_to_effect_language, Lang.str.__name__, "", MessageBoxButtons.YesNoCancel, new string[] { Lang.str.yes_to_restart_to_effect_language, Lang.str.no_to_restart_to_effect_language, Lang.str.cancel }, TaskDialogIcon.Custom, MessageBoxDefaultButton.Button3, icon, Customize: taskDialog => {
+				TaskDialogButton noBtn = taskDialog.Buttons[1];
+				noBtn.CommandLinkNote = Lang.str.no_to_restart_to_effect_language_dev_only;
+				noBtn.ElevationRequired = true;
+			});
 			if (result == DialogResult.Cancel) {
 				Language = LanguageBackup;
 				return;
@@ -48842,6 +48984,7 @@ namespace Otomad.VegasScripts.OtomadHelper.V4 {
 			else if (sender == setToMinFormSizeToolStripMenuItem) formSize = MinimumSize;
 			else return;
 			Size = formSize;
+			ConfigForm_Resize(null, null);
 		}
 
 		private void HideVersionOnMenuToolStripMenuItem_CheckedChanged(object sender, EventArgs e) {
@@ -49125,6 +49268,7 @@ namespace Otomad.VegasScripts.OtomadHelper.V4 {
 			restart_to_effect_language = "重新启动以使语言生效？",
 			yes_to_restart_to_effect_language = "立即手动重启",
 			no_to_restart_to_effect_language = "不重启以生效",
+			no_to_restart_to_effect_language_dev_only = "开发专用",
 			version_number = "版本号",
 			revision_date = "最后修订日期",
 			vegas_version = "Vegas Pro 版本",
@@ -50202,7 +50346,8 @@ namespace Otomad.VegasScripts.OtomadHelper.V4 {
 				language = "&Language",
 				restart_to_effect_language = "Restart for language to take effect?",
 				yes_to_restart_to_effect_language = "Restart now manually",
-				no_to_restart_to_effect_language = "Re-render without restarting (Dev only)",
+				no_to_restart_to_effect_language = "Re-render without restarting",
+				no_to_restart_to_effect_language_dev_only = "Dev only",
 				version_number = "Version",
 				revision_date = "Last revision date",
 				vegas_version = "Vegas Pro version",
@@ -51277,6 +51422,7 @@ namespace Otomad.VegasScripts.OtomadHelper.V4 {
 				restart_to_effect_language = "重新啟動以使語言生效？",
 				yes_to_restart_to_effect_language = "立即手動重啟",
 				no_to_restart_to_effect_language = "不重啟以生效",
+				no_to_restart_to_effect_language_dev_only = "開發專用",
 				version_number = "版本號",
 				revision_date = "最後修訂日期",
 				vegas_version = "Vegas Pro 版本",
@@ -52349,7 +52495,8 @@ namespace Otomad.VegasScripts.OtomadHelper.V4 {
 				language = "言語/&Language",
 				restart_to_effect_language = "言語を有効にするために再起動しますか？",
 				yes_to_restart_to_effect_language = "今すぐ手動で再起動",
-				no_to_restart_to_effect_language = "再起動せずに再レンダリング（開発者のみ）",
+				no_to_restart_to_effect_language = "再起動せずに再レンダリング",
+				no_to_restart_to_effect_language_dev_only = "開発者のみ",
 				version_number = "バージョン番号",
 				revision_date = "最終改訂日",
 				vegas_version = "Vegas Proバージョン",
@@ -53424,7 +53571,8 @@ namespace Otomad.VegasScripts.OtomadHelper.V4 {
 				language = "&Язык/Language",
 				restart_to_effect_language = "Перезагрузить, чтобы язык вступил в силу?",
 				yes_to_restart_to_effect_language = "Перезапустите сейчас вручную",
-				no_to_restart_to_effect_language = "Рендеринг без перезагрузки (только для разработчиков)",
+				no_to_restart_to_effect_language = "Рендеринг без перезагрузки",
+				no_to_restart_to_effect_language_dev_only = "Только для разработчиков",
 				version_number = "Номер версии",
 				revision_date = "Дата последнего изменения",
 				vegas_version = "Версия Vegas Pro",
@@ -53693,9 +53841,9 @@ namespace Otomad.VegasScripts.OtomadHelper.V4 {
 				triangle_wave = "треугольная",
 				square_wave = "прямоугольная",
 				sawtooth_wave = "пилообразная",
-				tune_method_tooltip = "«Плагин аудиоэффекта «Сдвиг высоты тона»» означает использование плагина эффекта «Сдвиг высоты тона» в «Аудиоэффектах» для изменения высоты тона, при этом необходимо настроить предустановки.\n«Эластичный сдвиг высоты тона» означает использование алгоритма «Élastique» для изменения высоты тона, то есть клавиши + и - на клавиатуре напрямую изменяют высоту тона с ограничениями диапазона высоты тона.\n«Классический сдвиг высоты тона» означает использование алгоритма из Vegas Video 2.0 — Vegas Pro 8.0 для изменения высоты тона с ограничениями диапазона высоты тона.\n«Безмасштабная настройка» означает блокировку растяжения и высоты тона и изменение растяжения для получения соответствующей высоты тона независимо от фактической высоты ноты.\n«Гранулярный осциллятор» имитирует определенную высоту тона путем многократного быстрого воспроизведения короткого сэмпла в течение определенного периода, генерирует последовательность импульсов, соответствующую высоте тона, и формирует непрерывную высоту тона, используя эффект слияния восприятия человеческим ухом быстрых импульсов.",
+				tune_method_tooltip = "«Плагин аудиоэффекта ‹Сдвиг высоты тона›» означает использование плагина эффекта «Сдвиг высоты тона» в «Аудиоэффектах» для изменения высоты тона, при этом необходимо настроить предустановки.\n«Эластичный сдвиг высоты тона» означает использование алгоритма «Élastique» для изменения высоты тона, то есть клавиши + и - на клавиатуре напрямую изменяют высоту тона с ограничениями диапазона высоты тона.\n«Классический сдвиг высоты тона» означает использование алгоритма из Vegas Video 2.0 — Vegas Pro 8.0 для изменения высоты тона с ограничениями диапазона высоты тона.\n«Безмасштабная настройка» означает блокировку растяжения и высоты тона и изменение растяжения для получения соответствующей высоты тона независимо от фактической высоты ноты.\n«Гранулярный осциллятор» имитирует определенную высоту тона путем многократного быстрого воспроизведения короткого сэмпла в течение определенного периода, генерирует последовательность импульсов,\nсоответствующую высоте тона, и формирует непрерывную высоту тона, используя эффект слияния восприятия человеческим ухом быстрых импульсов.",
 				audio_lock_stretch_pitch_tooltip = "Использует передискретизацию для изменения высоты тона в зависимости от скорости. Благодаря отсутствию растягивания звука, качество звучания будет лучше.\nЕсли используется метод «Эластическое изменение высоты тона» или «Классическое изменение высоты тона», растягивание звука будет отключено.",
-				alt_tuning_method_tooltip = "Обрабатывает ноты, выходящие за пределы диапазона, альтернативным методом.\n\"Переключиться на плагин звукового эффекта сдвига высоты тона\" означает достижение любой высоты тона путем многократного использования плагина звукового эффекта сдвига высоты тона.\n\"Повышение/понижение октав\" означает избегание диссонантных интервалов путем повышения или понижения октавной гаммы до диапазона {0}.\n\"Повышение/понижение октав (экспериментально)\" аналогично вышеописанному, но диапазон расширен до {1}. Если блокировки растягиваются и изменяют высоту тона, диапазон расширен до {2}. Используйте с осторожностью, так как это может привести к сбою Vegas.\n\"Закрепить на верхней/нижней клавише\" означает закрепление на самой высокой или самой низкой клавише в диапазоне {0}.\n\"Без звука\" означает отключение звука для этих нот.",
+				alt_tuning_method_tooltip = "Обрабатывает ноты, выходящие за пределы диапазона, альтернативным методом.\n«Переключиться на плагин звукового эффекта сдвига высоты тона» означает достижение любой высоты тона путем многократного использования плагина звукового эффекта сдвига высоты тона.\n«Повышение/понижение октав» означает избегание диссонантных интервалов путем повышения или понижения октавной гаммы до диапазона {0}.\n«Повышение/понижение октав (экспериментально)» аналогично вышеописанному, но диапазон расширен до {1}. Если блокировки растягиваются и изменяют высоту тона,\nдиапазон расширен до {2}. Используйте с осторожностью, так как это может привести к сбою Vegas.\n«Закрепить на верхней/нижней клавише» означает закрепление на самой высокой или самой низкой клавише в диапазоне {0}.\n«Без звука» означает отключение звука для этих нот.",
 				preview_beep_duration_tooltip = "время ожидания стандартного фонетического сигнала.\nв миллисекундах.",
 				preview_tune_audio_tooltip = "после включения, при предварительном прослушивании аудио материал будет скорректирован на основной звук средней школы с.\nВ противном случае стандартная высота звука будет воспроизвести заданную высота звука.",
 				sheet_position_tooltip = "Расстояние от третьей строки посередине нотоносца до центра экрана. Вверх плюс вниз минус.\nЕдиница: пиксель.",
@@ -54500,6 +54648,7 @@ namespace Otomad.VegasScripts.OtomadHelper.V4 {
 				restart_to_effect_language = "Khởi động lại để ngôn ngữ có hiệu lực ngay?",
 				yes_to_restart_to_effect_language = "Khởi động lại thủ công",
 				no_to_restart_to_effect_language = "Không khởi động lại",
+				no_to_restart_to_effect_language_dev_only = "Chỉ Dev",
 				version_number = "Phiên bản",
 				revision_date = "Ngày sửa đổi lần cuối",
 				vegas_version = "Phiên bản Vegas Pro",
@@ -54767,9 +54916,9 @@ namespace Otomad.VegasScripts.OtomadHelper.V4 {
 				triangle_wave = "Triangle",
 				square_wave = "Square",
 				sawtooth_wave = "Sawtooth",
-				tune_method_tooltip = "\"Plugin hiệu ứng âm thanh thay đổi cao độ\"cho biết việc sử dụng plugin hiệu ứng \"Thay đổi cao độ\"trong \"Audio FX\"để thay đổi cao độ, và cần phải cấu hình các thiết lập sẵn (preset).\n\"Thay đổi cao độ đàn hồi\"cho biết việc sử dụng thuật toán \"Élastique\"để thay đổi cao độ, tức là các phím + và - trên bàn phím trực tiếp thay đổi cao độ, với giới hạn phạm vi cao độ.\n\"Thay đổi cao độ cổ điển\"cho biết việc sử dụng thuật toán từ Vegas Video 2.0 đến Vegas Pro 8.0 để thay đổi cao độ, với giới hạn phạm vi cao độ.\n\"Điều chỉnh không theo thang âm\"cho biết việc khóa độ giãn và cao độ, và thay đổi độ giãn để có được cao độ tương ứng bất kể cao độ thực tế của nốt nhạc.\n\"Bộ dao động hạt\"mô phỏng một cao độ cụ thể bằng cách phát đi phát lại một đoạn mẫu ngắn nhanh chóng trong một khoảng thời gian cụ thể, tạo ra một chuỗi xung tương ứng với cao độ và tạo thành một cao độ liên tục bằng cách khai thác hiệu ứng hợp nhất nhận thức của tai người đối với các xung nhanh.",
+				tune_method_tooltip = "\"Plugin hiệu ứng âm thanh thay đổi cao độ\"cho biết việc sử dụng plugin hiệu ứng \"Thay đổi cao độ\"trong \"Audio FX\"để thay đổi cao độ, và cần phải cấu hình các thiết lập sẵn (preset).\n\"Thay đổi cao độ đàn hồi\"cho biết việc sử dụng thuật toán \"Élastique\"để thay đổi cao độ, tức là các phím + và - trên bàn phím trực tiếp thay đổi cao độ, với giới hạn phạm vi cao độ.\n\"Thay đổi cao độ cổ điển\"cho biết việc sử dụng thuật toán từ Vegas Video 2.0 đến Vegas Pro 8.0 để thay đổi cao độ, với giới hạn phạm vi cao độ.\n\"Điều chỉnh không theo thang âm\"cho biết việc khóa độ giãn và cao độ, và thay đổi độ giãn để có được cao độ tương ứng bất kể cao độ thực tế của nốt nhạc.\n\"Bộ dao động hạt\"mô phỏng một cao độ cụ thể bằng cách phát đi phát lại một đoạn mẫu ngắn nhanh chóng trong một khoảng thời gian cụ thể, tạo ra một chuỗi xung tương ứng với\ncao độ và tạo thành một cao độ liên tục bằng cách khai thác hiệu ứng hợp nhất nhận thức của tai người đối với các xung nhanh.",
 				audio_lock_stretch_pitch_tooltip = "Sử dụng phương pháp lấy mẫu lại để thay đổi cao độ khi tốc độ thay đổi. Do không kéo giãn âm thanh, chất lượng âm thanh sẽ tốt hơn.\nNếu sử dụng phương pháp \"Thay đổi cao độ đàn hồi\"hoặc \"Thay đổi cao độ cổ điển\", tính năng kéo giãn âm thanh sẽ bị vô hiệu hóa.",
-				alt_tuning_method_tooltip = "Xử lý các nốt nằm ngoài phạm vi bằng phương pháp thay thế.\n\"Chuyển sang Plugin Hiệu ứng Âm thanh Thay đổi Cao độ\"cho biết có thể đạt được bất kỳ cao độ nào bằng cách sử dụng Plugin Hiệu ứng Âm thanh Thay đổi Cao độ nhiều lần.\n\"Nâng/Hạ Quãng tám\"cho biết tránh các quãng nghịch bằng cách nâng hoặc hạ thang quãng tám đến phạm vi {0}.\n\"Nâng/Hạ Quãng tám (Thử nghiệm)\"tương tự như trên, nhưng phạm vi mở rộng đến {1}. Nếu khóa độ giãn và cao độ, phạm vi mở rộng đến {2}. Vui lòng sử dụng thận trọng vì nó có thể khiến Vegas bị lỗi.\n\"Neo ở Trên cùng/Dưới cùng\"cho biết neo ở phím cao nhất hoặc thấp nhất trong phạm vi {0}.\n\"Im lặng\"cho biết tắt tiếng các nốt đó.",
+				alt_tuning_method_tooltip = "Xử lý các nốt nằm ngoài phạm vi bằng phương pháp thay thế.\n\"Chuyển sang Plugin Hiệu ứng Âm thanh Thay đổi Cao độ\"cho biết có thể đạt được bất kỳ cao độ nào bằng cách sử dụng Plugin Hiệu ứng Âm thanh Thay đổi Cao độ nhiều lần.\n\"Nâng/Hạ Quãng tám\"cho biết tránh các quãng nghịch bằng cách nâng hoặc hạ thang quãng tám đến phạm vi {0}.\n\"Nâng/Hạ Quãng tám (Thử nghiệm)\"tương tự như trên, nhưng phạm vi mở rộng đến {1}. Nếu khóa độ giãn và cao độ, phạm vi mở rộng đến {2}.\nVui lòng sử dụng thận trọng vì nó có thể khiến Vegas bị lỗi.\n\"Neo ở Trên cùng/Dưới cùng\"cho biết neo ở phím cao nhất hoặc thấp nhất trong phạm vi {0}.\n\"Im lặng\"cho biết tắt tiếng các nốt đó.",
 				preview_beep_duration_tooltip = "Thời lượng nghe trước cao độ cơ bản.\nĐơn vị: milli giây.",
 				preview_tune_audio_tooltip = "Nếu được chọn, audio nguồn sẽ được điều chỉnh thành tonic center C khi nghe trước âm thanh.\nNếu không, tone được đặt bởi cao độ cơ bản sẽ được tạo ra khi nghe trước cao độ cơ bản.",
 				sheet_position_tooltip = "Khoảng cách từ vạch thứ ba ở giữa khung đến tâm màn hình. Lên là cộng, xuống là trừ.\nĐơn vị: pixel.",
@@ -55412,7 +55561,8 @@ namespace Otomad.VegasScripts.OtomadHelper.V4 {
 				language = "&Bahasa/Language",
 				restart_to_effect_language = "Restart agar bahasa dapat diterapkan?",
 				yes_to_restart_to_effect_language = "Mulai kembali sekarang secara manual",
-				no_to_restart_to_effect_language = "Render ulang tanpa memulai ulang (hanya pengembang)",
+				no_to_restart_to_effect_language = "Render ulang tanpa memulai ulang",
+				no_to_restart_to_effect_language_dev_only = "Hanya pengembang",
 				version_number = "Versi",
 				revision_date = "Tanggal revisi terakhir",
 				vegas_version = "Versi Vegas Pro",
@@ -55680,9 +55830,9 @@ namespace Otomad.VegasScripts.OtomadHelper.V4 {
 				triangle_wave = "Triangle",
 				square_wave = "Square",
 				sawtooth_wave = "Sawtooth",
-				tune_method_tooltip = "\"Plugin Efek Audio Pitch Shift\" menunjukkan penggunaan plugin efek \"Pitch Shift\" di \"Audio FX\" untuk mengubah pitch, dan preset perlu dikonfigurasi.\n\"Perubahan Pitch Elastis\" menunjukkan penggunaan algoritma \"Élastique\" untuk mengubah pitch, yaitu, tombol + dan - pada keyboard secara langsung mengubah pitch, dengan batasan rentang pitch.\n\"Perubahan Pitch Klasik\" menunjukkan penggunaan algoritma dari Vegas Video 2.0 hingga Vegas Pro 8.0 untuk mengubah pitch, dengan batasan rentang pitch.\n\"Penyetelan Tanpa Skala\" menunjukkan penguncian peregangan dan pitch, dan mengubah peregangan untuk mendapatkan pitch yang sesuai terlepas dari pitch not sebenarnya.\n\"Osilator Granular\" mensimulasikan pitch tertentu dengan memainkan sampel pendek secara berulang-ulang dengan cepat selama periode tertentu, menghasilkan urutan pulsa yang sesuai dengan pitch dan membentuk pitch kontinu dengan memanfaatkan efek fusi persepsi telinga manusia pada pulsa cepat.",
+				tune_method_tooltip = "\"Plugin Efek Audio Pitch Shift\" menunjukkan penggunaan plugin efek \"Pitch Shift\" di \"Audio FX\" untuk mengubah pitch, dan preset perlu dikonfigurasi.\n\"Perubahan Pitch Elastis\" menunjukkan penggunaan algoritma \"Élastique\" untuk mengubah pitch, yaitu, tombol + dan - pada keyboard secara langsung mengubah pitch, dengan batasan rentang pitch.\n\"Perubahan Pitch Klasik\" menunjukkan penggunaan algoritma dari Vegas Video 2.0 hingga Vegas Pro 8.0 untuk mengubah pitch, dengan batasan rentang pitch.\n\"Penyetelan Tanpa Skala\" menunjukkan penguncian peregangan dan pitch, dan mengubah peregangan untuk mendapatkan pitch yang sesuai terlepas dari pitch not sebenarnya.\n\"Osilator Granular\" mensimulasikan pitch tertentu dengan memainkan sampel pendek secara berulang-ulang dengan cepat selama periode tertentu, menghasilkan urutan pulsa yang sesuai dengan pitch\ndan membentuk pitch kontinu dengan memanfaatkan efek fusi persepsi telinga manusia pada pulsa cepat.",
 				audio_lock_stretch_pitch_tooltip = "Menggunakan resampling untuk mengubah nada saat kecepatan berubah. Karena tidak meregangkan audio, kualitas suara akan lebih baik.\nJika metode \"Perubahan Nada Elastis\" atau \"Perubahan Nada Klasik\" digunakan, peregangan audio akan dinonaktifkan.",
-				alt_tuning_method_tooltip = "Menangani nada yang berada di luar jangkauan dengan metode alternatif.\n\"Beralih ke Plugin Efek Audio Pitch Shift\" menunjukkan mencapai nada apa pun dengan menggunakan Plugin Efek Audio Pitch Shift berulang kali.\n\"Naikkan/Turunkan Oktaf\" menunjukkan menghindari interval disonan dengan menaikkan atau menurunkan skala oktaf ke rentang {0}.\n\"Naikkan/Turunkan Oktaf (Eksperimental)\" sama seperti di atas, tetapi rentangnya diperluas hingga {1}. Jika mengunci peregangan dan nada, rentangnya diperluas hingga {2}. Harap gunakan dengan hati-hati karena dapat menyebabkan Vegas macet.\n\"Tempel di Atas/Bawah\" menunjukkan menempelkan pada kunci tertinggi atau terendah dalam rentang {0}.\n\"Diam\" menunjukkan membisukan nada tersebut.",
+				alt_tuning_method_tooltip = "Menangani nada yang berada di luar jangkauan dengan metode alternatif.\n\"Beralih ke Plugin Efek Audio Pitch Shift\" menunjukkan mencapai nada apa pun dengan menggunakan Plugin Efek Audio Pitch Shift berulang kali.\n\"Naikkan/Turunkan Oktaf\" menunjukkan menghindari interval disonan dengan menaikkan atau menurunkan skala oktaf ke rentang {0}.\n\"Naikkan/Turunkan Oktaf (Eksperimental)\" sama seperti di atas, tetapi rentangnya diperluas hingga {1}. Jika mengunci peregangan dan nada,\nrentangnya diperluas hingga {2}. Harap gunakan dengan hati-hati karena dapat menyebabkan Vegas macet.\n\"Tempel di Atas/Bawah\" menunjukkan menempelkan pada kunci tertinggi atau terendah dalam rentang {0}.\n\"Diam\" menunjukkan membisukan nada tersebut.",
 				preview_beep_duration_tooltip = "Durasi pra-mendengarkan nada dasar.\nUnit: milidetik.",
 				preview_tune_audio_tooltip = "Jika dicentang, sumber audio akan disetel ke nada dasar tonik C saat mendengarkan audio terlebih dahulu.\nJika tidak, nada yang diatur oleh nada dasar akan dihasilkan saat mendengarkan nada dasar terlebih dahulu.",
 				sheet_position_tooltip = "Jarak dari baris ketiga di tengah tongkat ke tengah layar. Naik plus turun dikurangi.\nSatuan: piksel.",
@@ -56469,7 +56619,7 @@ namespace Otomad.VegasScripts.OtomadHelper.V4 {
 				splice_position_tooltip = "Seberapa jauh ke dalam setiap klip untuk membuat potongan.",
 				volume_duck_tooltip = "Seberapa senyap klip kedua seharusnya.",
 				overlap_offset_tooltip = "Seberapa banyak klip kedua saling tumpang tindih.",
-				stretch_method_tooltip = "Memungkinkan Anda menentukan algoritma lain untuk meregangkan audio tanpa penyetelan. \n* \"Tanpa Penyetelan\" dalam \"Tidak Ada Penyetelan dan Tidak Ada Peregangan\" merujuk pada tidak menggunakan metode \"time stretch / pitch shift\" dalam properti\nevent audio Vegas Pro untuk tuning, sementara metode tuning lain seperti \"Pitch Shift Efek Audio Plugin\" dan \"Osilator Granular\" tidak terpengaruh. \n\"Tidak disetel\" akan mempertahankan metode asli \"time stretch / pitch shift\" dari klip tanpa perubahan atau nilai default, meskipun nilainya\n\"Tidak Ada Penyetelan dan Tidak Ada Peregangan\".",
+				stretch_method_tooltip = "Memungkinkan Anda menentukan algoritma lain untuk meregangkan audio tanpa penyetelan.\n* \"Tanpa Penyetelan\" dalam \"Tidak Ada Penyetelan dan Tidak Ada Peregangan\" merujuk pada tidak menggunakan metode \"time stretch / pitch shift\" dalam properti\nevent audio Vegas Pro untuk tuning, sementara metode tuning lain seperti \"Pitch Shift Efek Audio Plugin\" dan \"Osilator Granular\" tidak terpengaruh.\n\"Tidak disetel\" akan mempertahankan metode asli \"time stretch / pitch shift\" dari klip tanpa perubahan atau nilai default, meskipun nilainya \"Tidak Ada Penyetelan\ndan Tidak Ada Peregangan\".",
 				reserve_formant_tooltip = "Mempertahankan karakteristik nada suara saat menyetel.",
 				vocal_fry_tooltip = "Memaksa sampel untuk sepanjang 1 detik dalam metode Osilator Granular untuk menghasilkan suara yang mirip dengan Vocal Fry atau Dubstep dishwasher.",
 				overall_shift_tooltip = "Parameter ini dapat digunakan untuk menggeser semua nada secara keseluruhan, terutama ketika \"Penyetelan otomatis\" diaktifkan.",
