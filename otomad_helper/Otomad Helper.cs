@@ -31731,6 +31731,7 @@ namespace Otomad.VegasScripts.OtomadHelper.V4 {
 
 		public void Translate() {
 			Lang str = Lang.str;
+			Font = ConfigForm.GetFallbackFont(str.ui_font, 9F);
 			LengthenableRadio.Text = str.lengthenable;
 			FreezeEndFramesRadio.Text = str.freeze_end_frames;
 			TrimEndFramesRadio.Text = str.trim_end_frames;
@@ -31756,6 +31757,7 @@ namespace Otomad.VegasScripts.OtomadHelper.V4 {
 			ToolTip.SetToolTip(LoopWithSplitRadio, str.loop_with_split_tooltip);
 			LoopRegionTrack.ToolTipText = str.loop_region_tooltip;
 			ToolTip.SetToolTip(IdleEffectGroup, str.truncate_idle_effect_tooltip);
+			CloseBtn.Text = str.close;
 			Text = str.truncate_visual_options;
 		}
 
@@ -51410,7 +51412,7 @@ namespace Otomad.VegasScripts.OtomadHelper.V4 {
 				overall_shift_tooltip = "This parameter can be used to offset all notes as a whole, especially when \"auto tuning\" is enabled.",
 				glissando_tooltip = "Produces a swirl effect when playing glissandi.",
 				presets_tooltip = "Use predefined parameter schemes for your convenience.",
-				drum_kit_channel = "Drum kit channel",
+				drum_kit_channel = "Drum kit CHs",
 			};
 			TChinese = new Lang {
 				__name__ = "繁體中文",
@@ -52765,9 +52767,9 @@ namespace Otomad.VegasScripts.OtomadHelper.V4 {
 				triangle_wave = "三角波",
 				square_wave = "方形波",
 				sawtooth_wave = "鋸歯状波",
-				tune_method_tooltip = "「ピッチシフトオーディオエフェクトプラグイン」は、「オーディオFX」の「ピッチシフト」エフェクトプラグインを使用してピッチを変更することを示し、プリセットの設定が必要です。\n「エラスティックピッチチェンジ」は、「エラスティック」アルゴリズムを使用してピッチを変更することを示し、キーボードの+キーと-キーで直接ピッチを変更できますが、ピッチ範囲に制限があります。\n「クラシックピッチチェンジ」は、Vegas Video 2.0からVegas Pro 8.0までのアルゴリズムを使用してピッチを変更することを示し、ピッチ範囲に制限があります。\n「スケールレスチューニング」は、ストレッチとピッチを固定し、実際の音のピッチに関係なく、ストレッチを変更して対応するピッチを取得することを示します。\n「グラニュラーオシレーター」は、特定の期間にわたって短いサンプルを高速で繰り返し再生することで特定のピッチをシミュレートし、ピッチに対応するパルスシーケンスを生成し、高速パルスに対する人間の耳の知覚融合効果を利用して連続的なピッチを形成します。",
+				tune_method_tooltip = "「ピッチシフトオーディオエフェクトプラグイン」は、「オーディオFX」の「ピッチシフト」エフェクトプラグインを使用してピッチを変更することを示し、プリセットの設定が必要です。\n「エラスティックピッチチェンジ」は、「エラスティック」アルゴリズムを使用してピッチを変更することを示し、キーボードの+キーと-キーで直接ピッチを変更できますが、ピッチ範囲に制限があります。\n「クラシックピッチチェンジ」は、Vegas Video 2.0からVegas Pro 8.0までのアルゴリズムを使用してピッチを変更することを示し、ピッチ範囲に制限があります。\n「スケールレスチューニング」は、ストレッチとピッチを固定し、実際の音のピッチに関係なく、ストレッチを変更して対応するピッチを取得することを示します。\n「グラニュラーオシレーター」は、特定の期間にわたって短いサンプルを高速で繰り返し再生することで特定のピッチをシミュレートし、ピッチに対応するパルスシーケンスを生成し、高速パルスに対する人間\nの耳の知覚融合効果を利用して連続的なピッチを形成します。",
 				audio_lock_stretch_pitch_tooltip = "速度変化に合わせてピッチを変更するためにリサンプリングを使用します。音声の引き伸ばしを行わないため、音質が向上します。\n「エラスティックピッチ変更」または「クラシックピッチ変更」方式を使用する場合、音声の引き伸ばしは無効になります。",
-				alt_tuning_method_tooltip = "範囲外の音符を別の方法で処理します。\n「ピッチシフトオーディオエフェクトプラグインに切り替える」は、ピッチシフトオーディオエフェクトプラグインを繰り返し使用することで任意のピッチに到達できることを示します。\n\n「オクターブを上げる/下げる」は、オクターブスケールを{0}の範囲に上げ下げすることで不協和音程を回避できることを示します。\n「オクターブを上げる/下げる（実験的）」は上記と同じですが、範囲が{1}まで拡張されます。ロックが伸縮およびピッチをロックする場合は、範囲が{2}まで拡張されます。Vegasがクラッシュする可能性があるため、注意して使用してください。\n「上/下にドッキング」は、{0}の範囲内で最も高いキーまたは最も低いキーにドッキングできることを示します。\n「サイレント」は、該当する音符をミュートできることを示します。",
+				alt_tuning_method_tooltip = "範囲外の音符を別の方法で処理します。\n「ピッチシフトオーディオエフェクトプラグインに切り替える」は、ピッチシフトオーディオエフェクトプラグインを繰り返し使用することで任意のピッチに到達できることを示します。\n\n「オクターブを上げる/下げる」は、オクターブスケールを{0}の範囲に上げ下げすることで不協和音程を回避できることを示します。\n「オクターブを上げる/下げる（実験的）」は上記と同じですが、範囲が{1}まで拡張されます。ロックが伸縮およびピッチをロックする場合は、範囲が{2}\nまで拡張されます。Vegasがクラッシュする可能性があるため、注意して使用してください。\n「上/下にドッキング」は、{0}の範囲内で最も高いキーまたは最も低いキーにドッキングできることを示します。\n「サイレント」は、該当する音符をミュートできることを示します。",
 				preview_beep_duration_tooltip = "ベースピッチにプレビューの持続時間。\n単位：ミリ秒。",
 				preview_tune_audio_tooltip = "チェックを付けると、オーディオの予聴時に、オーディオ素材を主音の高い中央Cに調整します。\n標準音の高さを予聴すると、元の音の高さに設定された音の高さが再生されます。",
 				sheet_position_tooltip = "五線譜中央の第三線から画面中央までの距離。アッププラスダウンマイナス。\n単位：ピクセル。",
