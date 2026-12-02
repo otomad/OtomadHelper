@@ -120,5 +120,7 @@ public enum WindowsNT {
 	Windows11_23H2 = 22631,
 	Windows11_24H2 = 26100,
 	Windows11_25H2 = 26200,
+	Windows11_26H2 = 26300,
+	Windows11_26H1 = 28000, // The only exception is that 26H1 is higher than 26H2.
 	Next = 65535, // Future versions of Windows.
 }
