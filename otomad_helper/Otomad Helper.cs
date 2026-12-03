@@ -10491,7 +10491,6 @@ namespace Otomad.VegasScripts.OtomadHelper.V4 {
 			Array.Copy(smoothed, values, values.Length);
 		}
 
-		// ==================== 新增的公开类型 ====================
 		public class PitchRegion {
 			public double StartTime { get; set; }
 			public double EndTime { get; set; }
@@ -10606,7 +10605,17 @@ namespace Otomad.VegasScripts.OtomadHelper.V4 {
 				if (Crash == null) Crash = OHat;
 			}
 
-			private static void Get3Ends<T>(List<T> list, ref T first, ref T center, ref T end) {
+			private const double SHORTEST_DURATION = 35;
+			// 如果可能的话，移除太短的素材片段。
+			private static void TryToRemoveTooShortClips(ref List<DrumCandidate> list, int endsToUsed) {
+				if (list.Count <= endsToUsed) return;
+				IEnumerable<DrumCandidate> filtered = list.Where(drum => drum.Duration >= SHORTEST_DURATION);
+				if (filtered.Count() >= endsToUsed) list = filtered.ToList();
+
+			}
+
+			private static void Get3Ends(List<DrumCandidate> list, ref DrumCandidate first, ref DrumCandidate center, ref DrumCandidate end) {
+				TryToRemoveTooShortClips(ref list, 3);
 				if (list.Count >= 1)
 					first = list[0];
 				if (list.Count >= 2)
@@ -10615,7 +10624,8 @@ namespace Otomad.VegasScripts.OtomadHelper.V4 {
 					end = list[list.Count - 1];
 			}
 
-			private static void Get2Ends<T>(List<T> list, ref T first, ref T end) {
+			private static void Get2Ends(List<DrumCandidate> list, ref DrumCandidate first, ref DrumCandidate end) {
+				TryToRemoveTooShortClips(ref list, 2);
 				if (list.Count >= 1)
 					first = list[0];
 				if (list.Count >= 2)
@@ -10674,10 +10684,20 @@ namespace Otomad.VegasScripts.OtomadHelper.V4 {
 			int jumpWindow = 5,
 			double jumpThreshold = 4.0,
 			double frameDuration = 46.0,
-			double hopDuration = 11.6) {
+			double hopDuration = 11.6,
+			double pitchRangeToleranceSemitones = 1.0,
+			double continuityToleranceSemitones = 0.5,
+			bool trimRegionStartForPitches = false,
+			bool trimRegionStartForDrums = false,
+			double trimMaxSearchMs = 200.0,
+			double trimRelativeThreshold = 0.25) {
 
 			DiscreteSignal signal = LoadAudioAsSignal(filePath);
-			return AnalyzeSignal(signal, lowFreq, highFreq, medianWindow, jumpWindow, jumpThreshold, frameDuration, hopDuration);
+			return AnalyzeSignal(
+				signal, lowFreq, highFreq, medianWindow, jumpWindow, jumpThreshold,
+				frameDuration, hopDuration, true,
+				pitchRangeToleranceSemitones, continuityToleranceSemitones,
+				trimRegionStartForPitches, trimRegionStartForDrums, trimMaxSearchMs, trimRelativeThreshold);
 		}
 
 		/// <summary>
@@ -10693,7 +10713,13 @@ namespace Otomad.VegasScripts.OtomadHelper.V4 {
 			double jumpThreshold = 4.0,
 			double frameDuration = 46.0,
 			double hopDuration = 11.6,
-			bool refreshDrumTypical = true) {
+			bool refreshDrumTypical = true,
+			double pitchRangeToleranceSemitones = 1.0,
+			double continuityToleranceSemitones = 0.5,
+			bool trimRegionStartForPitches = false,
+			bool trimRegionStartForDrums = false,
+			double trimMaxSearchMs = 200.0,
+			double trimRelativeThreshold = 0.25) {
 
 			// ExtractPitchCurve / NWaves 内部使用秒，先换算
 			double frameDurationSec = frameDuration / 1000.0;
@@ -10753,18 +10779,46 @@ namespace Otomad.VegasScripts.OtomadHelper.V4 {
 			}
 
 			AnalysisResult result = new AnalysisResult() {
-				PitchRegions = DetectPitchRegions(smoothedMidi, rmsValues, timePositions, frameCount),
-				DrumCandidates = DetectDrumEventsFromSignal(rawMidi, rmsValues, centroidValues, timePositions, frameCount, refreshDrumTypical),
+				PitchRegions = DetectPitchRegions(
+					smoothedMidi, rmsValues, timePositions, frameCount,
+					continuityToleranceSemitones, pitchRangeToleranceSemitones),
+				DrumCandidates = DetectDrumEventsFromSignal(
+					rawMidi, rmsValues, centroidValues, timePositions, frameCount, refreshDrumTypical),
 			};
+
+			// 7. 修剪区域起点：跳过起始处的短暂低音量段，尽量让区域从发声时刻开始
+			if (trimRegionStartForPitches) {
+				foreach (PitchRegion region in result.PitchRegions) {
+					region.StartTime = TrimStartToOnset(
+						region.StartTime, region.EndTime, rmsValues, timePositions, frameCount,
+						hopDuration, trimMaxSearchMs, trimRelativeThreshold);
+				}
+			}
+			if (trimRegionStartForDrums) {
+				foreach (DrumCandidate c in result.DrumCandidates) {
+					c.StartTime = TrimStartToOnset(
+						c.StartTime, c.EndTime, rmsValues, timePositions, frameCount,
+						hopDuration, trimMaxSearchMs, trimRelativeThreshold);
+				}
+			}
+
 			return result;
 		}
 
 		/// <summary>
-		/// 批量分析多个媒体截取片段。同一文件的不同时间段会合并后分析（重叠合并、超出时长循环处理）。
-		/// 返回所有文件合并后的 AnalysisResult。
+		/// 批量分析多个媒体截取片段。同一文件的不同时间段会合并后分析（重叠合并、超出时长循环处理）。<br />
+		/// 返回所有文件合并后的 AnalysisResult。<br />
 		/// 注意：MediaSegment.StartTime / Duration 单位为毫秒；返回结果的时间单位与 Analyze 保持一致（毫秒）。
 		/// </summary>
 		/// <exception cref="OperationCanceledException">用户终止继续提取音高时抛出。</exception>
+		/// <remarks>
+		/// <listheader>参数建议小结</listheader>
+		/// <list type="bullet">
+		/// <item><b>想减少短促区域、容许更大音高波动：</b>把 <paramref name="pitchRangeToleranceSemitones" /> 从 <c>1.0</c> 调到 <c>1.5</c>~<c>2.0</c>，<paramref name="continuityToleranceSemitones"/> 从 <c>0.5</c> 调到 <c>0.8</c>~<c>1.0</c>。</item>
+		/// <item><b>想更激进地去掉前导空白：</b>减小 <paramref name="trimRelativeThreshold" />（如 <c>0.15</c>）或增大 <paramref name="trimMaxSearchMs" />（如 <c>300</c>）；想<b>保守</b>就反向调整。</item>
+		/// <item><paramref name="trimRegionStartForPitches" />=<see langword="false" />, <paramref name="trimRegionStartForDrums" />=<see langword="false" /> 可完全关闭修剪，便于对比效果。</item>
+		/// </list>
+		/// </remarks>
 		public static AnalysisResult AnalyzeMediaSegments(
 			List<MediaSegment> segments,
 			double lowFreq = 80,
@@ -10773,7 +10827,13 @@ namespace Otomad.VegasScripts.OtomadHelper.V4 {
 			int jumpWindow = 5,
 			double jumpThreshold = 4.0,
 			double frameDuration = 46.0,
-			double hopDuration = 11.6) {
+			double hopDuration = 11.6,
+			double pitchRangeToleranceSemitones = 1.5,
+			double continuityToleranceSemitones = 0.8,
+			bool trimRegionStartForPitches = true,
+			bool trimRegionStartForDrums = false,
+			double trimMaxSearchMs = 200.0,
+			double trimRelativeThreshold = 0.25) {
 
 			AnalysisResult results = new AnalysisResult();
 			if (segments == null || segments.Count == 0) {
@@ -10792,7 +10852,6 @@ namespace Otomad.VegasScripts.OtomadHelper.V4 {
 					continue;
 				}
 
-				// 统一使用毫秒
 				double totalDurationMs = (double)fullSignal.Length * 1000.0 / fullSignal.SamplingRate;
 				if (totalDurationMs <= 0) {
 					continue;
@@ -10863,9 +10922,11 @@ namespace Otomad.VegasScripts.OtomadHelper.V4 {
 
 					AnalysisResult segmentResult = AnalyzeSignal(
 						segmentSignal, lowFreq, highFreq, medianWindow, jumpWindow, jumpThreshold,
-						frameDuration, hopDuration, false);
+						frameDuration, hopDuration, false,
+						pitchRangeToleranceSemitones, continuityToleranceSemitones,
+						trimRegionStartForPitches, trimRegionStartForDrums, trimMaxSearchMs, trimRelativeThreshold);
 
-					double offsetMs = startMs;   // 毫秒
+					double offsetMs = startMs;
 					foreach (PitchRegion region in segmentResult.PitchRegions) {
 						// AnalyzeSignal 已返回毫秒，直接加偏移
 						region.StartTime += offsetMs;
@@ -10886,12 +10947,13 @@ namespace Otomad.VegasScripts.OtomadHelper.V4 {
 			return results;
 		}
 
-		// ==================== 私有辅助方法 ====================
 		private static List<PitchRegion> DetectPitchRegions(
-		double[] midiValues,
-		double[] rmsValues,
-		double[] timePositions,
-		int frameCount) {
+			double[] midiValues,
+			double[] rmsValues,
+			double[] timePositions,
+			int frameCount,
+			double continuityToleranceSemitones,
+			double pitchRangeToleranceSemitones) {
 
 			const double rmsThreshold = 0.01;
 			List<PitchRegion> regions = new List<PitchRegion>();
@@ -10909,10 +10971,10 @@ namespace Otomad.VegasScripts.OtomadHelper.V4 {
 						currentMidi = midi;
 						currentIndices.Add(i);
 					} else {
-						if (Math.Abs(midi - currentMidi.Value) <= 0.5) {
+						if (Math.Abs(midi - currentMidi.Value) <= continuityToleranceSemitones) {
 							currentIndices.Add(i);
 						} else {
-							AddPitchRegion(regions, currentIndices, midiValues, timePositions);
+							AddPitchRegion(regions, currentIndices, midiValues, timePositions, pitchRangeToleranceSemitones);
 							currentIndices.Clear();
 							currentMidi = midi;
 							currentIndices.Add(i);
@@ -10920,7 +10982,7 @@ namespace Otomad.VegasScripts.OtomadHelper.V4 {
 					}
 				} else {
 					if (currentIndices.Count > 0) {
-						AddPitchRegion(regions, currentIndices, midiValues, timePositions);
+						AddPitchRegion(regions, currentIndices, midiValues, timePositions, pitchRangeToleranceSemitones);
 						currentIndices.Clear();
 						currentMidi = null;
 					}
@@ -10928,7 +10990,7 @@ namespace Otomad.VegasScripts.OtomadHelper.V4 {
 			}
 
 			if (currentIndices.Count > 0) {
-				AddPitchRegion(regions, currentIndices, midiValues, timePositions);
+				AddPitchRegion(regions, currentIndices, midiValues, timePositions, pitchRangeToleranceSemitones);
 			}
 
 			return regions;
@@ -10938,19 +11000,16 @@ namespace Otomad.VegasScripts.OtomadHelper.V4 {
 			List<PitchRegion> regions,
 			List<int> indices,
 			double[] midiValues,
-			double[] timePositions) {
+			double[] timePositions,
+			double pitchRangeToleranceSemitones) {
 
-			if (indices.Count == 0) {
-				return;
-			}
+			if (indices.Count == 0) return;
 
 			double hopDuration = indices.Count > 1 ? timePositions[1] - timePositions[0] : 11.6; // 毫秒
 			double startTime = timePositions[indices[0]];
 			double endTime = timePositions[indices[indices.Count - 1]] + hopDuration;
 			double duration = endTime - startTime;
-			if (duration < 100.0) { // 毫秒
-				return;
-			}
+			if (duration < 100.0) return; // 毫秒
 
 			List<double> midiList = new List<double>();
 			double sumFreq = 0;
@@ -10965,20 +11024,15 @@ namespace Otomad.VegasScripts.OtomadHelper.V4 {
 					freqCount++;
 				}
 			}
-			if (midiList.Count == 0) {
-				return;
-			}
+			if (midiList.Count == 0) return;
 
 			midiList.Sort();
 			double minMidi = midiList[0];
 			double maxMidi = midiList[midiList.Count - 1];
-			if (maxMidi - minMidi > 1.0) {
-				return;
-			}
+			if (maxMidi - minMidi > pitchRangeToleranceSemitones) return;
 
 			double avgFreq = freqCount > 0 ? sumFreq / freqCount : 0;
 			double midiNote = 69 + 12 * Math.Log(avgFreq / 440.0, 2);
-			int midiNote_int = (int)Math.Round(midiNote);
 
 			regions.Add(new PitchRegion {
 				StartTime = startTime,
@@ -11088,6 +11142,75 @@ namespace Otomad.VegasScripts.OtomadHelper.V4 {
 				case 49: case 51: case 52: case 55: case 57: case 59: return DrumSound.Crash;
 				default: return DrumSound.Null;
 			}
+		}
+
+		/// <summary>
+		/// 将区域起点向后移动到区域内第一个"音量明显起来"的帧，从而去掉起始处的短暂低音量段。
+		/// 若区域开头音量已经足够大，则保持原起点不变。
+		/// </summary>
+		private static double TrimStartToOnset(
+			double startTimeMs,
+			double endTimeMs,
+			double[] rmsValues,
+			double[] timePositions,
+			int frameCount,
+			double hopDurationMs,
+			double maxSearchMs,
+			double relativeThreshold) {
+
+			if (frameCount <= 0 || timePositions.Length == 0) {
+				return startTimeMs;
+			}
+
+			// 定位起始帧
+			int startIdx = -1;
+			for (int i = 0; i < frameCount; i++) {
+				if (timePositions[i] >= startTimeMs - hopDurationMs * 0.5) {
+					startIdx = i;
+					break;
+				}
+			}
+			if (startIdx < 0) {
+				return startTimeMs;
+			}
+
+			// 定位结束帧
+			int endIdx = startIdx;
+			for (int i = startIdx; i < frameCount; i++) {
+				if (timePositions[i] <= endTimeMs + hopDurationMs * 0.5) {
+					endIdx = i;
+				} else {
+					break;
+				}
+			}
+
+			// 区域内最大 RMS
+			double maxRms = 0;
+			for (int i = startIdx; i <= endIdx; i++) {
+				if (rmsValues[i] > maxRms) {
+					maxRms = rmsValues[i];
+				}
+			}
+			if (maxRms <= 0) {
+				return startTimeMs;
+			}
+
+			double threshold = maxRms * relativeThreshold;
+			int maxSearchFrames = (int)Math.Round(maxSearchMs / hopDurationMs);
+			if (maxSearchFrames < 1) {
+				maxSearchFrames = 1;
+			}
+			int searchEnd = Math.Min(endIdx, startIdx + maxSearchFrames);
+
+			for (int i = startIdx; i <= searchEnd; i++) {
+				if (rmsValues[i] >= threshold) {
+					if (timePositions[i] > startTimeMs) {
+						return timePositions[i];
+					}
+					return startTimeMs;
+				}
+			}
+			return startTimeMs;
 		}
 	}
 
