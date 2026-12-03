@@ -5,13 +5,13 @@
 	<h1>VegasScripts</h1>
 	<p>
 		<img src="https://img.shields.io/badge/STATE-STABLE-green?style=flat-square" alt="State" />
-		<img src="https://img.shields.io/badge/VERSION-4.66.11.0-orange?style=flat-square" alt="Version" />
+		<img src="https://img.shields.io/badge/VERSION-4.72.4.0-orange?style=flat-square" alt="Version" />
 		<img src="https://img.shields.io/github/downloads/otomad/OtomadHelper/total.svg?style=flat-square&label=DOWNLOADS" alt="Downloads">
 	</p>
 </div>
 <div align="center">
 	<h2>Otomad Helper</h2>
-	<p><b><i>Ranne</i></b></p>
+	<!-- <p><b><i>Ranne</i></b></p> -->
 	<p><a href="https://github.com/otomad/OtomadHelper/releases/latest"><img src="https://img.shields.io/badge/-Get%20the%20download%20link%20now!-brightgreen?style=for-the-badge&logo=data:image/svg+xml;base64,PHN2ZyByb2xlPSJpbWciIHZpZXdCb3g9IjAgMCAyNCAyNCIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj48cGF0aCBkPSJNMTEuMiAwYS44LjggMCAwIDAtLjguOHYxMS40TDcuMjYgOS40NGEuODAzLjgwMyAwIDAgMC0xLjEzLjA3NGwtMS4wNSAxLjJhLjguOCAwIDAgMCAuMDczIDEuMTNsNi4zMyA1LjU0YS43OTUuNzk1IDAgMCAwIDEuMDUgMGw2LjMyLTUuNTRhLjguOCAwIDAgMCAuMDc0LTEuMTNsLTEuMDUtMS4yYS44MDQuODA0IDAgMCAwLTEuMTMtLjA3NGwtMy4xNCAyLjc2Vi44YS44LjggMCAwIDAtLjgtLjh6bS04IDIwLjhhLjguOCAwIDAgMC0uOC44djEuNmEuOC44IDAgMCAwIC44LjhoMTcuNmEuOC44IDAgMCAwIC44LS44di0xLjZhLjguOCAwIDAgMC0uOC0uOHoiIGZpbGw9IndoaXRlIi8+PC9zdmc+" alt="Download" /></a></p>
 
 **English** | [简体中文](README_zh-CN.md) | [繁體中文](README_zh-TW.md) | [日本語](README_ja-JP.md) | [Tiếng Việt](README_vi-VN.md) | [Bahasa Indo](README_id-ID.md)
@@ -38,7 +38,7 @@
 
 The script is redeveloped based on the original author [@Chaosinism](https://github.com/Chaosinism)'s open source code and uses the NAudio library.
 
-It can also be used to make YTP, Sonar Effect, Datamosh. And Lyrics/Karaoke, Manual Vocaloid/Sentence Mixing, Shupelunker Tactics, etc. will be supported in the future.
+It can also be used to make YTP, Sonar Effects, Datamosh, Shupelunker Tactics, Tartar Tactics. And Lyrics/Karaoke, Manual Vocaloid/Sentence Mixing, etc. will be supported in the future.
 
 The store will be supported for downloading related templates in the future.
 
@@ -48,6 +48,8 @@ The related features of YTP refer to [YTP+](https://github.com/YTP-Plus).
 
 Camera Shake feature refer to [VegasShakeScript](https://github.com/tmarplatt/VegasScripts).
 
+Chorus Crisp feature refer to [Chorus Crisp](https://github.com/composition-cassidy/ChorusCrisp).
+
 **Sister Projects:** [om midi for After Effects](https://github.com/otomad/om_midi).
 
 ### Translators
@@ -55,21 +57,23 @@ Camera Shake feature refer to [VegasShakeScript](https://github.com/tmarplatt/Ve
 * Indonesian translation provided by [@AdeEdogawa](https://github.com/AdeEdogawa) and @JujunG.
 
 ### Usage
+[**Click here to read the documentation!**](https://otomadhelper.readthedocs.io/)
+
 Select the source track event in the track window, or select source media file in media pool window, or browse another media file (in the script configure form), then open the script to configure and generate.
 
 You can add scripts as toolbar buttons rather than having to click inside the *Tools > Scripting* submenu, by adding them to the toolbar using the *Options > Customize Toolbar* menu.
 
-You can also read the [documentation](https://otomadhelper.readthedocs.io/v4/introduction.html) *(English)* and watch [@Cassidy](https://github.com/composition-cassidy)'s [tutorial video](https://www.youtube.com/watch?v=8vSpzgL_86A) *(English)*, @GreenBean's [tutorial video](https://www.youtube.com/watch?v=fVWfUAf063o) *(English)*, [@Cyahega](https://github.com/cyahega)'s [tutorial video](https://www.youtube.com/watch?v=vLqYIaw0hMc) *(Vietnamese)*.
+<!-- You can also read the [documentation](https://otomadhelper.readthedocs.io/v4/introduction.html) *(English)* and watch [@Cassidy](https://github.com/composition-cassidy)'s [tutorial video](https://www.youtube.com/watch?v=8vSpzgL_86A) *(English)*, @GreenBean's [tutorial video](https://www.youtube.com/watch?v=fVWfUAf063o) *(English)*, [@Cyahega](https://github.com/cyahega)'s [tutorial video](https://www.youtube.com/watch?v=vLqYIaw0hMc) *(Vietnamese)*. -->
 
 [Click here to see an introduction to using Datamosh](Datamosh/README.md). You can also [watch the video](https://www.youtube.com/watch?v=6D2lW6H0bb8) *(English)*.
 
 ### Install
 1. [Download](https://github.com/otomad/OtomadHelper/releases/latest) the latest version of this script.
 2. Unzip **ALL** the files in the zip file you've just downloaded to the "Script Menu" folder in the Vegas installation directory.
-> (ie. C:\\Program Files\\BorisFX\\Vegas Pro 2026\\Script Menu)
-3. Make sure that the DLL file `(DLL\NAudio.dll)` is not locked. **Specific steps:**
+> (ie. C:\\Program Files\\BorisFX\\Vegas Pro 2027\\Script Menu)
+3. Make sure that the DLL files `(e.g. DLL\NAudio.dll)` are not locked. **Specific steps:**
 	1. In the Vegas installation directory, enter folder `Script Menu\DLL`.
-	2. Right-click the NAudio.dll file and select Properties.
+	2. Right-click each dll files and select Properties.
 	3. If you see the "Unblock" button (Windows 7/8.x) or checkbox (Windows 10+), click or check it.
 	4. Click OK button and you're done.
 4. Open the Vegas Pro to launch it. Select menu *Tools > Scripting > Otomad Helper* to open.
@@ -140,16 +144,19 @@ If you use this script, the script will use the following permissions.
 * [Mark Heath's **NAudio** .NET Audio Library](https://github.com/naudio/NAudio)
 * [Ben Brown, Kiwifruitdev, Nuppington's **YTP+**](https://github.com/YTP-Plus)
 * [Edward's **JETDV** Scripts](https://www.jetdv.com/)
-* [Vegas Pro Scripting **Forum**](https://www.vegascreativesoftware.info/us/vegas-pro-forum/scripting/)
+* [BorisFX's Vegas Pro Scripting **Forum**](https://forum.borisfx.com/c/vegas-pro/vegas-scripting/60)
 * [Opulos's **Alpha Color Dialog**](https://sourceforge.net/projects/alpha-color-dialog/)
-* [Ookii Dialogs WinForms **Progress Dialog**](https://github.com/ookii-dialogs/ookii-dialogs-winforms)
+* [Ookii Dialogs WinForms **Dialogs**](https://github.com/ookii-dialogs/ookii-dialogs-winforms)
 * [Delthas's **Vegas Datamosh**](https://github.com/delthas/vegas-datamosh)
 * [Tmarplatt's **VegasShakeScript**](https://github.com/tmarplatt/VegasScripts)
+* [Tim Sharii's **NWaves** Audio DSP Library](https://github.com/naudio/NAudio)
+* [Wcz's **Cutie** which provided move and duplicate tracks native APIs](https://github.com/wcz123694578/Cutie)
+* [Krasen M's **Chorus Crisp**](https://github.com/composition-cassidy/ChorusCrisp)
 
 <!-- ### Logo
 Inspired by:
 * [@Hibato Sakuno](https://space.bilibili.com/13084550)
-* [@Sufei-King](https://space.bilibili.com/8569439) -->
+* [@Sufei-King](https://space.bilibili.com/8569439)
 
 ### Help and Troubleshooting
 **My documentations:** *(Chinese)*
@@ -163,7 +170,7 @@ Inspired by:
 * [Tutorial video (v0.1)](https://www.bilibili.com/video/av22226321)
 
 **Chaosinism's original documentations:** *(Japanese)*
-* [Documentation (v0.1) (bowlroll)](https://bowlroll.net/user/261124)
+* [Documentation (v0.1) (bowlroll)](https://bowlroll.net/user/261124) -->
 
 ### License
 | Project | License |
@@ -179,25 +186,33 @@ Inspired by:
 | FFmpeg | LGPL + GPL |
 | Avidemux | GPL |
 | Xvid codec | GPL |
+| NWaves | MIT |
+| Chorus Crisp | Custom License |
 
 ---
 
 <br />
-<h2 align="center">General Instructions (for commonly all scripts)</h2>
+<h2 align="center">General Instructions (Applies to All Scripts)</h2>
 
 ### Tips
-Various scripts for MAGIX VEGAS and BorisFX Vegas **(v14 and above)**.
 
-Compilation note for Sony Vegas **(v13 and under)**:
-* The namespace name of the *.NET assembly* has changed from `Sony.Vegas` to `ScriptPortal.Vegas` in **v14 and onward**.
-	* Change **`using ScriptPortal.Vegas;`** to **`using Sony.Vegas;`** in the scripts to compile for **v13**.
-* Actually, the scripts are not supported **v12 and under**.
+These scripts are designed for **BorisFX's Vegas Pro** (v2026 and later).\
+This also applies to MAGIX's VEGAS PRO (v14 – 23)
+
+**Note for Sony Vegas (v13 and earlier):**
+- The .NET assembly namespace changed from `Sony.Vegas` to `ScriptPortal.Vegas` starting with v14.
+- To compile these scripts for Vegas v13, change **`using ScriptPortal.Vegas;`** to **`using Sony.Vegas;`**.
+- The scripts are **not supported** on Vegas v12 and below.
+
+### Installation
+
+Place the scripts in the Vegas installation directory under the **“Script Menu”** folder.
 
 ### Install
 * Scripts belong in the Vegas install directory, in the "Script Menu" folder.
-	* (ie. C:\\Program Files\\BorisFX\\Vegas Pro 2026\\Script Menu)
+	* (ie. C:\\Program Files\\BorisFX\\Vegas Pro 2027\\Script Menu)
 * Some scripts require additional DLLs, put them in a "DLL" folder in the "Script Menu" folder.
-	* (ie. C:\\Program Files\\BorisFX\\Vegas Pro 2026\\Script Menu\\DLL)
+	* (ie. C:\\Program Files\\BorisFX\\Vegas Pro 2027\\Script Menu\\DLL)
 * Make sure that the DLL files (such as `DLL\NAudio.dll`) are not blocked.
 
 </div>
