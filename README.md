@@ -62,7 +62,7 @@ You can also read the [documentation](https://otomadhelper.readthedocs.io/v4/int
 ### Install
 1. [Download](https://github.com/otomad/OtomadHelper/releases/latest) the latest version of this script.
 2. Unzip **ALL** the files in the zip file you've just downloaded to the "Script Menu" folder in the Vegas installation directory.
-> (ie. C:\\Program Files\\BorisFX\\Vegas Pro 2026\\Script Menu)
+> (ie. C:\\Program Files\\BorisFX\\Vegas Pro 2027\\Script Menu)
 3. Make sure that the DLL file `(DLL\NAudio.dll)` is not locked. **Specific steps:**
 	1. In the Vegas installation directory, enter folder `Script Menu\DLL`.
 	2. Right-click the NAudio.dll file and select Properties.
@@ -138,7 +138,7 @@ If you use this script, the script will use the following permissions.
 * [Edward's **JETDV** Scripts](https://www.jetdv.com/)
 * [BorisFX's Vegas Pro Scripting **Forum**](https://forum.borisfx.com/c/vegas-pro/vegas-scripting/60)
 * [Opulos's **Alpha Color Dialog**](https://sourceforge.net/projects/alpha-color-dialog/)
-* [Ookii Dialogs WinForms **Progress Dialog**](https://github.com/ookii-dialogs/ookii-dialogs-winforms)
+* [Ookii Dialogs WinForms **Dialogs**](https://github.com/ookii-dialogs/ookii-dialogs-winforms)
 * [Delthas's **Vegas Datamosh**](https://github.com/delthas/vegas-datamosh)
 * [Tmarplatt's **VegasShakeScript**](https://github.com/tmarplatt/VegasScripts)
 
@@ -197,7 +197,7 @@ Place the scripts in the Vegas installation directory under the **“Script Menu
 
 ### Install
 * Scripts belong in the Vegas install directory, in the "Script Menu" folder.
-	* (ie. C:\\Program Files\\BorisFX\\Vegas Pro 2026\\Script Menu)
+	* (ie. C:\\Program Files\\BorisFX\\Vegas Pro 2027\\Script Menu)
 * Some scripts require additional DLLs, put them in a "DLL" folder in the "Script Menu" folder.
-	* (ie. C:\\Program Files\\BorisFX\\Vegas Pro 2026\\Script Menu\\DLL)
+	* (ie. C:\\Program Files\\BorisFX\\Vegas Pro 2027\\Script Menu\\DLL)
 * Make sure that the DLL files (such as `DLL\NAudio.dll`) are not blocked.
