@@ -60,15 +60,17 @@ function Update-UndefinedSymbols {
 }
 
 $infos = @{
-	# VegasVersions    = (16..23 -join "") + 26;
-	VegasVersions    = @(16, 2026) -join "-";
+	VegasVersions    = @(23, 2027) -join "-";
 	UndefinedSymbols = @();
 }, @{
+	VegasVersions    = 16..22 -join "";
+	UndefinedSymbols = @("VER_GEQ_23");
+}, @{
 	VegasVersions    = 14..15 -join "";
-	UndefinedSymbols = @("VER_GEQ_16");
+	UndefinedSymbols = @("VER_GEQ_23", "VER_GEQ_16");
 }, @{
 	VegasVersions    = 13;
-	UndefinedSymbols = @("VER_GEQ_16", "VER_GEQ_14");
+	UndefinedSymbols = @("VER_GEQ_23", "VER_GEQ_16", "VER_GEQ_14");
 }
 
 $version = [Regex]::New("(?<=VERSION-)[\d\.]+").Match((Get-Content -Path '..\README.md' -Encoding UTF8)).Value
@@ -76,9 +78,11 @@ $version = [Regex]::New("(?<=VERSION-)[\d\.]+").Match((Get-Content -Path '..\REA
 Remove-Item "*.*"
 for ($i = 0; $i -lt $infos.Count; $i++) {
 	$info = $infos[$i]
-	Copy-Item (Use-SrcPath "release_package_template.zip"), (Use-SrcPath "Otomad Helper.cs") -Destination "."
+	$isGe23 = ([String]$info.VegasVersions).StartsWith("23")
+	$templateZip = $(If ($isGe23) {"release_package_template.zip"} Else {"release_package_template_lt_23.zip"})
+	Copy-Item (Use-SrcPath $templateZip), (Use-SrcPath "Otomad Helper.cs") -Destination "."
 	Update-UndefinedSymbols "Otomad Helper.cs" $info.UndefinedSymbols
-	Add-ToZip "release_package_template.zip" "Otomad Helper.cs"
-	Rename-Item -Path "release_package_template.zip" -NewName ([String]$i + "_otomad_helper_v" + $version + "_vegas" + [string]$info.VegasVersions + ".zip")
+	Add-ToZip $templateZip "Otomad Helper.cs"
+	Rename-Item -Path $templateZip -NewName ([String]$i + "_otomad_helper_v" + $version + "_vegas" + [String]$info.VegasVersions + ".zip")
 	Remove-Item "Otomad Helper.cs"
 }
