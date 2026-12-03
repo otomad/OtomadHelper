@@ -140,6 +140,11 @@
             Major or Minor key
             </summary>
         </member>
+        <member name="P:NAudio.Midi.KeySignatureEvent.KeyName">
+            <summary>
+            The musical key name represented by this event (for example Bb major, C# minor)
+            </summary>
+        </member>
         <member name="M:NAudio.Midi.KeySignatureEvent.ToString">
             <summary>
             Describes this event
@@ -379,7 +384,9 @@
             Constructs a MidiEvent from a BinaryStream
             </summary>
             <param name="br">The binary stream of MIDI data</param>
-            <param name="previous">The previous MIDI event (pass null for first event)</param>
+            <param name="previous">The previous channel-voice MIDI event used to resolve
+            running status. Pass null if no channel-voice event has been read yet; meta and
+            sysex events do not update running status and should not be passed here.</param>
             <returns>A new MidiEvent</returns>
         </member>
         <member name="M:NAudio.Midi.MidiEvent.GetAsShortMessage">
@@ -1447,6 +1454,19 @@
             Represents a MIDI sysex message
             </summary>
         </member>
+        <member name="M:NAudio.Midi.SysexEvent.#ctor">
+            <summary>
+            Creates a new sysex event
+            </summary>
+        </member>
+        <member name="M:NAudio.Midi.SysexEvent.#ctor(System.Int64,System.Byte[])">
+            <summary>
+            Creates a new sysex event with the specified payload.
+            Payload data should not include the 0xF0 status byte or the 0xF7 terminator byte.
+            </summary>
+            <param name="absoluteTime">Absolute time of this event</param>
+            <param name="data">Sysex payload bytes (excluding 0xF0/0xF7)</param>
+        </member>
         <member name="M:NAudio.Midi.SysexEvent.ReadSysexEvent(System.IO.BinaryReader)">
             <summary>
             Reads a sysex message from a MIDI stream
@@ -1602,8 +1622,7 @@
         </member>
         <member name="P:NAudio.Midi.TimeSignatureEvent.Denominator">
             <summary>
-            Denominator (Beat unit),
-            1 means 2, 2 means 4 (crochet), 3 means 8 (quaver), 4 means 16 and 5 means 32
+            Denominator (Beat unit), stored as power-of-two exponent (dd), where denominator is 2^dd
             </summary>
         </member>
         <member name="P:NAudio.Midi.TimeSignatureEvent.TicksInMetronomeClick">

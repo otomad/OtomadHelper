@@ -2011,6 +2011,18 @@
             Indicates playback has stopped automatically
             </summary>
         </member>
+        <member name="P:NAudio.Wave.WaveOutEvent.DeviceCount">
+            <summary>
+            Returns the number of Wave Out devices available in the system
+            </summary>
+        </member>
+        <member name="M:NAudio.Wave.WaveOutEvent.GetCapabilities(System.Int32)">
+            <summary>
+            Retrieves the capabilities of a waveOut device
+            </summary>
+            <param name="devNumber">Device to test</param>
+            <returns>The WaveOut device capabilities</returns>
+        </member>
         <member name="P:NAudio.Wave.WaveOutEvent.DesiredLatency">
             <summary>
             Gets or sets the desired latency in milliseconds

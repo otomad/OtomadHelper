@@ -263,7 +263,11 @@
             </summary>
             <param name="sampleRate">Sample Rate</param>
             <param name="cutoffFrequency">Cut-off Frequency</param>
-            <param name="q">Bandwidth</param>
+            <param name="q">Q (quality factor). Use 1/sqrt(2) ≈ 0.707 for a Butterworth response
+            (maximally flat passband, no peaking) — the recommended default for a clean low-pass.
+            Larger values produce a resonant peak at the cutoff; smaller values give a more
+            gradual roll-off into the cutoff. The slope above the cutoff is ~12 dB/octave
+            regardless of Q — cascade biquads in series for a steeper roll-off.</param>
         </member>
         <member name="M:NAudio.Dsp.BiQuadFilter.SetPeakingEq(System.Single,System.Single,System.Single,System.Single)">
             <summary>
@@ -271,48 +275,87 @@
             </summary>
             <param name="sampleRate">Sample Rate</param>
             <param name="centreFrequency">Centre Frequency</param>
-            <param name="q">Bandwidth (Q)</param>
+            <param name="q">Q (quality factor). Higher Q gives a narrower peak around the centre
+            frequency; lower Q gives a wider, gentler bell.</param>
             <param name="dbGain">Gain in decibels</param>
         </member>
         <member name="M:NAudio.Dsp.BiQuadFilter.SetHighPassFilter(System.Single,System.Single,System.Single)">
             <summary>
             Set this as a high pass filter
             </summary>
+            <param name="sampleRate">Sample Rate</param>
+            <param name="cutoffFrequency">Cut-off Frequency</param>
+            <param name="q">Q (quality factor). Use 1/sqrt(2) ≈ 0.707 for a Butterworth response
+            (maximally flat passband, no peaking) — the recommended default for a clean high-pass.
+            Larger values produce a resonant peak at the cutoff; smaller values give a more
+            gradual roll-off into the cutoff. The slope below the cutoff is ~12 dB/octave
+            regardless of Q — cascade biquads in series for a steeper roll-off.</param>
         </member>
         <member name="M:NAudio.Dsp.BiQuadFilter.LowPassFilter(System.Single,System.Single,System.Single)">
             <summary>
             Create a low pass filter
             </summary>
+            <param name="sampleRate">Sample Rate</param>
+            <param name="cutoffFrequency">Cut-off Frequency</param>
+            <param name="q">Q (quality factor). Use 1/sqrt(2) ≈ 0.707 for a Butterworth response
+            (maximally flat passband, no peaking). The slope above the cutoff is ~12 dB/octave
+            regardless of Q — cascade biquads in series for a steeper roll-off.</param>
         </member>
         <member name="M:NAudio.Dsp.BiQuadFilter.HighPassFilter(System.Single,System.Single,System.Single)">
             <summary>
             Create a High pass filter
             </summary>
+            <param name="sampleRate">Sample Rate</param>
+            <param name="cutoffFrequency">Cut-off Frequency</param>
+            <param name="q">Q (quality factor). Use 1/sqrt(2) ≈ 0.707 for a Butterworth response
+            (maximally flat passband, no peaking). The slope below the cutoff is ~12 dB/octave
+            regardless of Q — cascade biquads in series for a steeper roll-off.</param>
         </member>
         <member name="M:NAudio.Dsp.BiQuadFilter.BandPassFilterConstantSkirtGain(System.Single,System.Single,System.Single)">
             <summary>
             Create a bandpass filter with constant skirt gain
             </summary>
+            <param name="sampleRate">Sample Rate</param>
+            <param name="centreFrequency">Centre Frequency</param>
+            <param name="q">Q (quality factor). Higher Q gives a narrower band; lower Q gives a
+            wider band. Peak gain at the centre frequency equals Q.</param>
         </member>
         <member name="M:NAudio.Dsp.BiQuadFilter.BandPassFilterConstantPeakGain(System.Single,System.Single,System.Single)">
             <summary>
             Create a bandpass filter with constant peak gain
             </summary>
+            <param name="sampleRate">Sample Rate</param>
+            <param name="centreFrequency">Centre Frequency</param>
+            <param name="q">Q (quality factor). Higher Q gives a narrower band; lower Q gives a
+            wider band. Peak gain at the centre frequency is 0 dB regardless of Q.</param>
         </member>
         <member name="M:NAudio.Dsp.BiQuadFilter.NotchFilter(System.Single,System.Single,System.Single)">
             <summary>
             Creates a notch filter
             </summary>
+            <param name="sampleRate">Sample Rate</param>
+            <param name="centreFrequency">Centre Frequency</param>
+            <param name="q">Q (quality factor). Higher Q gives a narrower notch; lower Q gives a
+            wider notch.</param>
         </member>
         <member name="M:NAudio.Dsp.BiQuadFilter.AllPassFilter(System.Single,System.Single,System.Single)">
             <summary>
-            Creaes an all pass filter
+            Creates an all pass filter
             </summary>
+            <param name="sampleRate">Sample Rate</param>
+            <param name="centreFrequency">Centre Frequency</param>
+            <param name="q">Q (quality factor). Controls how sharply the phase transitions
+            around the centre frequency.</param>
         </member>
         <member name="M:NAudio.Dsp.BiQuadFilter.PeakingEQ(System.Single,System.Single,System.Single,System.Single)">
             <summary>
             Create a Peaking EQ
             </summary>
+            <param name="sampleRate">Sample Rate</param>
+            <param name="centreFrequency">Centre Frequency</param>
+            <param name="q">Q (quality factor). Higher Q gives a narrower peak around the centre
+            frequency; lower Q gives a wider, gentler bell.</param>
+            <param name="dbGain">Gain in decibels</param>
         </member>
         <member name="M:NAudio.Dsp.BiQuadFilter.LowShelf(System.Single,System.Single,System.Single,System.Single)">
             <summary>
@@ -475,13 +518,13 @@
             <param name="frameSize">Frame size (e.g. 1024)</param>
             <returns>Multiplier for Hann window</returns>
         </member>
-        <member name="M:NAudio.Dsp.FastFourierTransform.BlackmannHarrisWindow(System.Int32,System.Int32)">
+        <member name="M:NAudio.Dsp.FastFourierTransform.BlackmanHarrisWindow(System.Int32,System.Int32)">
             <summary>
             Applies a Blackman-Harris Window
             </summary>
             <param name="n">Index into frame</param>
             <param name="frameSize">Frame size (e.g. 1024)</param>
-            <returns>Multiplier for Blackmann-Harris window</returns>
+            <returns>Multiplier for Blackman-Harris window</returns>
         </member>
         <member name="T:NAudio.Dsp.ImpulseResponseConvolution">
             <summary>
@@ -647,11 +690,11 @@
             <param name="size"></param>
             <returns></returns>
         </member>
-        <member name="M:NAudio.Wave.Id3v2Tag.CreateId3v2TagHeader(System.Collections.Generic.IEnumerable{System.Byte[]})">
+        <member name="M:NAudio.Wave.Id3v2Tag.CreateId3v2TagHeader(System.Int32)">
             <summary>
             Creates the Id3v2 tag header and returns is as a byte array.
             </summary>
-            <param name="frames">The Id3v2 frames that will be included in the file. This is used to calculate the ID3v2 tag size.</param>
+            <param name="size">The sum of all frame sizes included in the tag.</param>
             <returns></returns>
         </member>
         <member name="M:NAudio.Wave.Id3v2Tag.CreateId3v2TagStream(System.Collections.Generic.IEnumerable{System.Collections.Generic.KeyValuePair{System.String,System.String}})">
@@ -660,6 +703,13 @@
             </summary>
             <param name="tags"></param>
             <returns></returns>
+        </member>
+        <member name="M:NAudio.Wave.Id3v2Tag.TrySkipTag(System.IO.Stream)">
+            <summary>
+            Attempts to skip an ID3v2 tag at the current position in the stream.
+            </summary>
+            <param name="input">The stream to read from.</param>
+            <returns>True if an ID3v2 tag was found and skipped, false otherwise.</returns>
         </member>
         <member name="P:NAudio.Wave.Id3v2Tag.RawData">
             <summary>
@@ -3186,11 +3236,17 @@
             <param name="offset">the offset from which to start writing</param>
             <param name="count">the number of bytes to write</param>
         </member>
-        <member name="M:NAudio.Wave.AiffFileWriter.WriteSample(System.Single)">
+        <member name="M:NAudio.Wave.AiffFileWriter.ConvertFloatTo32BitPcm(System.Single)">
             <summary>
             Writes a single sample to the Aiff file
             </summary>
             <param name="sample">the sample to write (assumed floating point with 1.0f as max value)</param>
+        </member>
+        <member name="M:NAudio.Wave.AiffFileWriter.WriteSample(System.Single)">
+            <summary>
+            Writes a single sample to the AIFF file.
+            </summary>
+            <param name="sample">The sample value, between -1.0f and 1.0f.</param>
         </member>
         <member name="M:NAudio.Wave.AiffFileWriter.WriteSamples(System.Single[],System.Int32,System.Int32)">
             <summary>
@@ -3304,9 +3360,9 @@
         </member>
         <member name="M:NAudio.Wave.BwfWriter.#ctor(System.String,NAudio.Wave.WaveFormat,NAudio.Wave.BextChunkInfo)">
             <summary>
-            Createa a new BwfWriter
+            Creates a new BwfWriter
             </summary>
-            <param name="filename">Rarget filename</param>
+            <param name="filename">Target filename</param>
             <param name="format">WaveFormat</param>
             <param name="bextChunkInfo">Chunk information</param>
         </member>
@@ -3324,6 +3380,12 @@
             <summary>
             Disposes this writer
             </summary>
+        </member>
+        <member name="M:NAudio.Wave.BwfWriter.Dispose(System.Boolean)">
+            <summary>
+            Protected dispose method for proper resource cleanup
+            </summary>
+            <param name="disposing">True if called from Dispose, false if called from finalizer</param>
         </member>
         <member name="T:NAudio.Wave.CueWaveFileWriter">
             <summary>
@@ -4103,11 +4165,12 @@
             Now backed by a circular buffer
             </summary>
         </member>
-        <member name="M:NAudio.Wave.BufferedWaveProvider.#ctor(NAudio.Wave.WaveFormat)">
+        <member name="M:NAudio.Wave.BufferedWaveProvider.#ctor(NAudio.Wave.WaveFormat,System.Nullable{System.TimeSpan})">
             <summary>
             Creates a new buffered WaveProvider
             </summary>
             <param name="waveFormat">WaveFormat</param>
+            <param name="bufferDuration">Buffer duration (defaults to 5 seconds)</param>
         </member>
         <member name="P:NAudio.Wave.BufferedWaveProvider.ReadFully">
             <summary>
@@ -5489,6 +5552,12 @@
             Gets or sets the current position in the stream
             </summary>
         </member>
+        <member name="M:NAudio.Wave.WaveOffsetStream.RepositionSourceStream">
+            <summary>
+            Repositions the source stream based on current position, sourceOffset, and audioStartPosition.
+            Must be called while holding lockObject.
+            </summary>
+        </member>
         <member name="M:NAudio.Wave.WaveOffsetStream.Read(System.Byte[],System.Int32,System.Int32)">
             <summary>
             Reads bytes from this wave stream
@@ -5576,7 +5645,9 @@
         </member>
         <member name="P:NAudio.Wave.WaveStream.CurrentTime">
             <summary>
-            The current position in the stream in Time format
+            The current position in the stream in Time format.
+            On set, the resulting byte position is rounded down to a multiple of
+            <see cref="P:NAudio.Wave.WaveStream.BlockAlign"/> so the stream stays on a valid block boundary.
             </summary>
         </member>
         <member name="P:NAudio.Wave.WaveStream.TotalTime">

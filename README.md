@@ -12,7 +12,18 @@
 <div align="center">
 	<h2>Otomad Helper</h2>
 	<!-- <p><b><i>Ranne</i></b></p> -->
-	<p><a href="https://github.com/otomad/OtomadHelper/releases/latest"><img src="https://img.shields.io/badge/-Get%20the%20download%20link%20now!-brightgreen?style=for-the-badge&logo=data:image/svg+xml;base64,PHN2ZyByb2xlPSJpbWciIHZpZXdCb3g9IjAgMCAyNCAyNCIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj48cGF0aCBkPSJNMTEuMiAwYS44LjggMCAwIDAtLjguOHYxMS40TDcuMjYgOS40NGEuODAzLjgwMyAwIDAgMC0xLjEzLjA3NGwtMS4wNSAxLjJhLjguOCAwIDAgMCAuMDczIDEuMTNsNi4zMyA1LjU0YS43OTUuNzk1IDAgMCAwIDEuMDUgMGw2LjMyLTUuNTRhLjguOCAwIDAgMCAuMDc0LTEuMTNsLTEuMDUtMS4yYS44MDQuODA0IDAgMCAwLTEuMTMtLjA3NGwtMy4xNCAyLjc2Vi44YS44LjggMCAwIDAtLjgtLjh6bS04IDIwLjhhLjguOCAwIDAgMC0uOC44djEuNmEuOC44IDAgMCAwIC44LjhoMTcuNmEuOC44IDAgMCAwIC44LS44di0xLjZhLjguOCAwIDAgMC0uOC0uOHoiIGZpbGw9IndoaXRlIi8+PC9zdmc+" alt="Download" /></a></p>
+	<p>
+		<a href="https://github.com/otomad/OtomadHelper/releases/latest">
+			<img src="https://img.shields.io/badge/-Get%20the%20download%20link%20now!-brightgreen?style=for-the-badge&logo=data:image/svg+xml;base64,PHN2ZyByb2xlPSJpbWciIHZpZXdCb3g9IjAgMCAyNCAyNCIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj48cGF0aCBkPSJNMTEuMiAwYS44LjggMCAwIDAtLjguOHYxMS40TDcuMjYgOS40NGEuODAzLjgwMyAwIDAgMC0xLjEzLjA3NGwtMS4wNSAxLjJhLjguOCAwIDAgMCAuMDczIDEuMTNsNi4zMyA1LjU0YS43OTUuNzk1IDAgMCAwIDEuMDUgMGw2LjMyLTUuNTRhLjguOCAwIDAgMCAuMDc0LTEuMTNsLTEuMDUtMS4yYS44MDQuODA0IDAgMCAwLTEuMTMtLjA3NGwtMy4xNCAyLjc2Vi44YS44LjggMCAwIDAtLjgtLjh6bS04IDIwLjhhLjguOCAwIDAgMC0uOC44djEuNmEuOC44IDAgMCAwIC44LjhoMTcuNmEuOC44IDAgMCAwIC44LS44di0xLjZhLjguOCAwIDAgMC0uOC0uOHoiIGZpbGw9IndoaXRlIi8+PC9zdmc+" alt="Download" />
+		</a>
+		<a href="https://otomadhelper.readthedocs.io/">
+			<picture>
+				<source media="(prefers-color-scheme: dark)" srcset="https://img.shields.io/badge/-Read%20the%20Docs!-ffffff?logoColor=black&style=for-the-badge&logo=readthedocs" />
+				<source media="(prefers-color-scheme: light)" srcset="https://img.shields.io/badge/-Read%20the%20Docs!-000000?style=for-the-badge&logo=readthedocs" />
+				<img src="https://img.shields.io/badge/-Read%20the%20Docs!-000000?style=for-the-badge&logo=readthedocs" alt="Read the Docs" />
+			</picture>
+		</a>
+	</p>
 
 **English** | [简体中文](README_zh-CN.md) | [繁體中文](README_zh-TW.md) | [日本語](README_ja-JP.md) | [Tiếng Việt](README_vi-VN.md) | [Bahasa Indo](README_id-ID.md)
 </div>
@@ -57,7 +68,7 @@ Chorus Crisp feature refer to [Chorus Crisp](https://github.com/composition-cass
 * Indonesian translation provided by [@AdeEdogawa](https://github.com/AdeEdogawa) and @JujunG.
 
 ### Usage
-[**Click here to read the documentation!**](https://otomadhelper.readthedocs.io/)
+[**Click here to read the documentation!**](https://otomadhelper.readthedocs.io/v4/introduction.html)
 
 Select the source track event in the track window, or select source media file in media pool window, or browse another media file (in the script configure form), then open the script to configure and generate.
 
@@ -150,7 +161,8 @@ If you use this script, the script will use the following permissions.
 * [Delthas's **Vegas Datamosh**](https://github.com/delthas/vegas-datamosh)
 * [Tmarplatt's **VegasShakeScript**](https://github.com/tmarplatt/VegasScripts)
 * [Tim Sharii's **NWaves** Audio DSP Library](https://github.com/naudio/NAudio)
-* [Wcz's **Cutie** which provided move and duplicate tracks native APIs](https://github.com/wcz123694578/Cutie)
+* [wcz's **Cutie** which provided move and duplicate tracks native APIs](https://github.com/wcz123694578/Cutie)
+* [wtfsck's **iced** which to modify memory](https://github.com/icedland/iced)
 * [Krasen M's **Chorus Crisp**](https://github.com/composition-cassidy/ChorusCrisp)
 
 <!-- ### Logo
@@ -187,6 +199,7 @@ Inspired by:
 | Avidemux | GPL |
 | Xvid codec | GPL |
 | NWaves | MIT |
+| iced | MIT |
 | Chorus Crisp | Custom License |
 
 ---
