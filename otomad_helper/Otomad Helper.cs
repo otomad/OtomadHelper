@@ -48956,7 +48956,8 @@ namespace Otomad.VegasScripts.OtomadHelper.V4 {
 		private void SetStackAndTimeUnremappingEnabled() {
 			bool isMultiMidiTracksSelected = MidiTrackListView.CheckedItems.Count >= 2;
 			AudioStackCheck.Enabled = VideoStackCheck.Enabled = isMultiMidiTracksSelected;
-			MidiAutoLayoutTracksGroup.Enabled = isMultiMidiTracksSelected || VideoMultitrackForChordsCheck.Checked;
+			MidiAutoLayoutTracksGroup.Enabled = MidiTrackListView.Enabled && MidiTrackListView.Items.Count > 0 && !StaffVisualizerConfigCheck.Checked &&
+				(isMultiMidiTracksSelected || VideoConfigCheck.Checked && VideoMultitrackForChordsCheck.Checked);
 
 			AudioTimeUnremappingCheck.Status = VideoTimeUnremappingCheck.Status =
 				MultisourceCombPicker == MultisourceCombMode.OFF ? RememberedCheckBox.StatusType.Unlocked : RememberedCheckBox.StatusType.False;
