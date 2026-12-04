@@ -1571,7 +1571,7 @@ namespace Otomad.VegasScripts.OtomadHelper.V4 {
 			bool noMidiChannel = MidiConfigTracks == null || MidiConfigTracks.Count == 0;
 			bool isSonarLegal = SonarConfig && !noMidiChannel && MidiConfigTracks[0].IsDrumKit;
 			bool hasTimeSignature = midi != null && midi.TimeSignatureTrack != null;
-			bool isFirstGeneratedTrack = MidiConfigTracks.CurrentChannel == 0;
+			bool isFirstGeneratedTrack = MidiConfigTracks == null || MidiConfigTracks.CurrentChannel == 0;
 			if (!AConfig && !VConfig && !SonarConfig) return false;
 			if (!isSonarLegal) {
 				if (!IsFromBrowseFile) { bool ok = GetSelectedSource(); if (!ok) return false; }
@@ -51092,7 +51092,7 @@ namespace Otomad.VegasScripts.OtomadHelper.V4 {
 				helper_info = "The following functions are just some independent auxiliary functions, and have nothing to do with other parameters that generate audio and video.",
 				helper_info_warning = "Note: This dialog box will be closed after the operation, you can reopen it later, and some unsaved changes may be lost!\n",
 				close_after_open_helper = "Close this dialog after the operation completed",
-				mosh = "Mosh",
+				mosh = "Moshes",
 				datamosh_clips_folder = "Datamosh clips folder",
 				datamosh_not_installed_info = "The Datamosh extension pack is not installed and will not be available for full features until it is downloaded.",
 				datamosh_install = "Download the extension pack",
@@ -51130,7 +51130,7 @@ namespace Otomad.VegasScripts.OtomadHelper.V4 {
 				why_ok_btn_is_disabled_no_media_take = "The selected media sources does not contain any valid media takes.",
 				why_ok_btn_is_disabled_no_midi_select = "To generate YTPMV/otoMAD, select a MIDI sequence file first.",
 				why_ok_btn_is_disabled_no_midi_track_select = "No MIDI track selected. Please select at least one MIDI track.",
-				why_ok_btn_is_disabled_in_helper_tab = "To avoid misoperation, do not submit a build under the Tools and Mosh tab.",
+				why_ok_btn_is_disabled_in_helper_tab = "To avoid misoperation, do not submit a build under the Tools and Moshes tab.",
 				why_ok_btn_is_disabled_unknown_problem = "Unknown reason.",
 				no_selected_media_warning = "Warning: You have not selected any valid media in the project media window!",
 				no_selected_clip_warning = "Warning: You have not selected any clips in the track window!",
