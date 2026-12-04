@@ -95,9 +95,9 @@ namespace Otomad.VegasScripts.OtomadHelper.V4 {
 	/// </summary>
 	public sealed class EntryPoint {
 		/// <summary>版本号</summary>
-		public static readonly Version VERSION = new Version(4, 72, 4, 0);
+		public static readonly Version VERSION = new Version(4, 72, 5, 0);
 		/// <summary>修订日期</summary>
-		public static readonly DateTime REVISION_DATE = new DateTime(2026, 12, 4);
+		public static readonly DateTime REVISION_DATE = new DateTime(2026, 12, 5);
 
 		// 配置参数变量
 		#region 视频属性
@@ -33062,7 +33062,7 @@ namespace Otomad.VegasScripts.OtomadHelper.V4 {
 			this.StaffLineThicknessBox = new Otomad.VegasScripts.OtomadHelper.V4.NumericUpDownWithUnit();
 			this.StaffLineThicknessLbl = new System.Windows.Forms.Label();
 			this.StaffNotesParamsGroup = new System.Windows.Forms.GroupBox();
-			this.tableLayoutPanel10 = new System.Windows.Forms.TableLayoutPanel();
+			this.StaffNotesParamsTable = new System.Windows.Forms.TableLayoutPanel();
 			this.StaffSurfacePaddingRightBox = new Otomad.VegasScripts.OtomadHelper.V4.NumericUpDownWithUnit();
 			this.StaffSurfacePaddingRightLbl = new System.Windows.Forms.Label();
 			this.StaffClefLbl = new System.Windows.Forms.Label();
@@ -33361,7 +33361,7 @@ namespace Otomad.VegasScripts.OtomadHelper.V4 {
 			this.tableLayoutPanel7.SuspendLayout();
 			((System.ComponentModel.ISupportInitialize)(this.StaffLineThicknessBox)).BeginInit();
 			this.StaffNotesParamsGroup.SuspendLayout();
-			this.tableLayoutPanel10.SuspendLayout();
+			this.StaffNotesParamsTable.SuspendLayout();
 			((System.ComponentModel.ISupportInitialize)(this.StaffSurfacePaddingRightBox)).BeginInit();
 			((System.ComponentModel.ISupportInitialize)(this.StaffLineSpacingBox)).BeginInit();
 			((System.ComponentModel.ISupportInitialize)(this.StaffSurfacePositionBox)).BeginInit();
@@ -35909,7 +35909,7 @@ namespace Otomad.VegasScripts.OtomadHelper.V4 {
 			this.ScoreTab.Location = new System.Drawing.Point(8, 46);
 			this.ScoreTab.Name = "ScoreTab";
 			this.ScoreTab.Padding = new System.Windows.Forms.Padding(8);
-			this.ScoreTab.Size = new System.Drawing.Size(1126, 1160);
+			this.ScoreTab.Size = new System.Drawing.Size(1126, 1162);
 			this.ScoreTab.TabIndex = 8;
 			this.ScoreTab.Text = "乐曲";
 			this.ScoreTab.UseVisualStyleBackColor = true;
@@ -35937,7 +35937,7 @@ namespace Otomad.VegasScripts.OtomadHelper.V4 {
 			this.MidiTrackListView.MultiSelect = false;
 			this.MidiTrackListView.Name = "MidiTrackListView";
 			this.MidiTrackListView.ShowItemToolTips = true;
-			this.MidiTrackListView.Size = new System.Drawing.Size(1110, 392);
+			this.MidiTrackListView.Size = new System.Drawing.Size(1110, 394);
 			this.MidiTrackListView.TabIndex = 23;
 			this.MidiTrackListView.UseCompatibleStateImageBehavior = false;
 			this.MidiTrackListView.View = System.Windows.Forms.View.Details;
@@ -36121,7 +36121,7 @@ namespace Otomad.VegasScripts.OtomadHelper.V4 {
 			this.MidiAutoLayoutTracksGroup.Controls.Add(this.tableLayoutPanel22);
 			this.MidiAutoLayoutTracksGroup.Dock = System.Windows.Forms.DockStyle.Bottom;
 			this.MidiAutoLayoutTracksGroup.Enabled = false;
-			this.MidiAutoLayoutTracksGroup.Location = new System.Drawing.Point(8, 1014);
+			this.MidiAutoLayoutTracksGroup.Location = new System.Drawing.Point(8, 1016);
 			this.MidiAutoLayoutTracksGroup.Name = "MidiAutoLayoutTracksGroup";
 			this.MidiAutoLayoutTracksGroup.Size = new System.Drawing.Size(1110, 138);
 			this.MidiAutoLayoutTracksGroup.TabIndex = 20;
@@ -36862,7 +36862,7 @@ namespace Otomad.VegasScripts.OtomadHelper.V4 {
 			this.AudioTab.Location = new System.Drawing.Point(8, 46);
 			this.AudioTab.Name = "AudioTab";
 			this.AudioTab.Padding = new System.Windows.Forms.Padding(8);
-			this.AudioTab.Size = new System.Drawing.Size(1126, 1160);
+			this.AudioTab.Size = new System.Drawing.Size(1126, 1162);
 			this.AudioTab.TabIndex = 1;
 			this.AudioTab.Text = "音频";
 			this.AudioTab.UseVisualStyleBackColor = true;
@@ -38408,7 +38408,7 @@ namespace Otomad.VegasScripts.OtomadHelper.V4 {
 			this.VideoTab.Location = new System.Drawing.Point(8, 46);
 			this.VideoTab.Name = "VideoTab";
 			this.VideoTab.Padding = new System.Windows.Forms.Padding(8);
-			this.VideoTab.Size = new System.Drawing.Size(1126, 1160);
+			this.VideoTab.Size = new System.Drawing.Size(1126, 1162);
 			this.VideoTab.TabIndex = 2;
 			this.VideoTab.Text = "画面";
 			this.VideoTab.UseVisualStyleBackColor = true;
@@ -40548,7 +40548,7 @@ namespace Otomad.VegasScripts.OtomadHelper.V4 {
 			this.SheetTab.Location = new System.Drawing.Point(8, 46);
 			this.SheetTab.Name = "SheetTab";
 			this.SheetTab.Padding = new System.Windows.Forms.Padding(8);
-			this.SheetTab.Size = new System.Drawing.Size(1126, 1160);
+			this.SheetTab.Size = new System.Drawing.Size(1126, 1162);
 			this.SheetTab.TabIndex = 3;
 			this.SheetTab.Text = "五线谱";
 			this.SheetTab.UseVisualStyleBackColor = true;
@@ -40785,7 +40785,7 @@ namespace Otomad.VegasScripts.OtomadHelper.V4 {
 			// StaffNotesParamsGroup
 			//
 			this.StaffNotesParamsGroup.AutoSize = true;
-			this.StaffNotesParamsGroup.Controls.Add(this.tableLayoutPanel10);
+			this.StaffNotesParamsGroup.Controls.Add(this.StaffNotesParamsTable);
 			this.StaffNotesParamsGroup.Dock = System.Windows.Forms.DockStyle.Top;
 			this.StaffNotesParamsGroup.Location = new System.Drawing.Point(8, 130);
 			this.StaffNotesParamsGroup.Name = "StaffNotesParamsGroup";
@@ -40795,38 +40795,38 @@ namespace Otomad.VegasScripts.OtomadHelper.V4 {
 			this.StaffNotesParamsGroup.TabStop = false;
 			this.StaffNotesParamsGroup.Text = "音符参数";
 			//
-			// tableLayoutPanel10
+			// StaffNotesParamsTable
 			//
-			this.tableLayoutPanel10.AutoSize = true;
-			this.tableLayoutPanel10.ColumnCount = 4;
-			this.tableLayoutPanel10.ColumnStyles.Add(new System.Windows.Forms.ColumnStyle());
-			this.tableLayoutPanel10.ColumnStyles.Add(new System.Windows.Forms.ColumnStyle(System.Windows.Forms.SizeType.Percent, 50F));
-			this.tableLayoutPanel10.ColumnStyles.Add(new System.Windows.Forms.ColumnStyle());
-			this.tableLayoutPanel10.ColumnStyles.Add(new System.Windows.Forms.ColumnStyle(System.Windows.Forms.SizeType.Percent, 50F));
-			this.tableLayoutPanel10.Controls.Add(this.StaffSurfacePaddingRightBox, 3, 2);
-			this.tableLayoutPanel10.Controls.Add(this.StaffSurfacePaddingRightLbl, 2, 2);
-			this.tableLayoutPanel10.Controls.Add(this.StaffClefLbl, 0, 1);
-			this.tableLayoutPanel10.Controls.Add(this.StaffClefCombo, 1, 1);
-			this.tableLayoutPanel10.Controls.Add(this.StaffLineSpacingLbl, 2, 1);
-			this.tableLayoutPanel10.Controls.Add(this.StaffLineSpacingBox, 3, 1);
-			this.tableLayoutPanel10.Controls.Add(this.StaffSurfacePositionBox, 1, 3);
-			this.tableLayoutPanel10.Controls.Add(this.StaffSurfacePaddingLeftLbl, 0, 2);
-			this.tableLayoutPanel10.Controls.Add(this.StaffSurfacePaddingLeftBox, 1, 2);
-			this.tableLayoutPanel10.Controls.Add(this.StaffSurfacePositionLbl, 0, 3);
-			this.tableLayoutPanel10.Controls.Add(this.StaffNotesShiftLbl, 2, 3);
-			this.tableLayoutPanel10.Controls.Add(this.StaffNotesShiftBox, 3, 3);
-			this.tableLayoutPanel10.Controls.Add(this.flowLayoutPanel4, 0, 0);
-			this.tableLayoutPanel10.Dock = System.Windows.Forms.DockStyle.Fill;
-			this.tableLayoutPanel10.Location = new System.Drawing.Point(8, 40);
-			this.tableLayoutPanel10.Name = "tableLayoutPanel10";
-			this.tableLayoutPanel10.RowCount = 4;
-			this.tableLayoutPanel10.RowStyles.Add(new System.Windows.Forms.RowStyle());
-			this.tableLayoutPanel10.RowStyles.Add(new System.Windows.Forms.RowStyle());
-			this.tableLayoutPanel10.RowStyles.Add(new System.Windows.Forms.RowStyle());
-			this.tableLayoutPanel10.RowStyles.Add(new System.Windows.Forms.RowStyle());
-			this.tableLayoutPanel10.RowStyles.Add(new System.Windows.Forms.RowStyle(System.Windows.Forms.SizeType.Absolute, 32F));
-			this.tableLayoutPanel10.Size = new System.Drawing.Size(1094, 204);
-			this.tableLayoutPanel10.TabIndex = 0;
+			this.StaffNotesParamsTable.AutoSize = true;
+			this.StaffNotesParamsTable.ColumnCount = 4;
+			this.StaffNotesParamsTable.ColumnStyles.Add(new System.Windows.Forms.ColumnStyle());
+			this.StaffNotesParamsTable.ColumnStyles.Add(new System.Windows.Forms.ColumnStyle(System.Windows.Forms.SizeType.Percent, 50F));
+			this.StaffNotesParamsTable.ColumnStyles.Add(new System.Windows.Forms.ColumnStyle());
+			this.StaffNotesParamsTable.ColumnStyles.Add(new System.Windows.Forms.ColumnStyle(System.Windows.Forms.SizeType.Percent, 50F));
+			this.StaffNotesParamsTable.Controls.Add(this.StaffSurfacePaddingRightBox, 3, 2);
+			this.StaffNotesParamsTable.Controls.Add(this.StaffSurfacePaddingRightLbl, 2, 2);
+			this.StaffNotesParamsTable.Controls.Add(this.StaffClefLbl, 0, 1);
+			this.StaffNotesParamsTable.Controls.Add(this.StaffClefCombo, 1, 1);
+			this.StaffNotesParamsTable.Controls.Add(this.StaffLineSpacingLbl, 2, 1);
+			this.StaffNotesParamsTable.Controls.Add(this.StaffLineSpacingBox, 3, 1);
+			this.StaffNotesParamsTable.Controls.Add(this.StaffSurfacePositionBox, 1, 3);
+			this.StaffNotesParamsTable.Controls.Add(this.StaffSurfacePaddingLeftLbl, 0, 2);
+			this.StaffNotesParamsTable.Controls.Add(this.StaffSurfacePaddingLeftBox, 1, 2);
+			this.StaffNotesParamsTable.Controls.Add(this.StaffSurfacePositionLbl, 0, 3);
+			this.StaffNotesParamsTable.Controls.Add(this.StaffNotesShiftLbl, 2, 3);
+			this.StaffNotesParamsTable.Controls.Add(this.StaffNotesShiftBox, 3, 3);
+			this.StaffNotesParamsTable.Controls.Add(this.flowLayoutPanel4, 0, 0);
+			this.StaffNotesParamsTable.Dock = System.Windows.Forms.DockStyle.Fill;
+			this.StaffNotesParamsTable.Location = new System.Drawing.Point(8, 40);
+			this.StaffNotesParamsTable.Name = "StaffNotesParamsTable";
+			this.StaffNotesParamsTable.RowCount = 4;
+			this.StaffNotesParamsTable.RowStyles.Add(new System.Windows.Forms.RowStyle());
+			this.StaffNotesParamsTable.RowStyles.Add(new System.Windows.Forms.RowStyle());
+			this.StaffNotesParamsTable.RowStyles.Add(new System.Windows.Forms.RowStyle());
+			this.StaffNotesParamsTable.RowStyles.Add(new System.Windows.Forms.RowStyle());
+			this.StaffNotesParamsTable.RowStyles.Add(new System.Windows.Forms.RowStyle(System.Windows.Forms.SizeType.Absolute, 32F));
+			this.StaffNotesParamsTable.Size = new System.Drawing.Size(1094, 204);
+			this.StaffNotesParamsTable.TabIndex = 0;
 			//
 			// StaffSurfacePaddingRightBox
 			//
@@ -41053,7 +41053,7 @@ namespace Otomad.VegasScripts.OtomadHelper.V4 {
 			// flowLayoutPanel4
 			//
 			this.flowLayoutPanel4.AutoSize = true;
-			this.tableLayoutPanel10.SetColumnSpan(this.flowLayoutPanel4, 4);
+			this.StaffNotesParamsTable.SetColumnSpan(this.flowLayoutPanel4, 4);
 			this.flowLayoutPanel4.Controls.Add(this.StaffRelativeValueCheck);
 			this.flowLayoutPanel4.Controls.Add(this.StaffLegacyMethodCheck);
 			this.flowLayoutPanel4.Controls.Add(this.StaffFreezeAtNoteOffCheck);
@@ -41124,7 +41124,7 @@ namespace Otomad.VegasScripts.OtomadHelper.V4 {
 			this.SonarTab.Location = new System.Drawing.Point(8, 46);
 			this.SonarTab.Name = "SonarTab";
 			this.SonarTab.Padding = new System.Windows.Forms.Padding(8);
-			this.SonarTab.Size = new System.Drawing.Size(1126, 1160);
+			this.SonarTab.Size = new System.Drawing.Size(1126, 1162);
 			this.SonarTab.TabIndex = 6;
 			this.SonarTab.Text = "声呐";
 			this.SonarTab.UseVisualStyleBackColor = true;
@@ -41146,7 +41146,7 @@ namespace Otomad.VegasScripts.OtomadHelper.V4 {
 			this.tableLayoutPanel11.RowStyles.Add(new System.Windows.Forms.RowStyle(System.Windows.Forms.SizeType.Percent, 100F));
 			this.tableLayoutPanel11.RowStyles.Add(new System.Windows.Forms.RowStyle());
 			this.tableLayoutPanel11.RowStyles.Add(new System.Windows.Forms.RowStyle());
-			this.tableLayoutPanel11.Size = new System.Drawing.Size(1110, 1144);
+			this.tableLayoutPanel11.Size = new System.Drawing.Size(1110, 1146);
 			this.tableLayoutPanel11.TabIndex = 0;
 			//
 			// SonarSwitchesFlow
@@ -41249,7 +41249,7 @@ namespace Otomad.VegasScripts.OtomadHelper.V4 {
 			this.SonarList.Location = new System.Drawing.Point(3, 58);
 			this.SonarList.Name = "SonarList";
 			this.SonarList.ShowItemToolTips = true;
-			this.SonarList.Size = new System.Drawing.Size(1104, 485);
+			this.SonarList.Size = new System.Drawing.Size(1104, 487);
 			this.SonarList.TabIndex = 1;
 			this.SonarList.UseCompatibleStateImageBehavior = false;
 			this.SonarList.View = System.Windows.Forms.View.Details;
@@ -41285,7 +41285,7 @@ namespace Otomad.VegasScripts.OtomadHelper.V4 {
 			this.SonarButtonsTable.Controls.Add(this.SonarDeleteBtn, 1, 0);
 			this.SonarButtonsTable.Controls.Add(this.SonarResetBtn, 0, 0);
 			this.SonarButtonsTable.Dock = System.Windows.Forms.DockStyle.Fill;
-			this.SonarButtonsTable.Location = new System.Drawing.Point(3, 549);
+			this.SonarButtonsTable.Location = new System.Drawing.Point(3, 551);
 			this.SonarButtonsTable.Name = "SonarButtonsTable";
 			this.SonarButtonsTable.Padding = new System.Windows.Forms.Padding(0, 3, 0, 3);
 			this.SonarButtonsTable.RowCount = 1;
@@ -41364,7 +41364,7 @@ namespace Otomad.VegasScripts.OtomadHelper.V4 {
 			this.SonarParamsGroup.AutoSize = true;
 			this.SonarParamsGroup.Controls.Add(this.SonarParamsPanel);
 			this.SonarParamsGroup.Dock = System.Windows.Forms.DockStyle.Fill;
-			this.SonarParamsGroup.Location = new System.Drawing.Point(3, 623);
+			this.SonarParamsGroup.Location = new System.Drawing.Point(3, 625);
 			this.SonarParamsGroup.Name = "SonarParamsGroup";
 			this.SonarParamsGroup.Size = new System.Drawing.Size(1104, 518);
 			this.SonarParamsGroup.TabIndex = 3;
@@ -42372,7 +42372,7 @@ namespace Otomad.VegasScripts.OtomadHelper.V4 {
 			this.YtpTab.Location = new System.Drawing.Point(8, 46);
 			this.YtpTab.Name = "YtpTab";
 			this.YtpTab.Padding = new System.Windows.Forms.Padding(8);
-			this.YtpTab.Size = new System.Drawing.Size(1126, 1160);
+			this.YtpTab.Size = new System.Drawing.Size(1126, 1162);
 			this.YtpTab.TabIndex = 5;
 			this.YtpTab.Text = "YTP";
 			this.YtpTab.UseVisualStyleBackColor = true;
@@ -42642,7 +42642,7 @@ namespace Otomad.VegasScripts.OtomadHelper.V4 {
 			this.MoshTab.Location = new System.Drawing.Point(8, 46);
 			this.MoshTab.Name = "MoshTab";
 			this.MoshTab.Padding = new System.Windows.Forms.Padding(3);
-			this.MoshTab.Size = new System.Drawing.Size(1126, 1160);
+			this.MoshTab.Size = new System.Drawing.Size(1126, 1162);
 			this.MoshTab.TabIndex = 7;
 			this.MoshTab.Text = "抹失";
 			this.MoshTab.UseVisualStyleBackColor = true;
@@ -42968,7 +42968,7 @@ namespace Otomad.VegasScripts.OtomadHelper.V4 {
 			this.HelperTab.Location = new System.Drawing.Point(8, 46);
 			this.HelperTab.Name = "HelperTab";
 			this.HelperTab.Padding = new System.Windows.Forms.Padding(1, 6, 1, 6);
-			this.HelperTab.Size = new System.Drawing.Size(1126, 1160);
+			this.HelperTab.Size = new System.Drawing.Size(1126, 1162);
 			this.HelperTab.TabIndex = 4;
 			this.HelperTab.Text = "工具";
 			this.HelperTab.UseVisualStyleBackColor = true;
@@ -43758,8 +43758,8 @@ namespace Otomad.VegasScripts.OtomadHelper.V4 {
 			((System.ComponentModel.ISupportInitialize)(this.StaffLineThicknessBox)).EndInit();
 			this.StaffNotesParamsGroup.ResumeLayout(false);
 			this.StaffNotesParamsGroup.PerformLayout();
-			this.tableLayoutPanel10.ResumeLayout(false);
-			this.tableLayoutPanel10.PerformLayout();
+			this.StaffNotesParamsTable.ResumeLayout(false);
+			this.StaffNotesParamsTable.PerformLayout();
 			((System.ComponentModel.ISupportInitialize)(this.StaffSurfacePaddingRightBox)).EndInit();
 			((System.ComponentModel.ISupportInitialize)(this.StaffLineSpacingBox)).EndInit();
 			((System.ComponentModel.ISupportInitialize)(this.StaffSurfacePositionBox)).EndInit();
@@ -43973,7 +43973,7 @@ namespace Otomad.VegasScripts.OtomadHelper.V4 {
 		public System.Windows.Forms.CheckedListBox YtpEffectsCheckList;
 		public System.Windows.Forms.Label YtpLbl;
 		public System.Windows.Forms.GroupBox StaffNotesParamsGroup;
-		public System.Windows.Forms.TableLayoutPanel tableLayoutPanel10;
+		public System.Windows.Forms.TableLayoutPanel StaffNotesParamsTable;
 		public NumericUpDownWithUnit StaffNotesShiftBox;
 		public NumericUpDownWithUnit StaffSurfacePositionBox;
 		public NumericUpDownWithUnit StaffSurfacePaddingLeftBox;
@@ -44559,7 +44559,7 @@ namespace Otomad.VegasScripts.OtomadHelper.V4 {
 				control.Margin = new Padding(3);
 			// 让数字旋钮、组合框、文本框垂直居中
 			Control[] excludeFromVerticalAlignmentControls = { LuckyDipBarOrBeatPeriodUnitCombo, LuckyDipBarOrBeatPreparationUnitCombo, MidiEncodingCombo }; // 部分控件调整垂直居中后反而出现异常，因此排除它们。
-			Control[] leftVerticalAlignmentControls = { VideoEffectInitialValueCombo, VideoTransitionDurationTxt }; // 部分控件垂直居中后，水平方向要左对齐而非两端对齐。
+			Control[] leftVerticalAlignmentControls = { VideoEffectInitialValueCombo, VideoTransitionDurationTxt, VideoFadeInTimeTxt, VideoFadeOutTimeTxt, AudioFadeInTimeTxt, AudioFadeOutTimeTxt }; // 部分控件垂直居中后，水平方向要左对齐而非两端对齐。
 			foreach (Control control in this.GetChildrenOfType<Control>())
 				if (control is NumericUpDown || control is ComboBox || control is TextBox)
 					if (!excludeFromVerticalAlignmentControls.Contains(control))
@@ -44805,7 +44805,6 @@ namespace Otomad.VegasScripts.OtomadHelper.V4 {
 			#else
 			icon = Icon = Properties.Resources.Otomad_Helper;
 			#endif
-			ConfigForm_Resize(null, null);
 			#endregion
 
 			#region 直接进入替换轨道素材页面
@@ -44832,6 +44831,7 @@ namespace Otomad.VegasScripts.OtomadHelper.V4 {
 			MidiTrackListView.SelectedItems.Clear();
 			foreach (ComboBox combo in new ComboBox[] { ShupelunkerOffsetCombo, AudioOverallShiftCombo })
 				combo.SelectionLength = 0;
+			ConfigForm_Resize(null, null);
 		}
 
 		public event EventHandler LoadedOrImmediate {
@@ -47453,7 +47453,7 @@ namespace Otomad.VegasScripts.OtomadHelper.V4 {
 			WarningInfoLabel.MaximumSize = new Size(Tabs.SelectedTab.Size.Width - MARGIN, 0);
 
 			// 处理 FlowLayoutPanel 的换行问题。
-			foreach (TableLayoutPanel table in new TableLayoutPanel[] { AudioTuneTablePanel, MidiConfigTablePanel })
+			foreach (TableLayoutPanel table in new TableLayoutPanel[] { AudioTuneTablePanel, MidiConfigTablePanel, StaffNotesParamsTable })
 				FixFlowLayoutPanelsWrappingHeightInTableLayoutPanel(table);
 		}
 
@@ -49766,7 +49766,7 @@ namespace Otomad.VegasScripts.OtomadHelper.V4 {
 			tune_method = "调音方法",
 			base_pitch = "原始音高",
 			preview_listen = "预听",
-			preview_base_pitch = "预听标准音高(&B)",
+			preview_base_pitch = "预听标准音高(&R)",
 			preview_audio = "预听音频(&P)",
 			stop_preview_audio = "停止预听(&P)",
 			preview = "预览",
@@ -50305,7 +50305,7 @@ namespace Otomad.VegasScripts.OtomadHelper.V4 {
 			no_tuning_no_stretching = "不调音*且不拉伸",
 			tuning_drum_kits = "视为乐音而调音",
 			no_tuning_drum_kits = "不调音",
-			enhance_select_only_drum_kits = "仅强化选择和鞑靼战法下发声",
+			enhance_select_only_drum_kits = "仅强化选择或鞑靼战法下发声",
 			chorus_crisp = "弹拨 (脆鸣)",
 			splice_position = "分割位置",
 			volume_duck = "音量闪避",
@@ -50743,8 +50743,8 @@ namespace Otomad.VegasScripts.OtomadHelper.V4 {
 				tune_method_tooltip = "\"Pitch Shift Audio Effect Plugin\" indicates using the \"Pitch Shift\" effect plugin in \"Audio FX\" to change pitch, and the presets requires to be configured.\n\"Elastic Pitch Change\" indicates using the \"Élastique\" algorithm to change pitch, that is, the + and - keys on the keyboard directly change pitch, with pitch range limitations.\n\"Classic Pitch Change\" indicates using the algorithm from Vegas Video 2.0 through Vegas Pro 8.0 to change pitch, with pitch range limitations.\n\"Scaleless Tuning\" indicates locking the stretch and pitch, and changes the stretch to get the corresponding pitch regardless of the actual note pitch.\n\"Granular Oscillator\" simulates a specific pitch by repeatedly playing a short sample rapidly over a specific period, generates a pulse sequence corresponds to the pitch and\nforms a continuous pitch by exploiting the perception fusion effect of the human ear on fast pulses.",
 				audio_lock_stretch_pitch_tooltip = "Uses resampling to change pitch as speed changes. Due to not stretching the audio, the sound quality will be better.\nIf the \"Elastic Pitch Change\" or \"Classic Pitch Change\" method is used, the stretch audio will be disabled.",
 				alt_tuning_method_tooltip = "Handles notes that out of range with an alternative method.\n\"Switch to Pitch Shift Audio Effect Plugin\" indicates reaching any pitch by using the Pitch Shift Audio Effect Plugin repeatedly.\n\"Raise/Lower Octaves\" indicates avoiding at least dissonant intervals by raising or lowering the octave scale to the range of {0}.\n\"Raise/Lower Octaves (Experimental)\" same as above, but the range extends to {1}. If locks stretch and pitch, the range extends to {2}.\nPlease use with caution as it may cause Vegas to crash.\n\"Dock at Top/Bottom\" indicates docking at the highest or lowest key within the range of {0}.\n\"Silent\" indicates muting those notes.",
-				preview_beep_duration_tooltip = "The duration of pre-listening to the base pitch.\nUnit: milliseconds.",
-				preview_tune_audio_tooltip = "If checked, the audio source will be tuned to the tonic central C when pre-listening the audio.\nOtherwise, the tone which set by the base pitch will be produced when pre-listening the base pitch.",
+				preview_beep_duration_tooltip = "The duration of pre-listening to the root note.\nUnit: milliseconds.",
+				preview_tune_audio_tooltip = "If checked, the audio source will be tuned to the tonic central C when pre-listening the audio.\nOtherwise, the tone which set by the root note will be produced when pre-listening the root note.",
 				sheet_position_tooltip = "The distance from the third line in the middle of the staff to the center of the screen. Up plus down minus.\nUnit: pixel.",
 				sheet_width_tooltip = "The notes will be displayed in the width filled in the middle of the screen, used for left and right white space, and left space for the clef on the left.\nUnit: pixel.",
 				sheet_gap_tooltip = "The distance between the lines in the staff.\nUnit: pixel.",
@@ -50842,16 +50842,16 @@ namespace Otomad.VegasScripts.OtomadHelper.V4 {
 				fade_out = "Fade out",
 				tune = "Tuning",
 				tune_method = "Tuning method",
-				base_pitch = "Base pitch",
+				base_pitch = "Root note",
 				preview_listen = "Prelisten",
-				preview_base_pitch = "Prelisten the &base pitch",
+				preview_base_pitch = "Prelisten the &root note",
 				preview_audio = "&Prelisten audio",
 				stop_preview_audio = "Stop &prelistening",
 				preview = "Prelisten",
 				stop_preview = "Stop prelistening",
 				lock_attr = "Lock attrs",
 				preview_listen_attr = "Prelisten attrs",
-				preview_tune_audio = "Adjust audio to base pitch",
+				preview_tune_audio = "Adjust audio to root note",
 				reserve_formant = "Preserve formant",
 				stretch_attr = "Stretch attrs",
 				create_event_group = "Create groups",
@@ -51374,8 +51374,8 @@ namespace Otomad.VegasScripts.OtomadHelper.V4 {
 				track_group_reuse = "Reuse groups that have same nonempty name",
 				match_cut_repeat_round = "Total repetition rounds",
 				apply_now = "Apply now",
-				auto_base_pitch = "Auto tuning (Exp.)",
-				auto_base_pitch_tooltip = "After enabling, the manually specified base pitch value will never be used unless the pitch detection fails.",
+				auto_base_pitch = "Autoset (Exp.)",
+				auto_base_pitch_tooltip = "After enabling, the manually specified root note value will never be used unless the pitch detection fails.",
 				play = "Play",
 				stop = "Stop",
 				play_selected_track = "Play the selected track",
@@ -51383,7 +51383,7 @@ namespace Otomad.VegasScripts.OtomadHelper.V4 {
 				no_tuning_no_stretching = "No Tuning* and No Stretching",
 				tuning_drum_kits = "Tuning as Melodic",
 				no_tuning_drum_kits = "No Tuning",
-				enhance_select_only_drum_kits = "Sound only under Enhanced Selection & Tartar Tactics",
+				enhance_select_only_drum_kits = "Sound only under Enhanced Selection or Tartar Tactics",
 				chorus_crisp = "Pluck (Chorus Crisp)",
 				splice_position = "Splice position",
 				volume_duck = "Volume duck",
@@ -51532,7 +51532,7 @@ namespace Otomad.VegasScripts.OtomadHelper.V4 {
 				stretch_method_tooltip = "Allow you to specify another algorithm for stretching audio without tuning.\n* The \"No Tuning\" in \"No Tuning and No Stretching\" refers to not using the \"time stretch / pitch shift\" method in the Vegas Pro audio event properties for tuning,\nwhile other tuning methods such as \"Pitch Shift Audio Effect Plugin\" and \"Granular Oscillator\" are not affected.\n\"Unset\" will preserve the original \"time stretch / pitch shift\" method of the clip unchanged or the default value, even if it is \"No Tuning and No Stretching\".",
 				reserve_formant_tooltip = "Maintains voice tone characteristics while tuning.",
 				vocal_fry_tooltip = "Forces the sample to be 1 tick long in the Granular Oscillator method to produce a sound similar to vocal fry or Dubstep dishwasher.",
-				overall_shift_tooltip = "This parameter can be used to offset all notes as a whole, especially when \"auto tuning\" is enabled.",
+				overall_shift_tooltip = "This parameter can be used to offset all notes as a whole, especially when \"autoset\" is enabled.",
 				glissando_tooltip = "Produces a swirl effect when playing glissandi.",
 				presets_tooltip = "Use predefined parameter schemes for your convenience.",
 				drum_kit_channel = "Drum kit CHs",
@@ -51919,7 +51919,7 @@ namespace Otomad.VegasScripts.OtomadHelper.V4 {
 				tune_method = "調音管道",
 				base_pitch = "原始音高",
 				preview_listen = "預聽",
-				preview_base_pitch = "預聽標準音高(&B)",
+				preview_base_pitch = "預聽標準音高(&R)",
 				preview_audio = "預聽音訊(&P)",
 				stop_preview_audio = "停止預聽(&P)",
 				preview = "預覽",
@@ -52457,7 +52457,7 @@ namespace Otomad.VegasScripts.OtomadHelper.V4 {
 				no_tuning_no_stretching = "不調音*且不拉伸",
 				tuning_drum_kits = "視為樂音而調音",
 				no_tuning_drum_kits = "不調音",
-				enhance_select_only_drum_kits = "僅強化選擇和韃靼戰法下發聲",
+				enhance_select_only_drum_kits = "僅強化選擇或韃靼戰法下發聲",
 				chorus_crisp = "彈撥 (脆鳴)",
 				splice_position = "分割位置",
 				volume_duck = "音量閃避",
@@ -52893,7 +52893,7 @@ namespace Otomad.VegasScripts.OtomadHelper.V4 {
 				tune_method_tooltip = "「ピッチシフトオーディオエフェクトプラグイン」は、「オーディオFX」の「ピッチシフト」エフェクトプラグインを使用してピッチを変更することを示し、プリセットの設定が必要です。\n「エラスティックピッチチェンジ」は、「エラスティック」アルゴリズムを使用してピッチを変更することを示し、キーボードの+キーと-キーで直接ピッチを変更できますが、ピッチ範囲に制限があります。\n「クラシックピッチチェンジ」は、Vegas Video 2.0からVegas Pro 8.0までのアルゴリズムを使用してピッチを変更することを示し、ピッチ範囲に制限があります。\n「スケールレスチューニング」は、ストレッチとピッチを固定し、実際の音のピッチに関係なく、ストレッチを変更して対応するピッチを取得することを示します。\n「グラニュラーオシレーター」は、特定の期間にわたって短いサンプルを高速で繰り返し再生することで特定のピッチをシミュレートし、ピッチに対応するパルスシーケンスを生成し、高速パルスに対する人間\nの耳の知覚融合効果を利用して連続的なピッチを形成します。",
 				audio_lock_stretch_pitch_tooltip = "速度変化に合わせてピッチを変更するためにリサンプリングを使用します。音声の引き伸ばしを行わないため、音質が向上します。\n「エラスティックピッチ変更」または「クラシックピッチ変更」方式を使用する場合、音声の引き伸ばしは無効になります。",
 				alt_tuning_method_tooltip = "範囲外の音符を別の方法で処理します。\n「ピッチシフトオーディオエフェクトプラグインに切り替える」は、ピッチシフトオーディオエフェクトプラグインを繰り返し使用することで任意のピッチに到達できることを示します。\n\n「オクターブを上げる/下げる」は、オクターブスケールを{0}の範囲に上げ下げすることで不協和音程を回避できることを示します。\n「オクターブを上げる/下げる（実験的）」は上記と同じですが、範囲が{1}まで拡張されます。ロックが伸縮およびピッチをロックする場合は、範囲が{2}\nまで拡張されます。Vegasがクラッシュする可能性があるため、注意して使用してください。\n「上/下にドッキング」は、{0}の範囲内で最も高いキーまたは最も低いキーにドッキングできることを示します。\n「サイレント」は、該当する音符をミュートできることを示します。",
-				preview_beep_duration_tooltip = "ベースピッチにプレビューの持続時間。\n単位：ミリ秒。",
+				preview_beep_duration_tooltip = "ルートノートにプレビューの持続時間。\n単位：ミリ秒。",
 				preview_tune_audio_tooltip = "チェックを付けると、オーディオの予聴時に、オーディオ素材を主音の高い中央Cに調整します。\n標準音の高さを予聴すると、元の音の高さに設定された音の高さが再生されます。",
 				sheet_position_tooltip = "五線譜中央の第三線から画面中央までの距離。アッププラスダウンマイナス。\n単位：ピクセル。",
 				sheet_width_tooltip = "メモは、画面の中央に入力された幅で表示され、左右の空白に使用され、左側の音部記号の左側のスペースに使用されます。\n単位：ピクセル。",
@@ -52992,9 +52992,9 @@ namespace Otomad.VegasScripts.OtomadHelper.V4 {
 				fade_out = "フェードアウト",
 				tune = "チューニング",
 				tune_method = "チューニング方法",
-				base_pitch = "ベースピッチ",
+				base_pitch = "ルートノート",
 				preview_listen = "プレビュー",
-				preview_base_pitch = "ベースピッチをプレビュー(&B)",
+				preview_base_pitch = "ルートノートをプレビュー(&R)",
 				preview_audio = "音声のプレビュー(&P)",
 				stop_preview_audio = "プレビューを停止(&P)",
 				preview = "プレビュー",
@@ -53524,8 +53524,8 @@ namespace Otomad.VegasScripts.OtomadHelper.V4 {
 				track_group_reuse = "同じ名前を持つグループを再利用",
 				match_cut_repeat_round = "合計反復ラウンド数",
 				apply_now = "今すぐ応募",
-				auto_base_pitch = "オートチューニング（実験的）",
-				auto_base_pitch_tooltip = "有効化後は、ピッチ検出が失敗しない限り、手動で指定したベースピッチ値は使用されません。",
+				auto_base_pitch = "自動設定（実験的）",
+				auto_base_pitch_tooltip = "有効化後は、ピッチ検出が失敗しない限り、手動で指定したルートノート値は使用されません。",
 				play = "再生",
 				stop = "停止",
 				play_selected_track = "選択したトラックを再生し",
@@ -53533,7 +53533,7 @@ namespace Otomad.VegasScripts.OtomadHelper.V4 {
 				no_tuning_no_stretching = "チューニング*もストレッチもなし",
 				tuning_drum_kits = "旋律としてのチューニング",
 				no_tuning_drum_kits = "チューニングなし",
-				enhance_select_only_drum_kits = "強化選択と韃靼戦法の下でのみ音を出し",
+				enhance_select_only_drum_kits = "強化選択または韃靼戦法の下でのみ音を出し",
 				chorus_crisp = "プラック（コーラス・クリスプ）",
 				splice_position = "スプライス位置",
 				volume_duck = "ボリュームダック",
@@ -53682,7 +53682,7 @@ namespace Otomad.VegasScripts.OtomadHelper.V4 {
 				stretch_method_tooltip = "チューニングせずにオーディオをストレッチするための別のアルゴリズムを指定できます。\n*「チューニングもストレッチもなし」の「チューニングなし」は、Vegas Proオーディオイベントプロパティのチューニングに「タイムストレッチ/ピッチシフト」メソッドを使用しないことを指しますが、\n「ピッチシフトオーディオエフェクトプラグイン」や「グラニュラーオシレーター」などの他のチューニング方法は影響を受けません。\n「設定しない」は、クリップの元の「タイムストレッチ/ピッチシフト」メソッドまたはデフォルト値が「チューニングもストレッチもなし」であっても保持されます。",
 				reserve_formant_tooltip = "チューニング中も声のトーン特性を維持します。",
 				vocal_fry_tooltip = "グラニュラーオシレーター法ではサンプルの長さを1ティックに強制し、ボーカルフライやダブステップの食洗機のような音を出す。",
-				overall_shift_tooltip = "このパラメーターは、特に「オートチューニング」が有効な場合、すべてのノートを全体としてオフセットするために使えます。",
+				overall_shift_tooltip = "このパラメーターは、特に「自動設定」が有効な場合、すべてのノートを全体としてオフセットするために使えます。",
 				glissando_tooltip = "グリッサンドを演奏する際に渦巻き効果を生み出します。",
 				presets_tooltip = "利便性のためにあらかじめ定義されたパラメータスキームを使用してください。",
 				drum_kit_channel = "ドラムキットチャンネル",
@@ -54021,7 +54021,7 @@ namespace Otomad.VegasScripts.OtomadHelper.V4 {
 				source = "Источник",
 				score = "Счет",
 				audio = "Аудио",
-				video = "видео",
+				video = "Визуальный",
 				staff = "Сотрудники",
 				ytp = "ЮТП",
 				helper = "инструмент",
@@ -54600,7 +54600,7 @@ namespace Otomad.VegasScripts.OtomadHelper.V4 {
 				track_group_reuse = "Повторное использование групп с одинаковым непустым именем",
 				match_cut_repeat_round = "Общее количество повторений в раундах",
 				apply_now = "Подать заявку сейчас",
-				auto_base_pitch = "Автотюнинг (Эксп.)",
+				auto_base_pitch = "Автонастройка (Эксп.)",
 				auto_base_pitch_tooltip = "После включения вручную заданное значение базового питча никогда не будет использоваться, если только обнаружение подачи не сработает.",
 				play = "Игра",
 				stop = "Стоп",
@@ -54609,7 +54609,7 @@ namespace Otomad.VegasScripts.OtomadHelper.V4 {
 				no_tuning_no_stretching = "Без настройки* и без растяжки",
 				tuning_drum_kits = "Настройка как мелодия",
 				no_tuning_drum_kits = "Без настройки",
-				enhance_select_only_drum_kits = "Звук только в разделе Улучшенный Выбор & Тактика Тартарская",
+				enhance_select_only_drum_kits = "Звук только в разделе Улучшенный Выбор или Тактика Тартарская",
 				chorus_crisp = "Срывать (Хор Крисп)",
 				splice_position = "Положение сшивания",
 				volume_duck = "Утка по громкости",
@@ -54758,7 +54758,7 @@ namespace Otomad.VegasScripts.OtomadHelper.V4 {
 				stretch_method_tooltip = "Позволяет указать другой алгоритм для растяжения аудио без настройки. \n* «Без настройки» в «Без настройки и без растяжки» означает отсутствие использования метода «time stretch / pitch shift» в аудио-событиях Vegas Pro для настройки,\nв то время как другие методы настройки, такие как «Плагин звукового эффекта Pitch Shift» и «Гранулярный осциллятор», не затрагиваются. \n«Сброшено» сохраняет исходный метод «time stretch / pitch shift» клипа без изменений или значение по умолчанию, даже если это «Без настройки и без растяжки».",
 				reserve_formant_tooltip = "Сохраняет характеристики тона при настройке.",
 				vocal_fry_tooltip = "В методе гранулярного осциллятора сэмпл должен быть длиной 1 такт, чтобы получить звук, похожий на вокальный фрай или посудомоечную машину Dubstep.",
-				overall_shift_tooltip = "Этот параметр можно использовать для смещения всех нот в целом, особенно при включенном «автострою».",
+				overall_shift_tooltip = "Этот параметр можно использовать для смещения всех нот в целом, особенно при включенном «автонастройка».",
 				glissando_tooltip = "Создаёт эффект вихря при игре на глиссанде.",
 				presets_tooltip = "Используйте заранее заданные схемы параметров для вашего удобства.",
 				drum_kit_channel = "Канал ударной установки",
@@ -55675,7 +55675,168 @@ namespace Otomad.VegasScripts.OtomadHelper.V4 {
 				track_group_reuse = "Sử dụng lại các nhóm có cùng tên không rỗng",
 				match_cut_repeat_round = "Tổng số vòng lặp",
 				apply_now = "Đăng ký ngay",
-				match_cut_repeat_round_tooltip = "Đặt thành 0 có nghĩa là nó có thể lặp vô hạn.",
+				auto_base_pitch = "Autoset (Exp.)",
+				auto_base_pitch_tooltip = "After enabling, the manually specified base pitch value will never be used unless the pitch detection fails.",
+				play = "Play",
+				stop = "Stop",
+				play_selected_track = "Play the selected track",
+				stretch_method = "Stretch method",
+				no_tuning_no_stretching = "No Tuning* and No Stretching",
+				tuning_drum_kits = "Tuning as Melodic",
+				no_tuning_drum_kits = "No Tuning",
+				enhance_select_only_drum_kits = "Sound only under Enhanced Selection or Tartar Tactics",
+				chorus_crisp = "Pluck (Chorus Crisp)",
+				splice_position = "Splice position",
+				volume_duck = "Volume duck",
+				overlap_offset = "Overlap offset",
+				jario = "Jario Style",
+				standard = "Standard",
+				snappy = "Snappy",
+				unset = "Bỏ chọn",
+				random_effect_1 = "Indian Drama Zoom (Random Effects 1)",
+				random = "Random",
+				random_class = "Random Class",
+				trippy_coloring = "Trippy Coloring (Netherworld Color Grading)",
+				tv_simulator = "TV Simulator",
+				color_balance = "Color Balance",
+				reset_fade_in_crossfade = "Reset fade in crossfade",
+				reset_fade_out_crossfade = "Reset fade out crossfade",
+				set_to_default_form_size = "Restore default form size now",
+				set_to_min_form_size = "Set to minimal form size now",
+				hide_version_on_menu = "Temporarily hide the version on menu bar",
+				title_bar_material = "Title bar material",
+				theme_light = "Sáng",
+				theme_dark = "Tối",
+				theme_acrylic = "Acrylic",
+				theme_mica = "Mica",
+				theme_mica_alt = "Mica khác",
+				theme_solid = "Đặc",
+				reverse_the_order = "Reverse the order",
+				options = "Options",
+				overall_shift = "Overall shift",
+				semitone = "Semitone",
+				lengthenable = "Có thể kéo dài",
+				freeze_end_frames = "Đóng băng khung hình cuối",
+				trim_end_frames = "Cắt khung hình cuối",
+				split_then_freeze = "Chia đôi rồi đóng băng",
+				split_then_resume = "Split then resume",
+				pingpong_without_split = "Ping-pong without split",
+				pingpong_with_split = "Ping-pong with split",
+				loop_with_split = "Loop with split",
+				loop_region = "Proportion of loop region",
+				fade = "Fade",
+				idle_effect = "Idle effect",
+				idle_effect_negative = "Negative",
+				idle_effect_color_invert = "Color Invert",
+				idle_effect_monochrome = "Monochrome",
+				truncate_visual_options = "Visual truncate options",
+				encoding = "Encoding",
+				system_default_encoding = "System Default Encoding",
+				midi_out_open_exception_header = "Unable to open Windows MIDI output device.",
+				midi_out_open_exception_1 = "[Error code 1: Unspecified system error]\nReason: An internal exception occurred in the Windows audio subsystem.\nSolution: Please try restarting the \"Windows Audio\" in \"services.msc\" or restarting the computer.",
+				midi_out_open_exception_2 = "[Error code 2: Invalid device ID]\nReason: The current computer does not have any available MIDI playback devices installed, or the sound card driver is abnormal.\nSolution: Please open the \"Device Manager\" to check if the sound card driver is working properly and ensure that the system's built-in \"Microsoft GS Wavetable Synth\" is not disabled.",
+				midi_out_open_exception_4 = "[Error code 4: MIDI audio device is currently occupied]\nReason: The system MIDI synthesizer is currently being exclusively used by other software, or a previous playback program has exited abnormally, causing the audio device to fail to release properly.\nSolution: 1. Please close any software that may be using audio or MIDI (such as DAW, web music players, etc.) and try again;\n2. Open the task manager and end any related audio processes that may remain;\n3. If the issue still persists, please try restarting \"Windows Audio\" in \"services.msc\", or directly restarting the computer to release the locked device.",
+				midi_out_open_exception_6 = "[Error code 6: Out of memory]\nReason: The system does not have enough available memory to allocate or lock MIDI buffers.\nSolution: Please close some applications that occupy a large amount of memory and try again.",
+				midi_out_open_exception_7 = "[Error code 7: Function not supported]\nReason: The currently selected audio device does not support standard MIDI output commands.\nSolution: Please change the default playback device in Windows Sound Settings.",
+				midi_out_open_exception_8 = "[Error code 8: Invalid error number]\nReason: The driver returned an error state that the system cannot recognize.\nSolution: It is recommended to update or reinstall your sound card driver.",
+				midi_out_open_exception_11 = "[Error code 11: Invalid parameters passed]\nReason: The flag or callback function pointer format passed in when calling midiOutOpen is incorrect.\nSolution: This is an internal API parameter passing error in the program. Please check the P/Invoke function signature definition.",
+				midi_out_open_exception_64 = "[Error code 64: MIDI port not found]\nReason: The MIDI Mapper cannot find any available underlying MIDI hardware or software synthesizer ports.\nSolution: Please check if there are valid MIDI output devices in the system, or try restarting the audio service.",
+				midi_out_open_exception_unknown = "[Error code {0}: Unknown MIDI device failed to open]\nReason: The underlying Windows multimedia interface returned an error status of not being indexed.\nSolution: Please check the sound card driver status, system volume synthesizer, or restart the application.",
+				cannot_play = "Cannot play",
+				slant_up = "Slant Up",
+				no_audio_source_for_enhance_select_exception = "Error: No audio source available.\n\nThe enhanced selection is currently in use, but the source from does not contain any audio streams. If you do not need audio in the required source, please do not enable enhanced selection.",
+				no_valid_audio_source_for_enhance_select_exception = "Error: No valid audio source recognized.\n\nThe enhanced selection failed to detect any flat pitch area or drum area from the audio. Please replace the clean audio source or disable enhanced selection.",
+				datamosh_extension_pack_not_installed_exception = "Error: The Datamosh Extension Pack is not installed correctly.\nPlease install and extract the Datamosh Extension Pack correctly, and move the \"_internal\" folder to the directory where the script is located. Alternatively, select a path to the custom extension pack folder from the menu.",
+				datamosh_extension_pack_custom_path_failed = "The selected directory is not the correct Datamosh Extension Pack. Please check if there are any missing files in the directory.",
+				datamosh_extension_pack_custom_path_succeed = "Successfully specified custom Datamosh Extension Pack path.\n{0}\n\nPlease restart the script manually.",
+				datamosh_extension_pack_reset_succeed = "The Datamosh Extension Pack has been reset to the default path: the \"_internal\" folder in the directory where the script is located.\n{0}\n\nPlease restart the script manually.",
+				datamosh_extension_pack = "Datamosh Extension Pack",
+				insert_marker = "Insert markers",
+				insert_midi_marker = "MIDI playlist markers",
+				insert_bpm_change_marker = "Tempo changes",
+				insert_beat_change_marker = "Time signature changes",
+				multisource_comb_picker = "Picker",
+				multisource_comb_organizer = "Organizer",
+				enhance_select = "Enhanced selection (based on audio feature analysis)",
+				selected_as_first = "First selection as first picked",
+				affix_as_pitch = "Affix as pitch",
+				prefix = "Tiền tố",
+				suffix = "Hậu tố",
+				unallocated = "Unallocated area filling",
+				unallocated_octaves = "Quãng tám",
+				unallocated_fill_up = "Lấp đầy trước",
+				unallocated_fill_down = "Lấp đầy sau",
+				unallocated_default = "Lấp toàn bộ theo mặc định",
+				exclusive_track = "Track độc quyền",
+				offset = "Offset",
+				datamosh_extension_pack_custom_path = "Datamosh Extension Pack folder path",
+				datamosh_extension_pack_custom_change = "&Change to custom path",
+				datamosh_extension_pack_custom_reset = "&Reset to default path",
+				datamosh_extension_pack_custom_path_link = "Custom extension pack file path",
+				transition = "Transition",
+				alignment = "Alignment",
+				duration_4ic = "Duration",
+				turn_off_transition = "Turn off",
+				track_group_reuse_tooltip = "If a group with the same nonempty name already exists, reuse it instead of creating a new one.",
+				audio_bus_track_reuse_tooltip = "If an audio bus track with the same nonempty name already exists, reuse it instead of creating a new one.",
+				linear_map_allow_reuse_existed_tooltip = "Allows the same sources to be used across different score multitracks, or the generation will be prevented if reused.",
+				match_cut_repeat_tooltip = "Specify the amount of times a source can be used before switching to the next source.",
+				match_cut_repeat_round_tooltip = "Specify the maximum number of times to loop while there are no more sources available, the generation will be terminated immediately if exceeded.\nĐặt thành 0 có nghĩa là nó có thể lặp vô hạn.",
+				match_cut_round_tooltip = "Applies the step sequence of visual effects in cycles rather than to every clip.",
+				match_cut_accumulate_harmonics_tooltip = "Makes use of multiple sources when a chord is generated.",
+				match_cut_sustain_tooltip = "Uses the same source for the following notes with the same pitch.",
+				pitch_cache_capacity_tooltip = "Specify the capacity required to memorize the pitches.",
+				lucky_dip_marker_tooltip = "Khi gặp một điểm đánh dấu trong bản nhạc, điểm vào của nguồn sẽ được thay đổi một lần. Nếu một số điểm đánh dấu có cùng tên không rỗng, chúng sẽ sử dụng cùng một điểm vào của nguồn.",
+				lucky_dip_bar_or_beat_tooltip = "Thay đổi thủ công các điểm in của nguồn theo một khoảng thời gian không đổi theo bản nhạc.",
+				lucky_dip_period_tooltip = "Specify the periods to change.",
+				lucky_dip_preparation_tooltip = "Trì hoãn trước khi thực hiện lần đầu.",
+				lotion_bath_tooltip = "Forces the source to change sequentially throughout the whole duration, compulsively and economically.",
+				affix_as_pitch_tooltip = "Identify the original pitch of the clips by naming them, please specify whether the pitch info should be a prefix or suffix to the clip name.",
+				unallocated_tooltip = "Specify how to fill the vacancies if the sources do not cover all keys.",
+				unallocated_octaves_tooltip = "Fills in with the nearest higher or lower octave clips, this has the highest priority, useful for sources with sung solfèges.",
+				unallocated_fill_up_tooltip = "Fills the missing higher keys with their lower neighbors, but the lowest keys are filled from their nearest higher neighbor, this has higher priority than \"Fill down\".",
+				unallocated_fill_down_tooltip = "Fills the missing lower keys with their higher neighbors, but the highest keys are filled from their nearest lower neighbor.",
+				unallocated_default_tooltip = "Uses a clip to cover all remaining vacancies, this has the lowest priority.",
+				shupelunker_offset_tooltip = "Offsets the clips corresponding to the keys as a whole.",
+				encoding_tooltip = "Select the correct text encoding used when reading files to prevent garbled metadata, such as track names and lyrics.",
+				auto_change_project_ruler_properties_tooltip = "Automatically change measures & beat in the project ruler properties if they don't match the score.",
+				stretch_tooltip = "Kéo dãn clip thay vì thay đổi thời lượng của nó.",
+				loop_tooltip = "Khi clip được kéo dài đến cuối phương tiện nguồn, quá trình phát lại bắt đầu lại.",
+				loop_tooltip_media_only = "This setting is used for setting looping media. If you want to set looping clips, please go to the \"Truncate\" options.",
+				audio_normalize_tooltip = "Chuẩn hóa âm thanh, hữu ích cho âm thanh yên tĩnh.",
+				freeze_first_frame_tooltip = "Đóng băng khung hình tại điểm vào của clip.",
+				freeze_end_frame_tooltip = "Cố gắng đóng băng tại điểm ra của clip để tránh vô tình phát phần vượt quá thời gian cắt khi một số nốt quá dài.",
+				lengthenable_tooltip = "Nếu nốt nhạc dài hơn clip, kéo dài thời lượng.",
+				freeze_end_frames_tooltip = "Nếu nốt nhạc dài hơn clip, đóng băng khung hình từ điểm ra của clip.",
+				trim_end_frames_tooltip = "Nếu nốt nhạc dài hơn clip, cắt bớt các khung hình sau điểm ra của clip.",
+				split_then_freeze_tooltip = "Nếu nốt nhạc dài hơn clip, tách ra khỏi điểm ra của clip, sau đó đóng băng điểm vào của clip.",
+				split_then_resume_tooltip = "If the note is longer than the clip, splits from the clip's out point, but does not freeze the latter's in point, and continue to play instead.",
+				pingpong_without_split_tooltip = "If the note is longer than the clip‌, it performs ‌ping-pong playback‌ on the loop region of the clip, keeping the clip intact on reversal.",
+				pingpong_with_split_tooltip = "If the note is longer than the clip‌, it performs ‌ping-pong playback‌ on the loop region of the clip, splitting the clip first time it reverses.",
+				loop_with_split_tooltip = "‌If the note is longer than the clip‌, it performs ‌loop playback‌ on the loop region of the clip, splitting the clip on each pass.",
+				loop_region_tooltip = "Specify the proportion of the ping-ponged or looped playback duration throughout the entire clip, ending at the out point of the clip.",
+				truncate_idle_effect_tooltip = "Applies effects to the latter of the split clips.",
+				legato_tooltip = "Lấp vào khoảng trống giữa các nốt nhạc.",
+				multitrack_for_chords_tooltip = "Tạo đa track cho hợp âm.",
+				create_event_group_tooltip = "Tạo nhóm cho các clip video và âm thanh được biểu diễn bằng một nốt nhạc.",
+				auto_pan_tooltip = "Chuyển hướng âm thanh bằng cách sử dụng envelope automation.",
+				stack_tooltip = "Stacks the clips as tightly as possible on one track, rather than placing the results on separate tracks according to the score track (multitrack only).",
+				time_unremapping_tooltip = "Đoạn clip sẽ không thiết lập lại điểm vào của nó khi nốt nhạc xuất hiện, nhưng sẽ tiếp tục phát, hữu ích nếu bạn chỉ muốn áp dụng hiệu ứng cho nguồn.",
+				preferred_track_tooltip = "Cho phép bạn chỉ định một track hiện có để tạo (trừ đa track).",
+				transition_tooltip = "Overlaps generated sequence clips to add transitions.\nCrossfade transitions are inserted by default. However, you can replace them with other transitions later.",
+				transition_alignment_tooltip = "Set the starting offset of transitions.",
+				transition_duration_tooltip = "Set the duration of transitions.",
+				chorus_crisp_tooltip = "Creating punchy, layered vocal chop effects commonly used in Sparta Remixes.",
+				splice_position_tooltip = "How far into each clip to make the cut.",
+				volume_duck_tooltip = "How much quieter the second clip should be.",
+				overlap_offset_tooltip = "How much the second clip overlaps.",
+				stretch_method_tooltip = "Allow you to specify another algorithm for stretching audio without tuning.\n* The \"No Tuning\" in \"No Tuning and No Stretching\" refers to not using the \"time stretch / pitch shift\" method in the Vegas Pro audio event properties for tuning, while other tuning methods such as \"Pitch Shift Audio Effect Plugin\" and \"Granular Oscillator\" are not affected.\n\"Unset\" will preserve the original \"time stretch / pitch shift\" method of the clip unchanged or the default value, even if it is \"No Tuning and No Stretching\".",
+				reserve_formant_tooltip = "Duy trì đặc điểm tông giọng trong khi tuning.",
+				vocal_fry_tooltip = "Forces the sample to be 1 tick long in the Granular Oscillator method to produce a sound similar to vocal fry or Dubstep dishwasher.",
+				overall_shift_tooltip = "This parameter can be used to offset all notes as a whole, especially when \"autoset\" is enabled.",
+				glissando_tooltip = "Produces a swirl effect when playing glissandi.",
+				presets_tooltip = "Use predefined parameter schemes for your convenience.",
+				drum_kit_channel = "Drum kit CHs",
 			};
 			Indonesian = new Lang {
 				__name__ = "Bahasa Indonesia",
@@ -56589,7 +56750,7 @@ namespace Otomad.VegasScripts.OtomadHelper.V4 {
 				track_group_reuse = "Gunakan kembali grup yang memiliki nama yang sama dan tidak kosong",
 				match_cut_repeat_round = "Jumlah putaran pengulangan total",
 				apply_now = "Daftar sekarang",
-				auto_base_pitch = "Penyetelan otomatis (Eksp.)",
+				auto_base_pitch = "Pengaturan otomatis (Eksp.)",
 				auto_base_pitch_tooltip = "Setelah diaktifkan, nilai pitch dasar yang ditentukan secara manual tidak akan pernah digunakan kecuali deteksi pitch gagal.",
 				play = "Bermain",
 				stop = "Berhenti",
@@ -56598,7 +56759,7 @@ namespace Otomad.VegasScripts.OtomadHelper.V4 {
 				no_tuning_no_stretching = "Tidak Ada Penyetelan* dan Tidak Ada Peregangan",
 				tuning_drum_kits = "Penyetelan sebagai Melodi",
 				no_tuning_drum_kits = "Tanpa Penyetelan",
-				enhance_select_only_drum_kits = "Suara hanya di bawah Pilihan Ditingkatkan & Taktik Tartar",
+				enhance_select_only_drum_kits = "Suara hanya di bawah Pilihan Ditingkatkan atau Taktik Tartar",
 				chorus_crisp = "Memetik (Paduan Suara Renyah)",
 				splice_position = "Posisi sambungan",
 				volume_duck = "Bebek volume",
@@ -56747,7 +56908,7 @@ namespace Otomad.VegasScripts.OtomadHelper.V4 {
 				stretch_method_tooltip = "Memungkinkan Anda menentukan algoritma lain untuk meregangkan audio tanpa penyetelan.\n* \"Tanpa Penyetelan\" dalam \"Tidak Ada Penyetelan dan Tidak Ada Peregangan\" merujuk pada tidak menggunakan metode \"time stretch / pitch shift\" dalam properti\nevent audio Vegas Pro untuk tuning, sementara metode tuning lain seperti \"Pitch Shift Efek Audio Plugin\" dan \"Osilator Granular\" tidak terpengaruh.\n\"Tidak disetel\" akan mempertahankan metode asli \"time stretch / pitch shift\" dari klip tanpa perubahan atau nilai default, meskipun nilainya \"Tidak Ada Penyetelan\ndan Tidak Ada Peregangan\".",
 				reserve_formant_tooltip = "Mempertahankan karakteristik nada suara saat menyetel.",
 				vocal_fry_tooltip = "Memaksa sampel untuk sepanjang 1 detik dalam metode Osilator Granular untuk menghasilkan suara yang mirip dengan Vocal Fry atau Dubstep dishwasher.",
-				overall_shift_tooltip = "Parameter ini dapat digunakan untuk menggeser semua nada secara keseluruhan, terutama ketika \"Penyetelan otomatis\" diaktifkan.",
+				overall_shift_tooltip = "Parameter ini dapat digunakan untuk menggeser semua nada secara keseluruhan, terutama ketika \"Pengaturan otomatis\" diaktifkan.",
 				glissando_tooltip = "Menghasilkan efek pusaran saat memainkan glissandi.",
 				presets_tooltip = "Gunakan skema parameter yang telah ditentukan untuk kenyamanan Anda.",
 				drum_kit_channel = "Saluran perlengkapan drum",
