@@ -4,7 +4,18 @@
 <div align="center">
 	<h2 id="otomad-helper">音 MAD 助手</h2>
 	<p><b>兰音</b></p>
-	<p><a href="https://github.com/otomad/OtomadHelper/releases/latest"><img src="https://img.shields.io/badge/-点击下载最新版！-brightgreen?style=for-the-badge&logo=data:image/svg+xml;base64,PHN2ZyByb2xlPSJpbWciIHZpZXdCb3g9IjAgMCAyNCAyNCIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj48cGF0aCBkPSJNMTEuMiAwYS44LjggMCAwIDAtLjguOHYxMS40TDcuMjYgOS40NGEuODAzLjgwMyAwIDAgMC0xLjEzLjA3NGwtMS4wNSAxLjJhLjguOCAwIDAgMCAuMDczIDEuMTNsNi4zMyA1LjU0YS43OTUuNzk1IDAgMCAwIDEuMDUgMGw2LjMyLTUuNTRhLjguOCAwIDAgMCAuMDc0LTEuMTNsLTEuMDUtMS4yYS44MDQuODA0IDAgMCAwLTEuMTMtLjA3NGwtMy4xNCAyLjc2Vi44YS44LjggMCAwIDAtLjgtLjh6bS04IDIwLjhhLjguOCAwIDAgMC0uOC44djEuNmEuOC44IDAgMCAwIC44LjhoMTcuNmEuOC44IDAgMCAwIC44LS44di0xLjZhLjguOCAwIDAgMC0uOC0uOHoiIGZpbGw9IndoaXRlIi8+PC9zdmc+" alt="Download" /></a></p>
+	<p>
+		<a href="https://github.com/otomad/OtomadHelper/releases/latest">
+			<img src="https://img.shields.io/badge/-点击下载最新版！brightgreen?style=for-the-badge&logo=data:image/svg+xml;base64,PHN2ZyByb2xlPSJpbWciIHZpZXdCb3g9IjAgMCAyNCAyNCIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj48cGF0aCBkPSJNMTEuMiAwYS44LjggMCAwIDAtLjguOHYxMS40TDcuMjYgOS40NGEuODAzLjgwMyAwIDAgMC0xLjEzLjA3NGwtMS4wNSAxLjJhLjguOCAwIDAgMCAuMDczIDEuMTNsNi4zMyA1LjU0YS43OTUuNzk1IDAgMCAwIDEuMDUgMGw2LjMyLTUuNTRhLjguOCAwIDAgMCAuMDc0LTEuMTNsLTEuMDUtMS4yYS44MDQuODA0IDAgMCAwLTEuMTMtLjA3NGwtMy4xNCAyLjc2Vi44YS44LjggMCAwIDAtLjgtLjh6bS04IDIwLjhhLjguOCAwIDAgMC0uOC44djEuNmEuOC44IDAgMCAwIC44LjhoMTcuNmEuOC44IDAgMCAwIC44LS44di0xLjZhLjguOCAwIDAgMC0uOC0uOHoiIGZpbGw9IndoaXRlIi8+PC9zdmc+" alt="Download" />
+		</a>
+		<a href="https://otomadhelper.readthedocs.io/zh-CN">
+			<picture>
+				<source media="(prefers-color-scheme: dark)" srcset="https://img.shields.io/badge/-阅读文档！-ffffff?logoColor=black&style=for-the-badge&logo=readthedocs" />
+				<source media="(prefers-color-scheme: light)" srcset="https://img.shields.io/badge/-阅读文档！-000000?style=for-the-badge&logo=readthedocs" />
+				<img src="https://img.shields.io/badge/-阅读文档！-000000?style=for-the-badge&logo=readthedocs" alt="Read the Docs" />
+			</picture>
+		</a>
+	</p>
 
 [English](README.md) | **简体中文** | [繁體中文](README_zh-TW.md) | [日本語](README_ja-JP.md) | [Tiếng Việt](README_vi-VN.md) | [Bahasa Indo](README_id-ID.md)
 </div>
@@ -29,7 +40,7 @@
 
 本脚本基于原作者 [@Chaosinism](https://github.com/Chaosinism) 的开源代码二次开发，此外使用了 NAudio 库。
 
-也可以制作 YTP、声呐效果、数据抹失。未来也可用于制作歌词/卡拉OK、人力/Rap、原音系战法。
+也可以制作 YTP、声呐效果、数据抹失、原音系战法、鞑靼战法。未来也可用于制作歌词/卡拉OK、人力/Rap。
 
 未来也会增加商城功能用于下载其他用户制作的模板等相关素材。
 
@@ -39,6 +50,8 @@ YTP 的相关功能参考自 [YTP+](https://github.com/YTP-Plus)。
 
 镜头摇晃功能参考自 [Vegas 摇晃脚本](https://github.com/tmarplatt/VegasScripts)。
 
+脆鸣功能参考自[脆鸣](https://github.com/composition-cassidy/ChorusCrisp)。
+
 **姊妹项目：**[om midi for After Effects](https://github.com/otomad/om_midi)。
 
 ### 翻译
@@ -46,11 +59,13 @@ YTP 的相关功能参考自 [YTP+](https://github.com/YTP-Plus)。
 * 印尼语翻译由 [@AdeEdogawa](https://github.com/AdeEdogawa) 和 @JujunG 提供。
 
 ### 使用方法
+[**点击此处阅读文档！**](https://otomadhelper.readthedocs.io/zh-CN/v4/introduction.html)
+
 在轨道窗口中选中素材，或在项目媒体窗口中选中素材，或在（打开脚本窗口后）手动浏览选择其它素材。然后即可打开脚本配置并生成。
 
 您可以选择菜单 *选项 > 自定义工具栏*，将脚本添加到工具栏中以便操作。
 
-您也可以阅读[说明文档](https://otomadhelper.readthedocs.io/v4/introduction.html)*（英语）*，观看 [@Cassidy](https://github.com/composition-cassidy) 的[教程视频](https://www.youtube.com/watch?v=8vSpzgL_86A)*（英语）*、@GreenBean 的[教程视频](https://www.youtube.com/watch?v=fVWfUAf063o)*（英语）*、[@Cyahega](https://github.com/cyahega) 的[教程视频](https://www.youtube.com/watch?v=vLqYIaw0hMc)*（越南语）*。
+<!-- 您也可以阅读[说明文档](https://otomadhelper.readthedocs.io/v4/introduction.html)*（英语）*，观看 [@Cassidy](https://github.com/composition-cassidy) 的[教程视频](https://www.youtube.com/watch?v=8vSpzgL_86A)*（英语）*、@GreenBean 的[教程视频](https://www.youtube.com/watch?v=fVWfUAf063o)*（英语）*、[@Cyahega](https://github.com/cyahega) 的[教程视频](https://www.youtube.com/watch?v=vLqYIaw0hMc)*（越南语）*。 -->
 
 [点击此处查看数据抹失的使用介绍](Datamosh/README_zh-CN.md)。您也可以[观看视频](https://www.youtube.com/watch?v=6D2lW6H0bb8)*（英语）*。
 
@@ -58,9 +73,9 @@ YTP 的相关功能参考自 [YTP+](https://github.com/YTP-Plus)。
 1. [下载](https://github.com/otomad/OtomadHelper/releases/latest)最新版脚本。
 2. 解压压缩包内的**所有**文件并放置到 Vegas 安装目录下的“Script Menu”文件夹中。
 > (例如：C:\\Program Files\\BorisFX\\Vegas Pro 2027\\Script Menu)
-3. 确保 DLL 文件 `(DLL\NAudio.dll)` 没有被锁定。**具体步骤：**
+3. 确保 DLL 文件 `(例：DLL\NAudio.dll)` 没有被锁定。**具体步骤：**
 	1. 在 Vegas 安装目录下，依次进入文件夹 `Script Menu\DLL`。
-	2. 右键 NAudio.dll 文件，并选择“属性”。
+	2. 依次右键各个 dll 文件，并选择“属性”。
 	3. 如果您看到了“解除锁定”按钮 (Windows 7/8.x) 或复选框 (Windows 10+)，就点一下或勾选它。
 	4. 点击确定按钮即可。
 4. 打开您的 Vegas Pro 来启动脚本。选择菜单 *工具 > 脚本化 > Otomad Helper*。
@@ -136,11 +151,15 @@ Vegas Pro 17、18、19、20、21、22、23、2026 测试**正常**。
 * [Ookii Dialogs WinForms 的**进度条对话框**](https://github.com/ookii-dialogs/ookii-dialogs-winforms)
 * [Delthas 的 **Vegas 数据抹失**](https://github.com/delthas/vegas-datamosh)
 * [Tmarplatt 的 **Vegas 摇晃脚本**](https://github.com/tmarplatt/VegasScripts)
+* [Tim Sharii 的 **NWaves** 音频 DSP 库](https://github.com/naudio/NAudio)
+* [吴从周的 **Cutie** 提供了移动和复制轨道的原生 API](https://github.com/wcz123694578/Cutie)
+* [wtfsck 的 **iced** 用于修改内存](https://github.com/icedland/iced)
+* [Krasen M 的**脆鸣**](https://github.com/composition-cassidy/ChorusCrisp)
 
 <!-- ### 图标
 灵感来源于:
 * [@冰鸠樱乃](https://space.bilibili.com/13084550)
-* [@酥妃大魔王](https://space.bilibili.com/8569439) -->
+* [@酥妃大魔王](https://space.bilibili.com/8569439)
 
 ### 帮助和疑难解答
 **我的文档：***（中文）*
@@ -154,7 +173,7 @@ Vegas Pro 17、18、19、20、21、22、23、2026 测试**正常**。
 * [教程视频 (v0.1)](https://www.bilibili.com/video/av22226321)
 
 **Chaosinism 的原版文档：***（日语）*
-* [说明文档 (v0.1) (B 碗)](https://bowlroll.net/user/261124)
+* [说明文档 (v0.1) (B 碗)](https://bowlroll.net/user/261124) -->
 
 ### 协议
 | 项目 | 协议 |
@@ -170,5 +189,8 @@ Vegas Pro 17、18、19、20、21、22、23、2026 测试**正常**。
 | FFmpeg | LGPL + GPL |
 | Avidemux | GPL |
 | Xvid codec | GPL |
+| NWaves | MIT |
+| iced | MIT |
+| Chorus Crisp | Custom License |
 
 </div>

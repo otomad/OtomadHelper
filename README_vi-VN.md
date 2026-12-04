@@ -4,7 +4,18 @@
 <div align="center">
 	<h2 id="otomad-helper">Otomad Helper</h2>
 	<p><b><i>Lan Âm</i></b></p>
-	<p><a href="https://github.com/otomad/OtomadHelper/releases/latest"><img src="https://img.shields.io/badge/-Tải%20ngay%20phiên%20bản%20mới%20nhất!-brightgreen?style=for-the-badge&logo=data:image/svg+xml;base64,PHN2ZyByb2xlPSJpbWciIHZpZXdCb3g9IjAgMCAyNCAyNCIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj48cGF0aCBkPSJNMTEuMiAwYS44LjggMCAwIDAtLjguOHYxMS40TDcuMjYgOS40NGEuODAzLjgwMyAwIDAgMC0xLjEzLjA3NGwtMS4wNSAxLjJhLjguOCAwIDAgMCAuMDczIDEuMTNsNi4zMyA1LjU0YS43OTUuNzk1IDAgMCAwIDEuMDUgMGw2LjMyLTUuNTRhLjguOCAwIDAgMCAuMDc0LTEuMTNsLTEuMDUtMS4yYS44MDQuODA0IDAgMCAwLTEuMTMtLjA3NGwtMy4xNCAyLjc2Vi44YS44LjggMCAwIDAtLjgtLjh6bS04IDIwLjhhLjguOCAwIDAgMC0uOC44djEuNmEuOC44IDAgMCAwIC44LjhoMTcuNmEuOC44IDAgMCAwIC44LS44di0xLjZhLjguOCAwIDAgMC0uOC0uOHoiIGZpbGw9IndoaXRlIi8+PC9zdmc+" alt="Download" /></a></p>
+	<p>
+		<a href="https://github.com/otomad/OtomadHelper/releases/latest">
+			<img src="https://img.shields.io/badge/-Tải%20ngay%20phiên%20bản%20mới%20nhất!-brightgreen?style=for-the-badge&logo=data:image/svg+xml;base64,PHN2ZyByb2xlPSJpbWciIHZpZXdCb3g9IjAgMCAyNCAyNCIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj48cGF0aCBkPSJNMTEuMiAwYS44LjggMCAwIDAtLjguOHYxMS40TDcuMjYgOS40NGEuODAzLjgwMyAwIDAgMC0xLjEzLjA3NGwtMS4wNSAxLjJhLjguOCAwIDAgMCAuMDczIDEuMTNsNi4zMyA1LjU0YS43OTUuNzk1IDAgMCAwIDEuMDUgMGw2LjMyLTUuNTRhLjguOCAwIDAgMCAuMDc0LTEuMTNsLTEuMDUtMS4yYS44MDQuODA0IDAgMCAwLTEuMTMtLjA3NGwtMy4xNCAyLjc2Vi44YS44LjggMCAwIDAtLjgtLjh6bS04IDIwLjhhLjguOCAwIDAgMC0uOC44djEuNmEuOC44IDAgMCAwIC44LjhoMTcuNmEuOC44IDAgMCAwIC44LS44di0xLjZhLjguOCAwIDAgMC0uOC0uOHoiIGZpbGw9IndoaXRlIi8+PC9zdmc+" alt="Download" />
+		</a>
+		<a href="https://otomadhelper.readthedocs.io/">
+			<picture>
+				<source media="(prefers-color-scheme: dark)" srcset="https://img.shields.io/badge/-Hãy%20đọc%20tài%20liệu%20hướng%20dẫn!-ffffff?logoColor=black&style=for-the-badge&logo=readthedocs" />
+				<source media="(prefers-color-scheme: light)" srcset="https://img.shields.io/badge/-Hãy%20đọc%20tài%20liệu%20hướng%20dẫn!-000000?style=for-the-badge&logo=readthedocs" />
+				<img src="https://img.shields.io/badge/-Hãy%20đọc%20tài%20liệu%20hướng%20dẫn!-000000?style=for-the-badge&logo=readthedocs" alt="Read the Docs" />
+			</picture>
+		</a>
+	</p>
 
 [English](README.md) | [简体中文](README_zh-CN.md) | [繁體中文](README_zh-TW.md) | [日本語](README_ja-JP.md) | **Tiếng Việt** | [Bahasa Indo](README_id-ID.md)
 </div>
@@ -29,7 +40,7 @@
 
 Script được phát triển lại dựa theo mã nguồn mở của tác giả [@Chaosinism](https://github.com/Chaosinism) và sử dụng thư viện NAudio.
 
-Nó cũng có thể được sử dụng để tạo YTP, Sonar Effect, Datamosh. Và Lyrics/Karaoke, Manual Vocaloid/Sentence Mixing, Kĩ thuật Shupelunker...v.v.... sẽ được hỗ trợ trong tương lai.
+Nó cũng có thể được sử dụng để tạo YTP, Sonar Effect, Datamosh, Kỹ Thuật Shupelunker, Kỹ Thuật Tartar. Và Lyrics/Karaoke, Manual Vocaloid/Sentence Mixing...v.v.... sẽ được hỗ trợ trong tương lai.
 
 Cửa hàng (Store) sẽ được hỗ trợ tải các template liên quan trong tương lai.
 
@@ -39,6 +50,8 @@ Các tính năng liên quan của YTP đề cập đến ở [YTP+](https://gith
 
 Tính năng Camera Shake đề cập đến ở [VegasShakeScript](https://github.com/tmarplatt/VegasScripts).
 
+Tính năng Điệp khúc giòn đề cập đến ở [Chorus Crisp](https://github.com/composition-cassidy/ChorusCrisp).
+
 **Các dự án khác:** [om midi dành cho After Effects](https://github.com/otomad/om_midi/blob/extendscript/README_vi-VN.md).
 
 ### Dịch giả
@@ -46,6 +59,8 @@ Tính năng Camera Shake đề cập đến ở [VegasShakeScript](https://githu
 * Bản dịch tiếng Indonesia được cung cấp bởi [@AdeEdogawa](https://github.com/AdeEdogawa) và @JujunG.
 
 ### Cách sử dụng
+[**Hãy nhấp vào đây để đọc tài liệu!**](https://otomadhelper.readthedocs.io/v4/introduction.html)
+
 Chọn track event nguồn trong track window, hoặc chọn file phương tiện nguồn trong media pool window, hoặc duyệt (browse) tìm file phương tiện khác (trong biểu mẫu cấu hình/thiết lập script), rồi mở script để chỉnh sửa và tạo ra.
 
 Bạn có thể thêm script thành nút toolbar thay vì luôn phải click vào menu phụ *Tools > Scripting*, bằng cách thêm vào toolbar thông qua menu *Options > Customize Toolbar*.
@@ -58,9 +73,9 @@ Bạn cũng có thể đọc [tài liệu](https://otomadhelper.readthedocs.io/v
 1. [Tải xuống](https://github.com/otomad/OtomadHelper/releases/latest) phiên bản mới nhất của script này.
 2. Giải nén **TẤT CẢ** file trong file zip bạn vừa tải về tới thư mục "Script Menu" trong đường dẫn cài đặt của Vegas.
 > (Ví dụ. C:\\Program Files\\BorisFX\\Vegas Pro 2027\\Script Menu)
-3. Đảm bảo rằng là file DLL `(DLL\NAudio.dll)` không bị khoá. **Các bước cụ thể:**
+3. Đảm bảo rằng là file DLL `(Ví dụ. DLL\NAudio.dll)` không bị khoá. **Các bước cụ thể:**
 	1. Trong đường dẫn cài đặt của Vegas, vào thư mục `Script Menu\DLL`.
-	2. Chuột phải vào file NAudio.dll và chọn "**Properties**".
+	2. Nhấp chuột phải vào từng tệp dll và chọn Thuộc tính.
 	3. Nếu bạn thấy nút (Windows 7/8.x) "**Unblock**" hoặc checkbox (Windows 10+), bấm vào hoặc tích vào checkbox.
 	4. Bấm nút OK là xong.
 4. Mở Vegas Pro để khởi chạy. Chọn menu *Tools > Scripting > Otomad Helper* để mở.
@@ -136,11 +151,15 @@ Nếu bạn dùng script này, script sẽ sử dụng các quyền sau.
 * [**Progress Dialog** của Ookii Dialogs WinForms](https://github.com/ookii-dialogs/ookii-dialogs-winforms)
 * [**Vegas Datamosh** của Delthas](https://github.com/delthas/vegas-datamosh)
 * [**VegasShakeScript** của Tmarplatt](https://github.com/tmarplatt/VegasScripts)
+* [Thư viện DSP âm thanh **NWaves** của Tim Sharii](https://github.com/naudio/NAudio)
+* [**Cutie** của Ngô Tòng Chu, cung cấp các API gốc để di chuyển và sao chép các bản nhạc](https://github.com/wcz123694578/Cutie)
+* [**iced** của wtfsck dùng để sửa đổi bộ nhớ](https://github.com/icedland/iced)
+* [**Điệp khúc giòn** của Krasen M](https://github.com/composition-cassidy/ChorusCrisp)
 
 <!-- ### Logo
 Lấy cảm hứng từ:
 * [@Băng Cưu Anh Nãi](https://space.bilibili.com/13084550)
-* [@Tô Phi Đại Ma Vương](https://space.bilibili.com/8569439) -->
+* [@Tô Phi Đại Ma Vương](https://space.bilibili.com/8569439)
 
 ### Trợ giúp và Khắc phục sự cố
 **Các tài liệu của tôi:** *(Tiếng Trung)*
@@ -154,7 +173,7 @@ Lấy cảm hứng từ:
 * [Video hướng dẫn (v0.1)](https://www.bilibili.com/video/av22226321)
 
 **Các tài liệu gốc của Chaosinism:** *(Tiếng Nhật)*
-* [Tài liệu (v0.1) (bowlroll)](https://bowlroll.net/user/261124)
+* [Tài liệu (v0.1) (bowlroll)](https://bowlroll.net/user/261124) -->
 
 ### Giấy phép
 | Dự án | Giấy phép |
@@ -170,5 +189,8 @@ Lấy cảm hứng từ:
 | FFmpeg | LGPL + GPL |
 | Avidemux | GPL |
 | Xvid codec | GPL |
+| NWaves | MIT |
+| iced | MIT |
+| Chorus Crisp | Custom License |
 
 </div>

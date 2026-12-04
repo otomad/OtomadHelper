@@ -4,7 +4,18 @@
 <div align="center">
 	<h2 id="otomad-helper">Otomad Helper</h2>
 	<p><b><i>Ranne</i></b></p>
-	<p><a href="https://github.com/otomad/OtomadHelper/releases/latest"><img src="https://img.shields.io/badge/-Dapatkan%20link%20download%20sekarang!-brightgreen?style=for-the-badge&logo=data:image/svg+xml;base64,PHN2ZyByb2xlPSJpbWciIHZpZXdCb3g9IjAgMCAyNCAyNCIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj48cGF0aCBkPSJNMTEuMiAwYS44LjggMCAwIDAtLjguOHYxMS40TDcuMjYgOS40NGEuODAzLjgwMyAwIDAgMC0xLjEzLjA3NGwtMS4wNSAxLjJhLjguOCAwIDAgMCAuMDczIDEuMTNsNi4zMyA1LjU0YS43OTUuNzk1IDAgMCAwIDEuMDUgMGw2LjMyLTUuNTRhLjguOCAwIDAgMCAuMDc0LTEuMTNsLTEuMDUtMS4yYS44MDQuODA0IDAgMCAwLTEuMTMtLjA3NGwtMy4xNCAyLjc2Vi44YS44LjggMCAwIDAtLjgtLjh6bS04IDIwLjhhLjguOCAwIDAgMC0uOC44djEuNmEuOC44IDAgMCAwIC44LjhoMTcuNmEuOC44IDAgMCAwIC44LS44di0xLjZhLjguOCAwIDAgMC0uOC0uOHoiIGZpbGw9IndoaXRlIi8+PC9zdmc+" alt="Download" /></a></p>
+	<p>
+		<a href="https://github.com/otomad/OtomadHelper/releases/latest">
+			<img src="https://img.shields.io/badge/-Dapatkan%20link%20download%20sekarang!-brightgreen?style=for-the-badge&logo=data:image/svg+xml;base64,PHN2ZyByb2xlPSJpbWciIHZpZXdCb3g9IjAgMCAyNCAyNCIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj48cGF0aCBkPSJNMTEuMiAwYS44LjggMCAwIDAtLjguOHYxMS40TDcuMjYgOS40NGEuODAzLjgwMyAwIDAgMC0xLjEzLjA3NGwtMS4wNSAxLjJhLjguOCAwIDAgMCAuMDczIDEuMTNsNi4zMyA1LjU0YS43OTUuNzk1IDAgMCAwIDEuMDUgMGw2LjMyLTUuNTRhLjguOCAwIDAgMCAuMDc0LTEuMTNsLTEuMDUtMS4yYS44MDQuODA0IDAgMCAwLTEuMTMtLjA3NGwtMy4xNCAyLjc2Vi44YS44LjggMCAwIDAtLjgtLjh6bS04IDIwLjhhLjguOCAwIDAgMC0uOC44djEuNmEuOC44IDAgMCAwIC44LjhoMTcuNmEuOC44IDAgMCAwIC44LS44di0xLjZhLjguOCAwIDAgMC0uOC0uOHoiIGZpbGw9IndoaXRlIi8+PC9zdmc+" alt="Download" />
+		</a>
+		<a href="https://otomadhelper.readthedocs.io/">
+			<picture>
+				<source media="(prefers-color-scheme: dark)" srcset="https://img.shields.io/badge/-Bacalah%20dokumennya!-ffffff?logoColor=black&style=for-the-badge&logo=readthedocs" />
+				<source media="(prefers-color-scheme: light)" srcset="https://img.shields.io/badge/-Bacalah%20dokumennya!-000000?style=for-the-badge&logo=readthedocs" />
+				<img src="https://img.shields.io/badge/-Bacalah%20dokumennya!-000000?style=for-the-badge&logo=readthedocs" alt="Read the Docs" />
+			</picture>
+		</a>
+	</p>
 
 [English](README.md) | [简体中文](README_zh-CN.md) | [繁體中文](README_zh-TW.md) | [日本語](README_ja-JP.md) | [Tiếng Việt](README_vi-VN.md) | **Bahasa Indo**
 </div>
@@ -29,7 +40,7 @@
 
 Skrip ini dibikin oleh orang keren, yaitu si [@Chaosinism](https://github.com/Chaosinism)'s open source code dan menggunakan NAudio library.
 
-Skrip ini juga bisa membuat YTP, Efek sonar, Datamosh. And Lirik/Karaoke, Manual Vocaloid/Sentence Mixing, Shupelunker Tactics, dll. tapi itu akan ada di update selanjutnya.
+Skrip ini juga bisa membuat YTP, Efek sonar, Datamosh, Taktik Shupelunker, Taktik Tartar. And Lirik/Karaoke, Manual Vocaloid/Sentence Mixing, dll. tapi itu akan ada di update selanjutnya.
 
 Toko akan didukung untuk mengunduh templat terkait di masa mendatang.
 
@@ -39,6 +50,8 @@ Fitur YTP mengacu pada [YTP+](https://github.com/YTP-Plus).
 
 Fitur terkait dari Camera shake mengacu pada [VegasShakeScript](https://github.com/tmarplatt/VegasScripts).
 
+Fitur terkait dari Paduan Suara Renyah mengacu pada [Chorus Crisp](https://github.com/composition-cassidy/ChorusCrisp).
+
 **Projek sambungan:** [om midi untuk After Effects](https://github.com/otomad/om_midi).
 
 ### Penerjemah
@@ -46,11 +59,13 @@ Fitur terkait dari Camera shake mengacu pada [VegasShakeScript](https://github.c
 * Penerjemahan Bahasa Indonesia: [@AdeEdogawa](https://github.com/AdeEdogawa) & @JujunG.
 
 ### Pengunaan
+[**Klik di sini untuk membaca dokumentasi!**](https://otomadhelper.readthedocs.io/v4/introduction.html)
+
 Pilih trek source di trek jendela (maksudnya di timeline), atau pilih trek source di projecy media atau telusuri file media lain (dalam formulir konfigurasi skrip), lalu bukan skripnya untuk ngatur dan generate.
 
 Kalian bisa menambahkan skrip sebagai tombol toolbar daripada harus mengeklik di dalam submenu *Tools > Scripting*, dengan menambahkannya ke toolbar menggunakan menu *Options > Customize Toolbar*.
 
-Kalian bisa baca ini: [documentation](https://otomadhelper.readthedocs.io/v4/introduction.html) *(Inggris)* dan nonton video ini: [@Cassidy](https://github.com/composition-cassidy)'s [tutorial video](https://www.youtube.com/watch?v=8vSpzgL_86A) *(Inggris)*, @GreenBean's [tutorial video](https://www.youtube.com/watch?v=fVWfUAf063o) *(Inggris)*, [@Cyahega](https://github.com/cyahega)'s [tutorial video](https://www.youtube.com/watch?v=vLqYIaw0hMc) *(Vietnam)*.
+<!-- Kalian bisa baca ini: [documentation](https://otomadhelper.readthedocs.io/v4/introduction.html) *(Inggris)* dan nonton video ini: [@Cassidy](https://github.com/composition-cassidy)'s [tutorial video](https://www.youtube.com/watch?v=8vSpzgL_86A) *(Inggris)*, @GreenBean's [tutorial video](https://www.youtube.com/watch?v=fVWfUAf063o) *(Inggris)*, [@Cyahega](https://github.com/cyahega)'s [tutorial video](https://www.youtube.com/watch?v=vLqYIaw0hMc) *(Vietnam)*. -->
 
 [Tekan sini untuk intruksi Datamosh](Datamosh/README.md). Atau nonton [watch the video](https://www.youtube.com/watch?v=6D2lW6H0bb8) *(Inggris)*.
 
@@ -58,9 +73,9 @@ Kalian bisa baca ini: [documentation](https://otomadhelper.readthedocs.io/v4/int
 1. [Download](https://github.com/otomad/OtomadHelper/releases/latest) versi terbaru.
 2. Unzip (Ekstrak) **Semua** file di dalam zip file yang barusan kalian download ke folder "Script Menu" (Lokasinya di tempat folder Vegas).
 > (yaitu. C:\\Program Files\\BorisFX\\Vegas Pro 2027\\Script Menu)
-3. Pastikan file DLL-nya `(DLL\NAudio.dll)` ga terlock. **Langkah spesifik:**
+3. Pastikan file DLL-nya `(yaitu. DLL\NAudio.dll)` ga terlock. **Langkah spesifik:**
 	1. Di direktori instalasi Vegas, masukkan folder `Script Menu\DLL`.
-	2. Klik kanan file NAudio.dll dan pilih properties.
+	2. Klik kanan setiap file dll dan pilih Properti.
 	3. Jika kalian ngeliat ada tombol "Unblock" (Windows 7/8.x) atau checkbox (Windows 10+), click dan cek itu.
 	4. Tekan tombol "OK" jika sudah selesai.
 4. Buka Vegas pro dan ke menu *Tools > Scripting > Otomad Helper* untuk menjalankan skripnya.
@@ -135,11 +150,15 @@ Jika Kalian menggunakan skrip ini, skrip akan menggunakan izin berikut.
 * [Ookii Dialogs WinForms **Progress Dialog**](https://github.com/ookii-dialogs/ookii-dialogs-winforms)
 * [Delthas's **Vegas Datamosh**](https://github.com/delthas/vegas-datamosh)
 * [Tmarplatt's **VegasShakeScript**](https://github.com/tmarplatt/VegasScripts)
+* [Tim Sharii's **NWaves** Audio DSP Library](https://github.com/naudio/NAudio)
+* [wcz's **Cutie** which provided move and duplicate tracks native APIs](https://github.com/wcz123694578/Cutie)
+* [wtfsck's **iced** which to modify memory](https://github.com/icedland/iced)
+* [Krasen M's **Chorus Crisp**](https://github.com/composition-cassidy/ChorusCrisp)
 
 <!-- ### Logo
 Inspirasi oleh:
 * [@Hibato Sakuno](https://space.bilibili.com/13084550)
-* [@Sufei-King](https://space.bilibili.com/8569439) -->
+* [@Sufei-King](https://space.bilibili.com/8569439)
 
 ### Bantuan dan Pemecahan Masalah
 **Dokumentasi:** *(Cina)*
@@ -153,7 +172,7 @@ Inspirasi oleh:
 * [Video tutorial (v0.1)](https://www.bilibili.com/video/av22226321)
 
 **Doksli Chaosinism:** *(Jepang)*
-* [Dokumentasi (v0.1) (bowlroll)](https://bowlroll.net/user/261124)
+* [Dokumentasi (v0.1) (bowlroll)](https://bowlroll.net/user/261124) -->
 
 ### Lisensi
 | Proyek | Lesen |
@@ -169,6 +188,9 @@ Inspirasi oleh:
 | FFmpeg | LGPL + GPL |
 | Avidemux | GPL |
 | Xvid codec | GPL |
+| NWaves | MIT |
+| iced | MIT |
+| Chorus Crisp | Custom License |
 
 <!-- ---
 

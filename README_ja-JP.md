@@ -4,7 +4,18 @@
 <div align="center">
 	<h2 id="otomad-helper">音MADヘルパー</h2>
 	<p><b>蘭音</b></p>
-	<p><a href="https://github.com/otomad/OtomadHelper/releases/latest"><img src="https://img.shields.io/badge/-ここをクリックして最新版をダウンロード！-brightgreen?style=for-the-badge&logo=data:image/svg+xml;base64,PHN2ZyByb2xlPSJpbWciIHZpZXdCb3g9IjAgMCAyNCAyNCIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj48cGF0aCBkPSJNMTEuMiAwYS44LjggMCAwIDAtLjguOHYxMS40TDcuMjYgOS40NGEuODAzLjgwMyAwIDAgMC0xLjEzLjA3NGwtMS4wNSAxLjJhLjguOCAwIDAgMCAuMDczIDEuMTNsNi4zMyA1LjU0YS43OTUuNzk1IDAgMCAwIDEuMDUgMGw2LjMyLTUuNTRhLjguOCAwIDAgMCAuMDc0LTEuMTNsLTEuMDUtMS4yYS44MDQuODA0IDAgMCAwLTEuMTMtLjA3NGwtMy4xNCAyLjc2Vi44YS44LjggMCAwIDAtLjgtLjh6bS04IDIwLjhhLjguOCAwIDAgMC0uOC44djEuNmEuOC44IDAgMCAwIC44LjhoMTcuNmEuOC44IDAgMCAwIC44LS44di0xLjZhLjguOCAwIDAgMC0uOC0uOHoiIGZpbGw9IndoaXRlIi8+PC9zdmc+" alt="Download" /></a></p>
+	<p>
+		<a href="https://github.com/otomad/OtomadHelper/releases/latest">
+			<img src="https://img.shields.io/badge/-ここをクリックして最新版をダウンロード！brightgreen?style=for-the-badge&logo=data:image/svg+xml;base64,PHN2ZyByb2xlPSJpbWciIHZpZXdCb3g9IjAgMCAyNCAyNCIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj48cGF0aCBkPSJNMTEuMiAwYS44LjggMCAwIDAtLjguOHYxMS40TDcuMjYgOS40NGEuODAzLjgwMyAwIDAgMC0xLjEzLjA3NGwtMS4wNSAxLjJhLjguOCAwIDAgMCAuMDczIDEuMTNsNi4zMyA1LjU0YS43OTUuNzk1IDAgMCAwIDEuMDUgMGw2LjMyLTUuNTRhLjguOCAwIDAgMCAuMDc0LTEuMTNsLTEuMDUtMS4yYS44MDQuODA0IDAgMCAwLTEuMTMtLjA3NGwtMy4xNCAyLjc2Vi44YS44LjggMCAwIDAtLjgtLjh6bS04IDIwLjhhLjguOCAwIDAgMC0uOC44djEuNmEuOC44IDAgMCAwIC44LjhoMTcuNmEuOC44IDAgMCAwIC44LS44di0xLjZhLjguOCAwIDAgMC0uOC0uOHoiIGZpbGw9IndoaXRlIi8+PC9zdmc+" alt="Download" />
+		</a>
+		<a href="https://otomadhelper.readthedocs.io/">
+			<picture>
+				<source media="(prefers-color-scheme: dark)" srcset="https://img.shields.io/badge/-ドキュメントを読んでください！-ffffff?logoColor=black&style=for-the-badge&logo=readthedocs" />
+				<source media="(prefers-color-scheme: light)" srcset="https://img.shields.io/badge/-ドキュメントを読んでください！-000000?style=for-the-badge&logo=readthedocs" />
+				<img src="https://img.shields.io/badge/-ドキュメントを読んでください！-000000?style=for-the-badge&logo=readthedocs" alt="Read the Docs" />
+			</picture>
+		</a>
+	</p>
 
 [English](README.md) | [<span lang="zh-CN">简体中文</span>](README_zh-CN.md) | [繁體中文](README_zh-TW.md) | **日本語** | [Tiếng Việt](README_vi-VN.md) | [Bahasa Indo](README_id-ID.md)
 </div>
@@ -29,7 +40,7 @@
 
 このスクリプトは、元開発者 [@Chaosinism](https://github.com/Chaosinism) さんのオープンソースコードに基づいて二次開発されたものであり、NAudio ライブラリを使用しています。
 
-YTP・ソナーエフェクト・データモッシュも作れます。将来的には歌詞/カラオケ・ボカロ/ラップ・シュペランカー戦法の作成にも使えます。
+YTP・ソナーエフェクト・データモッシュ・シュペランカー戦法・韃靼戦法も作れます。将来的には歌詞/カラオケ・ボカロ/ラップの作成にも使えます。
 
 他のユーザーが作成したテンプレートやその他の関連素材をダウンロードすることができるのストア機能も将来に追加する予定です。
 
@@ -39,6 +50,8 @@ YTP の関連機能は [YTP+](https://github.com/YTP-Plus) から参照してい
 
 手ぶれ機能とは [Vegas シェイク スクリプト](https://github.com/tmarplatt/VegasScripts)から参照しています。
 
+コーラス・クリスプ機能とは[コーラス・クリスプ](https://github.com/composition-cassidy/ChorusCrisp)から参照しています。
+
 **姉妹プロジェクト：**[om midi for After Effects](https://github.com/otomad/om_midi)。
 
 ### 訳者
@@ -46,11 +59,13 @@ YTP の関連機能は [YTP+](https://github.com/YTP-Plus) から参照してい
 * インドネシア語翻訳は [@AdeEdogawa](https://github.com/AdeEdogawa) と @JujunG によって提供されています。
 
 ### 使い方
+[**ドキュメントを読むには、こちらをクリックしてください！**](https://otomadhelper.readthedocs.io/v4/introduction.html)
+
 「トラック」ウィンドウで素材アイテムを選択するか、「プロジェクトメディア」ウィンドウで素材アイテムを選択するか、「スクリプト」ウィンドウを呼び出してから手動で他の素材を選択します。そしてスクリプトで設定して、動画を作成します。
 
 より簡単に操作できるには、*オプション > ツールバーのカスタマイズ* メニューで、このスクリプトツールバーに追加することができます。
 
-また、[ドキュメント](https://otomadhelper.readthedocs.io/v4/introduction.html)<i>（英語）</i>と、[@Cassidy](https://github.com/composition-cassidy) さんの[チュートリアル動画](https://www.youtube.com/watch?v=8vSpzgL_86A)<i>（英語）</i>、@GreenBean さんの[チュートリアル動画](https://www.youtube.com/watch?v=fVWfUAf063o)<i>（英語）</i>、[@Cyahega](https://github.com/cyahega) さんの[チュートリアル動画](https://www.youtube.com/watch?v=vLqYIaw0hMc)<i>（ベトナム語）</i>もご参考になれると思います。
+<!-- また、[ドキュメント](https://otomadhelper.readthedocs.io/v4/introduction.html)<i>（英語）</i>と、[@Cassidy](https://github.com/composition-cassidy) さんの[チュートリアル動画](https://www.youtube.com/watch?v=8vSpzgL_86A)<i>（英語）</i>、@GreenBean さんの[チュートリアル動画](https://www.youtube.com/watch?v=fVWfUAf063o)<i>（英語）</i>、[@Cyahega](https://github.com/cyahega) さんの[チュートリアル動画](https://www.youtube.com/watch?v=vLqYIaw0hMc)<i>（ベトナム語）</i>もご参考になれると思います。 -->
 
 データモッシュの使い方については、[ここをクリックしてください](Datamosh/README.md)。または[動画を観ます](https://www.youtube.com/watch?v=6D2lW6H0bb8)<wbr />*（英語）*。
 
@@ -58,9 +73,9 @@ YTP の関連機能は [YTP+](https://github.com/YTP-Plus) から参照してい
 1. スクリプトの最新バージョンを[ダウンロードします](https://github.com/otomad/OtomadHelper/releases/latest)。
 2. Vegas インストールディレクトリの下の「Script Menu」フォルダにダウンロードした ZIP ファイル内の**すべて**のファイルを解凍します。
 > (例えば：C:\\Program Files\\BorisFX\\Vegas Pro 2027\\Script Menu)
-3. DLL ファイル `(DLL\NAudio.dll)` がロックされていないことを確認してください。**詳しい手順：**
+3. DLL ファイル `(例えば：DLL\NAudio.dll)` がロックされていないことを確認してください。**詳しい手順：**
 	1. Vegas のインストールディレクトリで、`Script Menu\DLL` フォルダを開きます。
-	2. ファイル NAudio.dll を右クリックし、［プロパティ］をクリックします。
+	2. 各 DLL ファイルを右クリックして［プロパティ］を選択します。
 	3. ［ブロックの解除］ボタン (Windows 7/8.x) またはチェックボックス (Windows 10+) が表示されている場合は、クリックするまたはチェックを外します。
 	4. ［OK］ボタンをクリックすると、完了になります。
 4. Vegas Pro を立ち上げてスクリプトを実行します。メニューから *ツール > スクリプト > Otomad Helper* を選択します。
@@ -136,11 +151,15 @@ Vegas Pro 17、18、19、20、21、22、23、2026 で**正常**に作動しま�
 * [Ookii Dialogs WinForms の**進捗ダイアログ**](https://github.com/ookii-dialogs/ookii-dialogs-winforms)
 * [Delthas の **Vegas データモッシュ**](https://github.com/delthas/vegas-datamosh)
 * [Tmarplatt の **Vegas シェイク スクリプト**](https://github.com/tmarplatt/VegasScripts)
+* [Tim Sharii の **NWaves** オーディオ DSP ライブラリ](https://github.com/naudio/NAudio)
+* [呉従周の **Cutie** は、移動およびコピートラッキングローカルAPIを提供します](https://github.com/wcz123694578/Cutie)
+* [wtfsck の **iced** が記憶を修正する](https://github.com/icedland/iced)
+* [Krasen M の**コーラス・クリスプ**](https://github.com/composition-cassidy/ChorusCrisp)
 
 <!-- ### アイコン
 のインスピレーションは以下の方から得ました（敬称略）：
 * [@氷鳩さくの](https://space.bilibili.com/13084550)
-* [@酥妃大魔王](https://space.bilibili.com/8569439) -->
+* [@酥妃大魔王](https://space.bilibili.com/8569439)
 
 ### ヘルプとトラブルシューティング
 **私のドキュメント：***（中国語）*
@@ -154,7 +173,7 @@ Vegas Pro 17、18、19、20、21、22、23、2026 で**正常**に作動しま�
 * [チュートリアル動画 (v0.1)](https://www.bilibili.com/video/av22226321)
 
 **Chaosinism の元祖版スクリプトのドキュメント：***（日本語）*
-* [ドキュメント (v0.1) (ボウルロール)](https://bowlroll.net/user/261124)
+* [ドキュメント (v0.1) (ボウルロール)](https://bowlroll.net/user/261124) -->
 
 ### ライセンス
 | プロジェクト | ライセンス |
@@ -170,5 +189,8 @@ Vegas Pro 17、18、19、20、21、22、23、2026 で**正常**に作動しま�
 | FFmpeg | LGPL + GPL |
 | Avidemux | GPL |
 | Xvid codec | GPL |
+| NWaves | MIT |
+| iced | MIT |
+| Chorus Crisp | Custom License |
 
 </div>
