@@ -46,9 +46,9 @@ namespace Otomad.VegasScripts.OtomadHelper.V4 {
 			this.dock.SuspendLayout();
 			this.table.SuspendLayout();
 			this.SuspendLayout();
-			//
+			// 
 			// OkBtn
-			//
+			// 
 			this.OkBtn.DialogResult = System.Windows.Forms.DialogResult.OK;
 			this.OkBtn.Dock = System.Windows.Forms.DockStyle.Fill;
 			this.OkBtn.Location = new System.Drawing.Point(600, 16);
@@ -59,9 +59,9 @@ namespace Otomad.VegasScripts.OtomadHelper.V4 {
 			this.OkBtn.Text = "完成(&O)";
 			this.OkBtn.UseVisualStyleBackColor = true;
 			this.OkBtn.Click += new System.EventHandler(this.OkBtn_Click);
-			//
+			// 
 			// CancelBtn
-			//
+			// 
 			this.CancelBtn.DialogResult = System.Windows.Forms.DialogResult.Cancel;
 			this.CancelBtn.Dock = System.Windows.Forms.DockStyle.Fill;
 			this.CancelBtn.Location = new System.Drawing.Point(762, 16);
@@ -72,9 +72,9 @@ namespace Otomad.VegasScripts.OtomadHelper.V4 {
 			this.CancelBtn.Text = "取消(&C)";
 			this.CancelBtn.UseVisualStyleBackColor = true;
 			this.CancelBtn.Click += new System.EventHandler(this.CancelBtn_Click);
-			//
+			// 
 			// dock
-			//
+			// 
 			this.dock.BackColor = System.Drawing.SystemColors.Control;
 			this.dock.ColumnCount = 3;
 			this.dock.ColumnStyles.Add(new System.Windows.Forms.ColumnStyle(System.Windows.Forms.SizeType.Percent, 100F));
@@ -91,9 +91,9 @@ namespace Otomad.VegasScripts.OtomadHelper.V4 {
 			this.dock.RowStyles.Add(new System.Windows.Forms.RowStyle(System.Windows.Forms.SizeType.Percent, 100F));
 			this.dock.Size = new System.Drawing.Size(931, 83);
 			this.dock.TabIndex = 10;
-			//
+			// 
 			// table
-			//
+			// 
 			this.table.AutoSize = true;
 			this.table.ColumnCount = 2;
 			this.table.ColumnStyles.Add(new System.Windows.Forms.ColumnStyle());
@@ -130,9 +130,9 @@ namespace Otomad.VegasScripts.OtomadHelper.V4 {
 			this.table.RowStyles.Add(new System.Windows.Forms.RowStyle());
 			this.table.Size = new System.Drawing.Size(931, 589);
 			this.table.TabIndex = 12;
-			//
+			// 
 			// BottomCombo
-			//
+			// 
 			this.BottomCombo.Dock = System.Windows.Forms.DockStyle.Fill;
 			this.BottomCombo.DropDownStyle = System.Windows.Forms.ComboBoxStyle.DropDownList;
 			this.BottomCombo.FormattingEnabled = true;
@@ -141,9 +141,9 @@ namespace Otomad.VegasScripts.OtomadHelper.V4 {
 			this.BottomCombo.Name = "BottomCombo";
 			this.BottomCombo.Size = new System.Drawing.Size(807, 40);
 			this.BottomCombo.TabIndex = 12;
-			//
+			// 
 			// TopCombo
-			//
+			// 
 			this.TopCombo.Dock = System.Windows.Forms.DockStyle.Fill;
 			this.TopCombo.DropDownStyle = System.Windows.Forms.ComboBoxStyle.DropDownList;
 			this.TopCombo.FormattingEnabled = true;
@@ -152,9 +152,9 @@ namespace Otomad.VegasScripts.OtomadHelper.V4 {
 			this.TopCombo.Name = "TopCombo";
 			this.TopCombo.Size = new System.Drawing.Size(807, 40);
 			this.TopCombo.TabIndex = 11;
-			//
+			// 
 			// RightCombo
-			//
+			// 
 			this.RightCombo.Dock = System.Windows.Forms.DockStyle.Fill;
 			this.RightCombo.DropDownStyle = System.Windows.Forms.ComboBoxStyle.DropDownList;
 			this.RightCombo.FormattingEnabled = true;
@@ -163,9 +163,9 @@ namespace Otomad.VegasScripts.OtomadHelper.V4 {
 			this.RightCombo.Name = "RightCombo";
 			this.RightCombo.Size = new System.Drawing.Size(807, 40);
 			this.RightCombo.TabIndex = 10;
-			//
+			// 
 			// LeftCombo
-			//
+			// 
 			this.LeftCombo.Dock = System.Windows.Forms.DockStyle.Fill;
 			this.LeftCombo.DropDownStyle = System.Windows.Forms.ComboBoxStyle.DropDownList;
 			this.LeftCombo.FormattingEnabled = true;
@@ -174,9 +174,9 @@ namespace Otomad.VegasScripts.OtomadHelper.V4 {
 			this.LeftCombo.Name = "LeftCombo";
 			this.LeftCombo.Size = new System.Drawing.Size(807, 40);
 			this.LeftCombo.TabIndex = 9;
-			//
+			// 
 			// BackCombo
-			//
+			// 
 			this.BackCombo.Dock = System.Windows.Forms.DockStyle.Fill;
 			this.BackCombo.DropDownStyle = System.Windows.Forms.ComboBoxStyle.DropDownList;
 			this.BackCombo.FormattingEnabled = true;
@@ -185,9 +185,9 @@ namespace Otomad.VegasScripts.OtomadHelper.V4 {
 			this.BackCombo.Name = "BackCombo";
 			this.BackCombo.Size = new System.Drawing.Size(807, 40);
 			this.BackCombo.TabIndex = 8;
-			//
+			// 
 			// BottomLbl
-			//
+			// 
 			this.BottomLbl.AutoSize = true;
 			this.BottomLbl.Dock = System.Windows.Forms.DockStyle.Fill;
 			this.BottomLbl.Location = new System.Drawing.Point(25, 404);
@@ -197,9 +197,9 @@ namespace Otomad.VegasScripts.OtomadHelper.V4 {
 			this.BottomLbl.TabIndex = 6;
 			this.BottomLbl.Text = "底面";
 			this.BottomLbl.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
-			//
+			// 
 			// TopLbl
-			//
+			// 
 			this.TopLbl.AutoSize = true;
 			this.TopLbl.Dock = System.Windows.Forms.DockStyle.Fill;
 			this.TopLbl.Location = new System.Drawing.Point(25, 352);
@@ -209,9 +209,9 @@ namespace Otomad.VegasScripts.OtomadHelper.V4 {
 			this.TopLbl.TabIndex = 5;
 			this.TopLbl.Text = "顶面";
 			this.TopLbl.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
-			//
+			// 
 			// RightLbl
-			//
+			// 
 			this.RightLbl.AutoSize = true;
 			this.RightLbl.Dock = System.Windows.Forms.DockStyle.Fill;
 			this.RightLbl.Location = new System.Drawing.Point(25, 300);
@@ -221,9 +221,9 @@ namespace Otomad.VegasScripts.OtomadHelper.V4 {
 			this.RightLbl.TabIndex = 4;
 			this.RightLbl.Text = "右面";
 			this.RightLbl.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
-			//
+			// 
 			// LeftLbl
-			//
+			// 
 			this.LeftLbl.AutoSize = true;
 			this.LeftLbl.Dock = System.Windows.Forms.DockStyle.Fill;
 			this.LeftLbl.Location = new System.Drawing.Point(25, 248);
@@ -233,9 +233,9 @@ namespace Otomad.VegasScripts.OtomadHelper.V4 {
 			this.LeftLbl.TabIndex = 3;
 			this.LeftLbl.Text = "左面";
 			this.LeftLbl.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
-			//
+			// 
 			// BackLbl
-			//
+			// 
 			this.BackLbl.AutoSize = true;
 			this.BackLbl.Dock = System.Windows.Forms.DockStyle.Fill;
 			this.BackLbl.Location = new System.Drawing.Point(25, 196);
@@ -245,9 +245,9 @@ namespace Otomad.VegasScripts.OtomadHelper.V4 {
 			this.BackLbl.TabIndex = 2;
 			this.BackLbl.Text = "后面";
 			this.BackLbl.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
-			//
+			// 
 			// InfoLbl
-			//
+			// 
 			this.InfoLbl.AutoSize = true;
 			this.table.SetColumnSpan(this.InfoLbl, 2);
 			this.InfoLbl.Dock = System.Windows.Forms.DockStyle.Fill;
@@ -257,11 +257,11 @@ namespace Otomad.VegasScripts.OtomadHelper.V4 {
 			this.InfoLbl.Size = new System.Drawing.Size(881, 96);
 			this.InfoLbl.TabIndex = 0;
 			this.InfoLbl.Text = "由于脚本功能限制，将会新建轨道并将选定轨道中的剪辑移动过去，原轨道中的轨道运动、效果等信息将会丢失。\r\n请在下方选定立方体的各个面所使用的轨道，如果为空则表示不设" +
-	"定该面。";
+    "定该面。";
 			this.InfoLbl.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
-			//
+			// 
 			// FrontLbl
-			//
+			// 
 			this.FrontLbl.AutoSize = true;
 			this.FrontLbl.Dock = System.Windows.Forms.DockStyle.Fill;
 			this.FrontLbl.Location = new System.Drawing.Point(25, 144);
@@ -271,9 +271,9 @@ namespace Otomad.VegasScripts.OtomadHelper.V4 {
 			this.FrontLbl.TabIndex = 1;
 			this.FrontLbl.Text = "前面";
 			this.FrontLbl.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
-			//
+			// 
 			// FrontCombo
-			//
+			// 
 			this.FrontCombo.Dock = System.Windows.Forms.DockStyle.Fill;
 			this.FrontCombo.DropDownStyle = System.Windows.Forms.ComboBoxStyle.DropDownList;
 			this.FrontCombo.FormattingEnabled = true;
@@ -282,9 +282,9 @@ namespace Otomad.VegasScripts.OtomadHelper.V4 {
 			this.FrontCombo.Name = "FrontCombo";
 			this.FrontCombo.Size = new System.Drawing.Size(807, 40);
 			this.FrontCombo.TabIndex = 7;
-			//
+			// 
 			// UseVideoLongerSideCheck
-			//
+			// 
 			this.UseVideoLongerSideCheck.AutoSize = true;
 			this.table.SetColumnSpan(this.UseVideoLongerSideCheck, 2);
 			this.UseVideoLongerSideCheck.Dock = System.Windows.Forms.DockStyle.Fill;
@@ -295,9 +295,10 @@ namespace Otomad.VegasScripts.OtomadHelper.V4 {
 			this.UseVideoLongerSideCheck.TabIndex = 14;
 			this.UseVideoLongerSideCheck.Text = "使用视频的长边作为立方体的棱长";
 			this.UseVideoLongerSideCheck.UseVisualStyleBackColor = true;
-			//
+			// 
 			// ReverseOrderBtn
-			//
+			// 
+			this.ReverseOrderBtn.AutoSize = true;
 			this.table.SetColumnSpan(this.ReverseOrderBtn, 2);
 			this.ReverseOrderBtn.Dock = System.Windows.Forms.DockStyle.Left;
 			this.ReverseOrderBtn.Location = new System.Drawing.Point(22, 513);
@@ -309,9 +310,9 @@ namespace Otomad.VegasScripts.OtomadHelper.V4 {
 			this.ReverseOrderBtn.Text = "反转顺序";
 			this.ReverseOrderBtn.UseVisualStyleBackColor = true;
 			this.ReverseOrderBtn.Click += new System.EventHandler(this.ReverseOrderBtn_Click);
-			//
+			// 
 			// AutoLayoutTracksBox3dForm
-			//
+			// 
 			this.AcceptButton = this.OkBtn;
 			this.AutoScaleDimensions = new System.Drawing.SizeF(192F, 192F);
 			this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Dpi;

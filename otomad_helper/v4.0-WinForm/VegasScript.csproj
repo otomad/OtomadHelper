@@ -378,6 +378,9 @@
     <EmbeddedResource Include="AutoLayoutTracksBox3dForm.resx">
       <DependentUpon>AutoLayoutTracksBox3dForm.cs</DependentUpon>
     </EmbeddedResource>
+    <EmbeddedResource Include="AutoLayoutTracksBox3dForm.resx">
+      <DependentUpon>AutoLayoutTracksBox3dForm.cs</DependentUpon>
+    </EmbeddedResource>
     <EmbeddedResource Include="AutomatorForm.resx">
       <DependentUpon>AutomatorForm.cs</DependentUpon>
     </EmbeddedResource>

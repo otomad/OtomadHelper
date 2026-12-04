@@ -18625,6 +18625,7 @@ namespace Otomad.VegasScripts.OtomadHelper.V4 {
 			//
 			// ReverseOrderBtn
 			//
+			this.ReverseOrderBtn.AutoSize = true;
 			this.table.SetColumnSpan(this.ReverseOrderBtn, 2);
 			this.ReverseOrderBtn.Dock = System.Windows.Forms.DockStyle.Left;
 			this.ReverseOrderBtn.Location = new System.Drawing.Point(22, 513);
