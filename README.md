@@ -34,7 +34,7 @@
 
 The script is redeveloped based on the original author [@Chaosinism](https://github.com/Chaosinism)'s open source code and uses the NAudio library.
 
-It can also be used to make YTP, Sonar Effect, Datamosh. And Lyrics/Karaoke, Manual Vocaloid/Sentence Mixing, Shupelunker Tactics, etc. will be supported in the future.
+It can also be used to make YTP, Sonar Effects, Datamosh, Shupelunker Tactics, Tartar Tactics. And Lyrics/Karaoke, Manual Vocaloid/Sentence Mixing, etc. will be supported in the future.
 
 The store will be supported for downloading related templates in the future.
 
@@ -44,6 +44,8 @@ The related features of YTP refer to [YTP+](https://github.com/YTP-Plus).
 
 Camera Shake feature refer to [VegasShakeScript](https://github.com/tmarplatt/VegasScripts).
 
+Chorus Crisp feature refer to [Chorus Crisp](https://github.com/composition-cassidy/ChorusCrisp).
+
 **Sister Projects:** [om midi for After Effects](https://github.com/otomad/om_midi).
 
 ### Translators
@@ -51,11 +53,13 @@ Camera Shake feature refer to [VegasShakeScript](https://github.com/tmarplatt/Ve
 * Indonesian translation provided by [@AdeEdogawa](https://github.com/AdeEdogawa) and @JujunG.
 
 ### Usage
+[**Click here to read the documentation!**](https://otomadhelper.readthedocs.io/v4/introduction.html)
+
 Select the source track event in the track window, or select source media file in media pool window, or browse another media file (in the script configure form), then open the script to configure and generate.
 
 You can add scripts as toolbar buttons rather than having to click inside the *Tools > Scripting* submenu, by adding them to the toolbar using the *Options > Customize Toolbar* menu.
 
-You can also read the [documentation](https://otomadhelper.readthedocs.io/v4/introduction.html) *(English)* and watch [@Cassidy](https://github.com/composition-cassidy)'s [tutorial video](https://www.youtube.com/watch?v=8vSpzgL_86A) *(English)*, @GreenBean's [tutorial video](https://www.youtube.com/watch?v=fVWfUAf063o) *(English)*, [@Cyahega](https://github.com/cyahega)'s [tutorial video](https://www.youtube.com/watch?v=vLqYIaw0hMc) *(Vietnamese)*.
+<!-- You can also read the [documentation](https://otomadhelper.readthedocs.io/v4/introduction.html) *(English)* and watch [@Cassidy](https://github.com/composition-cassidy)'s [tutorial video](https://www.youtube.com/watch?v=8vSpzgL_86A) *(English)*, @GreenBean's [tutorial video](https://www.youtube.com/watch?v=fVWfUAf063o) *(English)*, [@Cyahega](https://github.com/cyahega)'s [tutorial video](https://www.youtube.com/watch?v=vLqYIaw0hMc) *(Vietnamese)*. -->
 
 [Click here to see an introduction to using Datamosh](Datamosh/README.md). You can also [watch the video](https://www.youtube.com/watch?v=6D2lW6H0bb8) *(English)*.
 
@@ -63,9 +67,9 @@ You can also read the [documentation](https://otomadhelper.readthedocs.io/v4/int
 1. [Download](https://github.com/otomad/OtomadHelper/releases/latest) the latest version of this script.
 2. Unzip **ALL** the files in the zip file you've just downloaded to the "Script Menu" folder in the Vegas installation directory.
 > (ie. C:\\Program Files\\BorisFX\\Vegas Pro 2027\\Script Menu)
-3. Make sure that the DLL file `(DLL\NAudio.dll)` is not locked. **Specific steps:**
+3. Make sure that the DLL files `(e.g. DLL\NAudio.dll)` are not locked. **Specific steps:**
 	1. In the Vegas installation directory, enter folder `Script Menu\DLL`.
-	2. Right-click the NAudio.dll file and select Properties.
+	2. Right-click each dll files and select Properties.
 	3. If you see the "Unblock" button (Windows 7/8.x) or checkbox (Windows 10+), click or check it.
 	4. Click OK button and you're done.
 4. Open the Vegas Pro to launch it. Select menu *Tools > Scripting > Otomad Helper* to open.
@@ -141,11 +145,15 @@ If you use this script, the script will use the following permissions.
 * [Ookii Dialogs WinForms **Dialogs**](https://github.com/ookii-dialogs/ookii-dialogs-winforms)
 * [Delthas's **Vegas Datamosh**](https://github.com/delthas/vegas-datamosh)
 * [Tmarplatt's **VegasShakeScript**](https://github.com/tmarplatt/VegasScripts)
+* [Tim Sharii's **NWaves** Audio DSP Library](https://github.com/naudio/NAudio)
+* [wcz's **Cutie** which provided move and duplicate tracks native APIs](https://github.com/wcz123694578/Cutie)
+* [wtfsck's **iced** which to modify memory](https://github.com/icedland/iced)
+* [Krasen M's **Chorus Crisp**](https://github.com/composition-cassidy/ChorusCrisp)
 
 <!-- ### Logo
 Inspired by:
 * [@Hibato Sakuno](https://space.bilibili.com/13084550)
-* [@Sufei-King](https://space.bilibili.com/8569439) -->
+* [@Sufei-King](https://space.bilibili.com/8569439)
 
 ### Help and Troubleshooting
 **My documentations:** *(Chinese)*
@@ -159,7 +167,7 @@ Inspired by:
 * [Tutorial video (v0.1)](https://www.bilibili.com/video/av22226321)
 
 **Chaosinism's original documentations:** *(Japanese)*
-* [Documentation (v0.1) (bowlroll)](https://bowlroll.net/user/261124)
+* [Documentation (v0.1) (bowlroll)](https://bowlroll.net/user/261124) -->
 
 ### License
 | Project | License |
@@ -175,6 +183,9 @@ Inspired by:
 | FFmpeg | LGPL + GPL |
 | Avidemux | GPL |
 | Xvid codec | GPL |
+| NWaves | MIT |
+| iced | MIT |
+| Chorus Crisp | Custom License |
 
 ---
 
