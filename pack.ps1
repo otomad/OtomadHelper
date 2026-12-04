@@ -83,6 +83,6 @@ for ($i = 0; $i -lt $infos.Count; $i++) {
 	Copy-Item (Use-SrcPath $templateZip), (Use-SrcPath "Otomad Helper.cs") -Destination "."
 	Update-UndefinedSymbols "Otomad Helper.cs" $info.UndefinedSymbols
 	Add-ToZip $templateZip "Otomad Helper.cs"
-	Rename-Item -Path $templateZip -NewName ([String]$i + "_otomad_helper_v" + $version + "_vegas" + [String]$info.VegasVersions + ".zip")
+	Rename-Item -Path $templateZip -NewName ([String]$i + "_otomad_helper_v" + $version + "_vegas" + [String]$info.VegasVersions + ".cs.zip")
 	Remove-Item "Otomad Helper.cs"
 }
