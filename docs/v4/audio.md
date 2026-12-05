@@ -366,7 +366,7 @@
 @zh *`NAudio` 是默认首选方法。*
 :::
 
-@en * **Adjust Audio to Base Pitch**
+@en * **Adjust Audio to root note**
 @zh * **调整音频到主音高**
 @en   * Adjusts the clip track event's audio to the base pitch.
 @zh   * 调整剪辑轨道事件的音频到主音高。

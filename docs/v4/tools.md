@@ -137,13 +137,6 @@
 @zh * **底面**
 :::
 
-@en #### Delete Original Track
-@zh #### 删除原轨道
-
-@en _Deletes the original track(s) when the layout generates._
-@zh _布局生成时删除原始轨道。_
-
-
 @en #### Use Longer Side of Edge Length
 @zh #### 使用视频的长边作为立方体的棱长
 
@@ -316,6 +309,10 @@
 @zh * 不透明度设置。
 @en   * Sets the opacity of the video.
 @zh   * 设置视频的不透明度。
+@en * Reset Fade settings
+@zh * 
+@en   * Reset the fade properties.
+@zh   *
 
 @en ### Audio clips
 @zh ### 音频剪辑
@@ -347,6 +344,10 @@
 @zh * 音量设置
 @en   * Sets the volume of the audio.
 @zh   * 设置音频的音量。
+@en * Fade settings
+@zh *
+@en   * Sets the fade properties
+@zh   *
 
 @en ## Replace Track Events
 @zh ## 替换轨道剪辑

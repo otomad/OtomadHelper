@@ -21,6 +21,11 @@
 @en _Makes the clip loop if applicable._
 @zh _如果适用的话，使剪辑循环。_
 
+::: info
+@en *The loop setting is used for setting looping media. If you want to set looping clips, please go to the "Truncate" options.*
+@zh 
+:::
+
 @en ### Static Visual
 @zh ### 静态画面
 
@@ -149,6 +154,63 @@
 @zh - **无限填补**
 @en   * Extends Unlimitedly.
 @zh   * 无限延长。
+
+@en ### Trancate
+@zh ###
+
+@en _Changes post visual generation properties_
+@zh 
+
+@en - **Lengthenable (off)**
+@zh - 
+@en   * If the note is longer than the clip, this will lengthen the duration. 
+@zh   * 
+@en - **Freeze end frames**
+@zh - 
+@en   * If the note is longer than the clip, this will freeze the frame from the clip's out point. 
+@zh   *
+@en - **Trim end frames**
+@zh - 
+@en   * If the note is longer than the clip, this will trim frames after the clip's out point. 
+@zh   * 
+@en - **Split then freeze**
+@zh - 
+@en   * If the note is longer than the clip, this will split the clip from the out point, and then freezes the latter's in point.
+@zh   *
+@en - **Split then resume**
+@zh - 
+@en   * If the note is longer than the clip, this will split from the clip's out point, but does not freeze the latter's in point, and continue to play instead.
+@zh   * 
+@en - **Ping-pong without split**
+@zh - 
+@en   * If the note is longer than the clip‌, this will performs‌ping-pong playback‌ on the loop region of the clip and keep the clip intact on reversal.
+@zh   *
+@en - **Ping-pong with split**
+@zh - 
+@en   * If the note is longer than the clip‌, this will perform ‌ping-pong playback‌ on the loop region of the clip and will split the clip the first time it reverses.
+@zh   * 
+@en - **Loop with split**
+@zh - 
+@en   * If the note is longer than the clip‌, this will perform ‌loop playback‌ on the loop region of the clip and will split the clip on each pass.
+@zh   *
+@en - **Proportion of loop region**
+@zh - 
+@en   * Specifies the proportion of the ping-ponged or looped playback duration throughout the entire clip, ending at the out point of the clip. 
+@zh   *
+    ::: important
+@en     *Applicable only for: Ping-pong without split, Ping-pong with split, Loop with split.*
+@zh     
+    :::
+@en - **Idle effect**
+@zh - 
+@en   * Applies effects to the latter of the split clips.
+@zh   *
+@en     * Effects being Monochrome, Fade and Negative Colors.
+@zh     *
+    ::: important
+@en     *Applicable only for: Split then freeze, Split then resume, Ping-pong with split, Loop with split.*
+@zh     
+    :::
 
 @en ### Preferred Track
 @zh ### 首选轨道
@@ -440,3 +502,21 @@
 @en *This makes the contrast's depth higher or lower.*
 @zh *这使得对比度的深度更高或更低。*
 :::
+
+@en ## Transition
+@zh ##
+
+@en ![Parameters](/img/v4/visual/transition.png)
+@zh
+
+@en _Allows creating transitions between video clips_
+@zh 
+
+@en * **Alignment**
+@zh *
+@en   * Specifies the amount of crossfade between events
+@zh   *
+@en * **Duration**
+@zh *
+@en   * Specifics the maximum length of the crossfade
+@zh   *
