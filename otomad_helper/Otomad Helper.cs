@@ -95,9 +95,9 @@ namespace Otomad.VegasScripts.OtomadHelper.V4 {
 	/// </summary>
 	public sealed class EntryPoint {
 		/// <summary>版本号</summary>
-		public static readonly Version VERSION = new Version(4, 72, 5, 0);
+		public static readonly Version VERSION = new Version(4, 72, 6, 0);
 		/// <summary>修订日期</summary>
-		public static readonly DateTime REVISION_DATE = new DateTime(2026, 12, 5);
+		public static readonly DateTime REVISION_DATE = new DateTime(2026, 12, 6);
 
 		// 配置参数变量
 		#region 视频属性
@@ -34706,7 +34706,7 @@ namespace Otomad.VegasScripts.OtomadHelper.V4 {
 			//
 			this.MatchCutSustainCacheCapacityBox.Location = new System.Drawing.Point(201, 3);
 			this.MatchCutSustainCacheCapacityBox.Maximum = new decimal(new int[] {
-			200,
+			128,
 			0,
 			0,
 			0});
@@ -51575,7 +51575,7 @@ namespace Otomad.VegasScripts.OtomadHelper.V4 {
 				glissando_tooltip = "Produces a swirl effect when playing glissandi.",
 				presets_tooltip = "Use predefined parameter schemes for your convenience.",
 				drum_kit_channel = "Drum kit CHs",
-				tartar_allow_reuse_existed_warning = "Warning: The number of notes required is greater than the current total number of sources.\n\nThe generation has now stopped.\n\nPlease refill enough sources or enable Source > Organizer > Tartar Tactics > Allow reuse to restore.",
+				tartar_allow_reuse_existed_warning = "Warning: The number of pitched keys required is greater than the current total number of sources.\n\nThe generation has now stopped.\n\nPlease refill enough sources or enable Source > Organizer > Tartar Tactics > Allow reuse to restore.",
 				shupelunker_meaningless_exception = "Error: Currently it is in the \"Shupelunker Tactics\" organizer, but both \"affix as pitch\" and \"autoset root note\" are turned off simultaneously.\nAt this point, the generation will be indistinguishable from a normal YTPMV/otoMAD and meaningless.",
 				shupelunker_map_is_empty_warning = "Warning: Shupelunker tactics did not match any valid pitch sources, so nothing will be generated.",
 				shupelunker_generate_nothing_warning = "Warning: The valid pitch sources in Shupelunker tactics cannot match any notes of the current score, so nothing is generated.",
@@ -53733,7 +53733,7 @@ namespace Otomad.VegasScripts.OtomadHelper.V4 {
 				glissando_tooltip = "グリッサンドを演奏する際に渦巻き効果を生み出します。",
 				presets_tooltip = "利便性のためにあらかじめ定義されたパラメータスキームを使用してください。",
 				drum_kit_channel = "ドラムキットチャンネル",
-				tartar_allow_reuse_existed_warning = "警告：必要なメモの数は現在のソースの総数よりも大きい。\n\nこの世代は今では止まっている。\n\n十分なソースを再充填するか、「ソース」>「オーガナイザ」>「タタール戦術」>「リカバリのために再使用を許可」をオンにしてください。",
+				tartar_allow_reuse_existed_warning = "警告：現在のソースの合計数よりも多くのトーンキーが必要です。\n\nこの世代は今では止まっている。\n\n十分なソースを再充填するか、「ソース」>「オーガナイザ」>「タタール戦術」>「リカバリのために再使用を許可」をオンにしてください。",
 				shupelunker_meaningless_exception = "エラー：現在は「シュペランカー戦法」主催者にありますが、「接辞が音高」と「自動ルート音符設定」は同時にオフになっています。\nこの時、この世代は正常な音MADと区別できず、意味がないだろう。",
 				shupelunker_map_is_empty_warning = "警告：シュペランカー戦法は有効な投球源と一致しないため、何も生成されません。",
 				shupelunker_generate_nothing_warning = "警告：シュペランカー戦法における有効な音高のソースは、現在のスコアの音符と一致しないため、何も生成されません。",
@@ -54813,7 +54813,7 @@ namespace Otomad.VegasScripts.OtomadHelper.V4 {
 				glissando_tooltip = "Создаёт эффект вихря при игре на глиссанде.",
 				presets_tooltip = "Используйте заранее заданные схемы параметров для вашего удобства.",
 				drum_kit_channel = "Канал ударной установки",
-				tartar_allow_reuse_existed_warning = "Предупреждение: количество необходимых записок превышает текущее общее количество источников.\n\nТеперь поколение остановилось.\n\nПожалуйста, заполните достаточно источников или включите Источник > Организатор > Тартарская тактика > Разрешить повторное использование для восстановления.\n",
+				tartar_allow_reuse_existed_warning = "Предупреждение: количество необходимых клавиш с высотой больше, чем текущее общее количество источников.\n\nТеперь поколение остановилось.\n\nПожалуйста, заполните достаточно источников или включите Источник > Организатор > Тартарская тактика > Разрешить повторное использование для восстановления.\n",
 				shupelunker_meaningless_exception = "Ошибка: В настоящее время он находится в организаторе \"Тактика Шупелункера\", но и \"прикрепить как высоту\" и \"автоматически установить корневую ноту\" одновременно отключены.\nВ этот момент поколение будет неотличимо от нормального ЮТПМВ/отоМАД и бессмысленно.",
 				shupelunker_map_is_empty_warning = "Предупреждение: Тактика Шупелункера не соответствовала ни одному действительному источнику высоты, поэтому ничего не будет генерировано.",
 				shupelunker_generate_nothing_warning = "Предупреждение: действительные источники пича в Тактика Шупелункера не могут соответствовать каким-либо нотам текущего счета, поэтому ничего не генерируется.",
@@ -55892,7 +55892,7 @@ namespace Otomad.VegasScripts.OtomadHelper.V4 {
 				glissando_tooltip = "Produces a swirl effect when playing glissandi.",
 				presets_tooltip = "Use predefined parameter schemes for your convenience.",
 				drum_kit_channel = "Drum kit CHs",
-				tartar_allow_reuse_existed_warning = "Warning: The number of notes required is greater than the current total number of sources.\n\nThe generation has now stopped.\n\nPlease refill enough sources or enable Source > Organizer > Tartar Tactics > Allow reuse to restore.",
+				tartar_allow_reuse_existed_warning = "Warning: The number of pitched keys required is greater than the current total number of sources.\n\nThe generation has now stopped.\n\nPlease refill enough sources or enable Source > Organizer > Tartar Tactics > Allow reuse to restore.",
 				shupelunker_meaningless_exception = "Error: Currently it is in the \"Shupelunker Tactics\" organizer, but both \"affix as pitch\" and \"autoset root note\" are turned off simultaneously.\nAt this point, the generation will be indistinguishable from a normal YTPMV/otoMAD and meaningless.",
 				shupelunker_map_is_empty_warning = "Warning: Shupelunker tactics did not match any valid pitch sources, so nothing will be generated.",
 				shupelunker_generate_nothing_warning = "Warning: The valid pitch sources in Shupelunker tactics cannot match any notes of the current score, so nothing is generated.",
@@ -56971,7 +56971,7 @@ namespace Otomad.VegasScripts.OtomadHelper.V4 {
 				glissando_tooltip = "Menghasilkan efek pusaran saat memainkan glissandi.",
 				presets_tooltip = "Gunakan skema parameter yang telah ditentukan untuk kenyamanan Anda.",
 				drum_kit_channel = "Saluran perlengkapan drum",
-				tartar_allow_reuse_existed_warning = "Peringatan: Jumlah catatan yang diperlukan lebih besar dari jumlah total sumber saat ini.\n\nGenerasi ini sudah berhenti.\n\nSilakan isi ulang sumber yang cukup atau aktifkan Sumber > Organizer > Taktik Tartar > Izinkan penggunaan ulang untuk memulihkan.",
+				tartar_allow_reuse_existed_warning = "Peringatan: Jumlah tombol pitched yang diperlukan lebih besar dari jumlah total sumber saat ini.\n\nGenerasi ini sudah berhenti.\n\nSilakan isi ulang sumber yang cukup atau aktifkan Sumber > Organizer > Taktik Tartar > Izinkan penggunaan ulang untuk memulihkan.",
 				shupelunker_meaningless_exception = "Kesalahan: Saat ini berada di \"Taktik Shupelunker\" penyelenggara, tetapi kedua \"meletakkan sebagai pitch\" dan \"catatan akar autoset\" dimatikan secara bersamaan.\nPada titik ini, generasi akan tidak dapat dibedakan dari otoMAD/YTPMV normal dan tidak berarti.",
 				shupelunker_map_is_empty_warning = "Peringatan: Taktik Shupelunker tidak cocok dengan sumber lapangan yang valid, jadi tidak ada yang akan dihasilkan.",
 				shupelunker_generate_nothing_warning = "Peringatan: Sumber pitch yang valid dalam taktik Shupelunker tidak dapat cocok dengan catatan skor saat ini, jadi tidak ada yang dihasilkan.",

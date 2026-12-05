@@ -2146,7 +2146,7 @@ namespace Otomad.VegasScripts.OtomadHelper.V4 {
 			// 
 			this.MatchCutSustainCacheCapacityBox.Location = new System.Drawing.Point(201, 3);
 			this.MatchCutSustainCacheCapacityBox.Maximum = new decimal(new int[] {
-            200,
+            128,
             0,
             0,
             0});
