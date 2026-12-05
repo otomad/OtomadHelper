@@ -342,8 +342,12 @@
 @zh
 @en - Default full coverage
 @zh
-@en    - Fills remaining notes with a event clip
+@en    - Fills remaining notes with a event clip (Lowest Priority)
 @zh
+::: important
+@en *These settings are sorted based on priority*
+@zh 
+:::
 @en ##### Offset
 @zh 
 @en - Offsets the notes with a specified amount
