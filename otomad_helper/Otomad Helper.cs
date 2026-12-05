@@ -35435,6 +35435,7 @@ namespace Otomad.VegasScripts.OtomadHelper.V4 {
 			this.AudioBusTrackOffRadio.TabIndex = 0;
 			this.AudioBusTrackOffRadio.Text = "不分配";
 			this.AudioBusTrackOffRadio.UseVisualStyleBackColor = true;
+			this.AudioBusTrackOffRadio.CheckedChanged += new System.EventHandler(this.TrackGroupRadio_CheckedChanged);
 			//
 			// AudioBusTrackByTrackRadio
 			//
@@ -35449,6 +35450,7 @@ namespace Otomad.VegasScripts.OtomadHelper.V4 {
 			this.AudioBusTrackByTrackRadio.TabStop = true;
 			this.AudioBusTrackByTrackRadio.Text = "按 MIDI 音轨分配";
 			this.AudioBusTrackByTrackRadio.UseVisualStyleBackColor = true;
+			this.AudioBusTrackByTrackRadio.CheckedChanged += new System.EventHandler(this.TrackGroupRadio_CheckedChanged);
 			//
 			// AudioBusTrackBySessionRadio
 			//
@@ -35461,6 +35463,7 @@ namespace Otomad.VegasScripts.OtomadHelper.V4 {
 			this.AudioBusTrackBySessionRadio.TabIndex = 2;
 			this.AudioBusTrackBySessionRadio.Text = "按任务会话分配";
 			this.AudioBusTrackBySessionRadio.UseVisualStyleBackColor = true;
+			this.AudioBusTrackBySessionRadio.CheckedChanged += new System.EventHandler(this.TrackGroupRadio_CheckedChanged);
 			//
 			// AudioBusTrackLbl
 			//
@@ -35632,6 +35635,7 @@ namespace Otomad.VegasScripts.OtomadHelper.V4 {
 			this.TrackGroupByTrackRadio.TabStop = true;
 			this.TrackGroupByTrackRadio.Text = "按 MIDI 音轨分组";
 			this.TrackGroupByTrackRadio.UseVisualStyleBackColor = true;
+			this.TrackGroupByTrackRadio.CheckedChanged += new System.EventHandler(this.TrackGroupRadio_CheckedChanged);
 			//
 			// TrackGroupBySessionRadio
 			//
@@ -35644,6 +35648,7 @@ namespace Otomad.VegasScripts.OtomadHelper.V4 {
 			this.TrackGroupBySessionRadio.TabIndex = 2;
 			this.TrackGroupBySessionRadio.Text = "按任务会话分组";
 			this.TrackGroupBySessionRadio.UseVisualStyleBackColor = true;
+			this.TrackGroupBySessionRadio.CheckedChanged += new System.EventHandler(this.TrackGroupRadio_CheckedChanged);
 			//
 			// TrackGroupLbl
 			//
@@ -50347,7 +50352,7 @@ namespace Otomad.VegasScripts.OtomadHelper.V4 {
 			random_effect_1 = "印度运镜（随机效果 1）",
 			random = "随机",
 			random_class = "随机类",
-			trippy_coloring = "地府调色",
+			trippy_coloring = "地府调色（迷幻色彩）",
 			tv_simulator = "电视模拟器",
 			color_balance = "色彩平衡",
 			reset_fade_in_crossfade = "恢复渐入交叉淡化过渡",
@@ -52507,7 +52512,7 @@ namespace Otomad.VegasScripts.OtomadHelper.V4 {
 				random_effect_1 = "印度運鏡（隨機效果 1）",
 				random = "隨機",
 				random_class = "隨機類",
-				trippy_coloring = "地府調色",
+				trippy_coloring = "地府調色（迷幻色彩）",
 				tv_simulator = "電視模擬器",
 				color_balance = "色彩平衡",
 				reset_fade_in_crossfade = "恢復漸入交叉淡化過渡",
