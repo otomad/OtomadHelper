@@ -373,6 +373,7 @@ namespace Otomad.VegasScripts.OtomadHelper.V4 {
 		/// <remarks>若为 null 表示不保障一致性，完全打乱随机。</remarks>
 		private int? consistencyTracksSeed = null;
 		private double? resultCursorPosition = null;
+		private bool isGeneratedAnything = false;
 		/// <summary>
 		/// 代码性能测速工具。
 		/// </summary>
@@ -1585,6 +1586,7 @@ namespace Otomad.VegasScripts.OtomadHelper.V4 {
 					midi.Bpm = MidiUseCustomBpm ? MidiUseCustomBpmValue : ProjectBpm;
 				if (!hasTimeSignature && SheetConfig) { ShowError(new Exceptions.GenerateStaffVisualizerWithoutTimeSignatureException()); return false; }
 				if (!hasTimeSignature && CombConfigMysteryBox && CombConfigMysteryBoxBarOrBeat && (CombConfigMysteryBoxBarOrBeatPeriod.Unit == BarOrBeat.Units.Bar || CombConfigMysteryBoxBarOrBeatPreparation.Unit == BarOrBeat.Units.Bar && CombConfigMysteryBoxBarOrBeatPreparation.Value != 0)) { ShowError(new Exceptions.MysteryBoxBarWithoutTimeSignatureException()); return false; }
+				if (CombConfigShupelunker && CombConfigSyncopatorPicker && CombConfigSyncopatorAffixAsPitch == AffixAsPitch.OFF && !AConfigAutoBasePitch) { ShowError(new Exceptions.ShupelunkerMeaninglessException()); return false; }
 			}
 			Plugin.Init(vegas);
 			if (AConfig && AConfigMethod == AudioTuningMethod.PITCH_SHIFT) requestShowProgress = true;
@@ -1740,6 +1742,11 @@ namespace Otomad.VegasScripts.OtomadHelper.V4 {
 					shupelunkerUnallocatedDefault: CombConfigShupelunkerUnallocatedDefault,
 					shupelunkerOffset: CombConfigShupelunkerOffset
 				);
+				if (shupelunkerMap.isEmpty) {
+					progressForm.Close();
+					MessageBoxEx.Show(Lang.str.shupelunker_map_is_empty_warning, Lang.str.stop_generating_warning_title, MessageBoxButtons.OK, MessageBoxIcon.Warning);
+					return false;
+				}
 				#if TEST // 测试原音系战法能否找到特定音高。
 				VideoTrack vTrack;
 				AudioTrack aTrack;
@@ -1992,6 +1999,7 @@ namespace Otomad.VegasScripts.OtomadHelper.V4 {
 							}
 						}
 					}
+					#endregion
 				} else {
 					#region 素材盲盒 - 强化选择（仅鼓组，且非鞑靼战法）
 					if (CombConfigEnhanceSelect && isDrumKit && analyzedEventSets != null && !CombConfigTartar) {
@@ -2012,8 +2020,14 @@ namespace Otomad.VegasScripts.OtomadHelper.V4 {
 					#region 鞑靼战法
 					else if (CombConfigTartar && tartarMap != null) {
 						TrimmedEventSet nextSource = tartarMap[pitchWithOverallShift];
-						if (nextSource == null) continue;
-						else {
+						if (nextSource == null || nextSource.Source == null) {
+							if (!CombConfigTartarAllowReuse) {
+								progressForm.Close();
+								MessageBoxEx.Show(Lang.str.tartar_allow_reuse_existed_warning, Lang.str.stop_generating_warning_title, MessageBoxButtons.OK, MessageBoxIcon.Warning);
+								return false;
+							}
+							continue;
+						} else {
 							activeShupelunkerTartarSource = nextSource;
 							activeSource = nextSource.Source;
 							sourceStartTime = nextSource.StartTime;
@@ -2023,7 +2037,6 @@ namespace Otomad.VegasScripts.OtomadHelper.V4 {
 					#endregion
 				}
 				prevNoteOnEvent = noteOnEvent;
-				#endregion
 
 				double startTime, duration;
 				double? staffVisualizedDuration = null; // 编译器很笨，不知道计算逻辑路径而强制要求初始化值，即便完全不会被用到。
@@ -2088,6 +2101,7 @@ namespace Otomad.VegasScripts.OtomadHelper.V4 {
 						if (videoEvent == null) continue;
 						vTrack = videoEvent.Track as VideoTrack;
 					} else videoEvent = vTrack.AddVideoEvent(start, length);
+					isGeneratedAnything = true;
 					if (SonarConfigSeparateDrums && sonar.videoTrack == null) {
 						vTrack.Name = sonar.DrumSound;
 						sonar.videoTrack = vTrack;
@@ -2122,6 +2136,7 @@ namespace Otomad.VegasScripts.OtomadHelper.V4 {
 						int indexInAudioTracks;
 						AudioEvent audioEvent = trackHelper.AddEvent(activeSource.audioEvent, Timecode.FromMilliseconds(generateBeginTime + startTime), Timecode.FromMilliseconds(duration), out indexInAudioTracks);
 						if (audioEvent == null) goto endAConfig;
+						isGeneratedAnything = true;
 						audioEvent.Length = Timecode.FromMilliseconds(duration);
 						bool audioFreezeLastFrameCondition = AConfigTrunc &&
 							(AConfigStretch == StretchType.NO_STRETCHING || AConfigStretch == StretchType.FLEXING_ONLY);
@@ -2301,6 +2316,7 @@ namespace Otomad.VegasScripts.OtomadHelper.V4 {
 							if (videoEvent == null) goto endVConfig;
 						}
 						//if (!(_testName == null)) videoEvent.ActiveTake.Name = _testName + "-" + videoEvent.ActiveTake.Name;
+						isGeneratedAnything = true;
 						VideoTrack videoTrack = videoEvent.Track as VideoTrack;
 						PvVisualEffect anim;
 						if (SheetConfig) anim = animForStaff;
@@ -4251,6 +4267,7 @@ namespace Otomad.VegasScripts.OtomadHelper.V4 {
 		private void Generate() {
 			configForm.MidiPlayer_Stop();
 			bool succeed = true;
+			isGeneratedAnything = false;
 			if (!YtpConfig) MidiConfigTracks.CompleteConfig();
 			if (!(CombConfigMysteryBoxTrack || CombConfigOrchestra && CombConfigSyncopatorPicker || CombConfigTartar)) consistencyTracksSeed = NewSeed();
 			try {
@@ -4294,6 +4311,10 @@ namespace Otomad.VegasScripts.OtomadHelper.V4 {
 			if (MoveCursorAfterCompletion != MoveCursorAfterCompletion.ORIGINAL && resultCursorPosition != null) {
 				vegas.Transport.CursorPosition = Timecode.FromMilliseconds(resultCursorPosition.Value);
 				vegas.Transport.ViewCursor(false);
+			}
+			if (!isGeneratedAnything && succeed && CombConfigShupelunker && !YtpConfig) {
+				progressForm.Close();
+				MessageBoxEx.Show(Lang.str.shupelunker_generate_nothing_warning, Lang.str.stop_generating_warning_title, MessageBoxButtons.OK, MessageBoxIcon.Warning);
 			}
 		}
 
@@ -9649,6 +9670,13 @@ namespace Otomad.VegasScripts.OtomadHelper.V4 {
 			/// 未正确安装数据抹失扩展包。
 			/// </summary>
 			public DatamoshExtensionPackNotInstalledException() : base(Lang.str.datamosh_extension_pack_not_installed_exception) { }
+		}
+
+		public class ShupelunkerMeaninglessException : Exception {
+			/// <summary>
+			/// 开启原音系战法的同时关闭了词缀表示音高和自动校音。
+			/// </summary>
+			public ShupelunkerMeaninglessException() : base(Lang.str.shupelunker_meaningless_exception) { }
 		}
 	}
 
@@ -50259,8 +50287,8 @@ namespace Otomad.VegasScripts.OtomadHelper.V4 {
 			linear_map_allow_reuse_existed = "允许重用",
 			match_cut_accumulate_harmonics = "对和弦的泛音列独立累加",
 			stop_generating_warning_title = "生成已终止",
-			match_cut_loop_warning = "警告：所需音符数已超出所选素材数。\n\n现在已停止生成。\n\n请重新填充足够的素材或启用 素材 > 踩点 > 循环 以恢复。",
-			linear_map_allow_reuse_existed_warning = "警告：所需音符数已超出当前 MIDI 的音轨数。\n\n已阻止本次生成。\n\n请重新填充足够的素材或启用 素材 > 素材乐团 > 允许重用 以恢复。",
+			match_cut_loop_warning = "警告：所需音符数已超出当前素材总数。\n\n现在已停止生成。\n\n请重新填充足够的素材或将 素材 > 组织器 > 踩点 > 每轮重复总数 设为 0 以恢复。",
+			linear_map_allow_reuse_existed_warning = "警告：所需音符数已超出当前 MIDI 的音轨数。\n\n已阻止本次生成。\n\n请重新填充足够的素材或启用 素材 > 组织器 > 素材乐团 > 允许重用 以恢复。",
 			stack = "堆叠",
 			time_unremapping = "持续时间流",
 			lotion_bath = "润肤浴战法",
@@ -50460,6 +50488,10 @@ namespace Otomad.VegasScripts.OtomadHelper.V4 {
 			glissando_tooltip = "在演奏滑音时产生漩涡效果。",
 			presets_tooltip = "使用预定义的参数方案以方便使用。",
 			drum_kit_channel = "鼓组通道",
+			tartar_allow_reuse_existed_warning = "警告：所需音高数已超出当前素材总数。\n\n现在已停止生成。\n\n请重新填充足够的素材或启用 素材 > 组织器 > 鞑靼战法 > 允许重用 以恢复。",
+			shupelunker_meaningless_exception = "错误：当前处于“原音系战法”组织器，但是“词缀表示音高”和“自动校音”被同时关闭，此时生成将与普通的音 MAD 毫无区别，没有意义。",
+			shupelunker_map_is_empty_warning = "警告：原音系战法未能匹配到任何有效音高的素材，因此什么也不会生成。",
+			shupelunker_generate_nothing_warning = "警告：原音系战法中的有效音高的素材完全不能匹配到当前乐曲的任何音符，因此什么也没有生成。",
 			__eol__ = null;
 
 		static Lang() {
@@ -51337,8 +51369,8 @@ namespace Otomad.VegasScripts.OtomadHelper.V4 {
 				linear_map_allow_reuse_existed = "Allow reuse",
 				match_cut_accumulate_harmonics = "Accumulate overtones of chords separately",
 				stop_generating_warning_title = "Generation Terminated",
-				match_cut_loop_warning = "Warning: The number of notes required is greater than the number of selected sources.\n\nThe generation has now stopped.\n\nPlease refill enough sources or enable Source > Source Syncopator > Loop to restore.",
-				linear_map_allow_reuse_existed_warning = "Warning: The number of notes required is greater than the number of current MIDI tracks.\n\nThis generation has been blocked.\n\nPlease refill enough sources or enable Source > Source Orchestra > Allow reuse to restore.",
+				match_cut_loop_warning = "Warning: The number of notes required is greater than the current total number of sources.\n\nThe generation has now stopped.\n\nPlease refill enough sources or set Source > Organizer > Source Syncopator > Total repeatition rounds to 0 to restore.",
+				linear_map_allow_reuse_existed_warning = "Warning: The number of notes required is greater than the number of current MIDI tracks.\n\nThis generation has been blocked.\n\nPlease refill enough sources or enable Source > Organizer > Source Orchestra > Allow reuse to restore.",
 				stack = "Stack",
 				time_unremapping = "Time unremapping",
 				lotion_bath = "Lotion Bath Tactics",
@@ -51538,6 +51570,10 @@ namespace Otomad.VegasScripts.OtomadHelper.V4 {
 				glissando_tooltip = "Produces a swirl effect when playing glissandi.",
 				presets_tooltip = "Use predefined parameter schemes for your convenience.",
 				drum_kit_channel = "Drum kit CHs",
+				tartar_allow_reuse_existed_warning = "Warning: The number of notes required is greater than the current total number of sources.\n\nThe generation has now stopped.\n\nPlease refill enough sources or enable Source > Organizer > Tartar Tactics > Allow reuse to restore.",
+				shupelunker_meaningless_exception = "Error: Currently it is in the \"Shupelunker Tactics\" organizer, but both \"affix as pitch\" and \"autoset root note\" are turned off simultaneously.\nAt this point, the generation will be indistinguishable from a normal YTPMV/otoMAD and meaningless.",
+				shupelunker_map_is_empty_warning = "Warning: Shupelunker tactics did not match any valid pitch sources, so nothing will be generated.",
+				shupelunker_generate_nothing_warning = "Warning: The valid pitch sources in Shupelunker tactics cannot match any notes of the current score, so nothing is generated.",
 			};
 			TChinese = new Lang {
 				__name__ = "繁體中文",
@@ -52411,8 +52447,8 @@ namespace Otomad.VegasScripts.OtomadHelper.V4 {
 				linear_map_allow_reuse_existed = "允許重用",
 				match_cut_accumulate_harmonics = "對和絃的泛音列獨立累加",
 				stop_generating_warning_title = "生成已終止",
-				match_cut_loop_warning = "警告：所需音符數已超出所選素材數。\n\n現在已停止生成。\n\n請重新填充足夠的素材或啟用 素材 > 踩點 > 迴圈 以恢復。",
-				linear_map_allow_reuse_existed_warning = "警告：所需音符數已超出當前 MIDI 的音軌數。\n\n已阻止本次生成。\n\n請重新填充足夠的素材或啟用 素材 > 素材樂團 > 允許重用 以恢復。",
+				match_cut_loop_warning = "警告：所需音符數已超出當前素材總數。\n\n現在已停止生成。\n\n請重新填充足夠的素材或將 素材 > 組織器 > 踩點 > 每輪重複總數 設為 0 以恢復。",
+				linear_map_allow_reuse_existed_warning = "警告：所需音符數已超出當前 MIDI 的音軌數。\n\n已阻止本次生成。\n\n請重新填充足夠的素材或啟用 素材 > 組織器 > 素材樂團 > 允許重用 以恢復。",
 				stack = "堆疊",
 				time_unremapping = "持續時間流",
 				lotion_bath = "潤膚浴戰法",
@@ -52612,6 +52648,10 @@ namespace Otomad.VegasScripts.OtomadHelper.V4 {
 				glissando_tooltip = "在演奏滑音時產生漩渦效果。",
 				presets_tooltip = "使用預定義的參數方案以方便使用。",
 				drum_kit_channel = "鼓組通道",
+				tartar_allow_reuse_existed_warning = "警告：所需音高數已超出當前素材總數。\n\n現在已停止生成。\n\n請重新填充足夠的素材或啟用 素材 > 組織器 > 韃靼戰法 > 允許重用 以恢復。",
+				shupelunker_meaningless_exception = "錯誤：當前處於“原音系戰法”組織器，但是“詞綴表示音高”和“自動校音”被同時關閉，此時生成將與普通的音 MAD 毫無區別，沒有意義。",
+				shupelunker_map_is_empty_warning = "警告：原音系戰法未能匹配到任何有效音高的素材，因此什麼也不會生成。",
+				shupelunker_generate_nothing_warning = "警告：原音系戰法中的有效音高的素材完全不能匹配到當前樂曲的任何音符，因此什麼也沒有生成。",
 			};
 			Japanese = new Lang {
 				__name__ = "日本語",
@@ -53487,8 +53527,8 @@ namespace Otomad.VegasScripts.OtomadHelper.V4 {
 				linear_map_allow_reuse_existed = "許可再利用",
 				match_cut_accumulate_harmonics = "コードの倍音を個別に蓄積する",
 				stop_generating_warning_title = "生成終了",
-				match_cut_loop_warning = "警告：必要な音符の数が、選択した音源の数を超えています。\n\n生成処理は停止しました。\n\n十分な数の音源を追加するか、「音源」＞「マッチカット」＞「ループ」を有効にして処理を再開してください。",
-				linear_map_allow_reuse_existed_warning = "警告：必要なノート数が現在のMIDIトラック数を超えています。\n\nこの生成処理はブロックされました。\n\nソースを十分に補充するか、「ソース」＞「素材オーケストラ」＞「再利用を許可」を有効にして復元してください。",
+				match_cut_loop_warning = "警告：必要な音符の数が、選択した音源の数を超えています。\n\n生成処理は停止しました。\n\n十分なソースを再充填するか、元に戻すには、「ソース」>「オーガナイザ」>「ソース区切り記号」>「総繰り返し回数」を0に設定してください。",
+				linear_map_allow_reuse_existed_warning = "警告：必要なノート数が現在のMIDIトラック数を超えています。\n\nこの生成処理はブロックされました。\n\n十分なソースを再充填するか、元に戻すには「ソース」>「オーガナイザ」>「ソースオーケストラ」>「再使用を許可」をオンにしてください。",
 				stack = "スタック",
 				time_unremapping = "時間の再マッピング解除",
 				lotion_bath = "ローション風呂戦法",
@@ -53688,6 +53728,10 @@ namespace Otomad.VegasScripts.OtomadHelper.V4 {
 				glissando_tooltip = "グリッサンドを演奏する際に渦巻き効果を生み出します。",
 				presets_tooltip = "利便性のためにあらかじめ定義されたパラメータスキームを使用してください。",
 				drum_kit_channel = "ドラムキットチャンネル",
+				tartar_allow_reuse_existed_warning = "警告：必要なメモの数は現在のソースの総数よりも大きい。\n\nこの世代は今では止まっている。\n\n十分なソースを再充填するか、「ソース」>「オーガナイザ」>「タタール戦術」>「リカバリのために再使用を許可」をオンにしてください。",
+				shupelunker_meaningless_exception = "エラー：現在は「シュペランカー戦法」主催者にありますが、「接辞が音高」と「自動ルート音符設定」は同時にオフになっています。\nこの時、この世代は正常な音MADと区別できず、意味がないだろう。",
+				shupelunker_map_is_empty_warning = "警告：シュペランカー戦法は有効な投球源と一致しないため、何も生成されません。",
+				shupelunker_generate_nothing_warning = "警告：シュペランカー戦法における有効な音高のソースは、現在のスコアの音符と一致しないため、何も生成されません。",
 			};
 			Russian = new Lang {
 				__name__ = "Русский",
@@ -54764,6 +54808,10 @@ namespace Otomad.VegasScripts.OtomadHelper.V4 {
 				glissando_tooltip = "Создаёт эффект вихря при игре на глиссанде.",
 				presets_tooltip = "Используйте заранее заданные схемы параметров для вашего удобства.",
 				drum_kit_channel = "Канал ударной установки",
+				tartar_allow_reuse_existed_warning = "Предупреждение: количество необходимых записок превышает текущее общее количество источников.\n\nТеперь поколение остановилось.\n\nПожалуйста, заполните достаточно источников или включите Источник > Организатор > Тартарская тактика > Разрешить повторное использование для восстановления.\n",
+				shupelunker_meaningless_exception = "Ошибка: В настоящее время он находится в организаторе \"Тактика Шупелункера\", но и \"прикрепить как высоту\" и \"автоматически установить корневую ноту\" одновременно отключены.\nВ этот момент поколение будет неотличимо от нормального ЮТПМВ/отоМАД и бессмысленно.",
+				shupelunker_map_is_empty_warning = "Предупреждение: Тактика Шупелункера не соответствовала ни одному действительному источнику высоты, поэтому ничего не будет генерировано.",
+				shupelunker_generate_nothing_warning = "Предупреждение: действительные источники пича в Тактика Шупелункера не могут соответствовать каким-либо нотам текущего счета, поэтому ничего не генерируется.",
 			};
 			Vietnamese = new Lang {
 				__name__ = "Tiếng Việt",
@@ -55839,6 +55887,10 @@ namespace Otomad.VegasScripts.OtomadHelper.V4 {
 				glissando_tooltip = "Produces a swirl effect when playing glissandi.",
 				presets_tooltip = "Use predefined parameter schemes for your convenience.",
 				drum_kit_channel = "Drum kit CHs",
+				tartar_allow_reuse_existed_warning = "Warning: The number of notes required is greater than the current total number of sources.\n\nThe generation has now stopped.\n\nPlease refill enough sources or enable Source > Organizer > Tartar Tactics > Allow reuse to restore.",
+				shupelunker_meaningless_exception = "Error: Currently it is in the \"Shupelunker Tactics\" organizer, but both \"affix as pitch\" and \"autoset root note\" are turned off simultaneously.\nAt this point, the generation will be indistinguishable from a normal YTPMV/otoMAD and meaningless.",
+				shupelunker_map_is_empty_warning = "Warning: Shupelunker tactics did not match any valid pitch sources, so nothing will be generated.",
+				shupelunker_generate_nothing_warning = "Warning: The valid pitch sources in Shupelunker tactics cannot match any notes of the current score, so nothing is generated.",
 			};
 			Indonesian = new Lang {
 				__name__ = "Bahasa Indonesia",
@@ -56914,6 +56966,10 @@ namespace Otomad.VegasScripts.OtomadHelper.V4 {
 				glissando_tooltip = "Menghasilkan efek pusaran saat memainkan glissandi.",
 				presets_tooltip = "Gunakan skema parameter yang telah ditentukan untuk kenyamanan Anda.",
 				drum_kit_channel = "Saluran perlengkapan drum",
+				tartar_allow_reuse_existed_warning = "Peringatan: Jumlah catatan yang diperlukan lebih besar dari jumlah total sumber saat ini.\n\nGenerasi ini sudah berhenti.\n\nSilakan isi ulang sumber yang cukup atau aktifkan Sumber > Organizer > Taktik Tartar > Izinkan penggunaan ulang untuk memulihkan.",
+				shupelunker_meaningless_exception = "Kesalahan: Saat ini berada di \"Taktik Shupelunker\" penyelenggara, tetapi kedua \"meletakkan sebagai pitch\" dan \"catatan akar autoset\" dimatikan secara bersamaan.\nPada titik ini, generasi akan tidak dapat dibedakan dari otoMAD/YTPMV normal dan tidak berarti.",
+				shupelunker_map_is_empty_warning = "Peringatan: Taktik Shupelunker tidak cocok dengan sumber lapangan yang valid, jadi tidak ada yang akan dihasilkan.",
+				shupelunker_generate_nothing_warning = "Peringatan: Sumber pitch yang valid dalam taktik Shupelunker tidak dapat cocok dengan catatan skor saat ini, jadi tidak ada yang dihasilkan.",
 			};
 		}
 	}
