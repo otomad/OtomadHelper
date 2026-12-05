@@ -144,7 +144,7 @@ Vegas Pro 17、18、19、20、21、22、23、2026 で**正常**に作動しま�
 * [Chaosinism の**元祖**音MADヘルパー スクリプト](https://github.com/Chaosinism/vegas_scripts)
 * [Evan Kale の **Vegas スクリプト集**](https://github.com/evankale/VegasScripts)
 * [Mark Heath の **NAudio** .NET オーディオ ライブラリ](https://github.com/naudio/NAudio)
-* [Ben Brown、Kiwifruitdev、Nuppington の **YTP+**](https://github.com/YTP-Plus)
+* [Ben Brown、Kiwifruitdev、Nuppington の **YTP+**](https://github.com/YTP-Plus)*（インスピレーションのみ）*
 * [Edward の **JETDV** スクリプト集](https://www.jetdv.com/)
 * [Vegas Pro スクリプト **フォーラム**](https://www.vegascreativesoftware.info/us/vegas-pro-forum/scripting/)
 * [Opulos の**アルファ付きカラーピッカー**](https://sourceforge.net/projects/alpha-color-dialog/)
@@ -152,9 +152,10 @@ Vegas Pro 17、18、19、20、21、22、23、2026 で**正常**に作動しま�
 * [Delthas の **Vegas データモッシュ**](https://github.com/delthas/vegas-datamosh)
 * [Tmarplatt の **Vegas シェイク スクリプト**](https://github.com/tmarplatt/VegasScripts)
 * [Tim Sharii の **NWaves** オーディオ DSP ライブラリ](https://github.com/naudio/NAudio)
-* [呉従周の **Cutie** は、移動およびコピートラッキングローカルAPIを提供します](https://github.com/wcz123694578/Cutie)
+* [呉従周の **Cutie** は、移動およびコピートラッキングローカル API を提供します](https://github.com/wcz123694578/Cutie)
 * [wtfsck の **iced** が記憶を修正する](https://github.com/icedland/iced)
 * [Krasen M の**コーラス・クリスプ**](https://github.com/composition-cassidy/ChorusCrisp)
+* [ケーラの **AutoRedZone** 内の **kiritol**、使用箇所自動選択ツールです」](https://molokheiya.stars.ne.jp/KDC/ARZv2Series/)*（インスピレーションのみ）*
 
 <!-- ### アイコン
 のインスピレーションは以下の方から得ました（敬称略）：

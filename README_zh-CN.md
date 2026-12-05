@@ -144,7 +144,7 @@ Vegas Pro 17、18、19、20、21、22、23、2026 测试**正常**。
 * [Chaosinism 的**原版**音 MAD 助手脚本](https://github.com/Chaosinism/vegas_scripts)
 * [Evan Kale 的 **Vegas 脚本集**](https://github.com/evankale/VegasScripts)
 * [Mark Heath 的 **NAudio** .NET 音频处理库](https://github.com/naudio/NAudio)
-* [Ben Brown、Kiwifruitdev、Nuppington 的 **YTP+**](https://github.com/YTP-Plus)
+* [Ben Brown、Kiwifruitdev、Nuppington 的 **YTP+**](https://github.com/YTP-Plus)*（仅限灵感）*
 * [Edward 的 **JETDV** 脚本集](https://www.jetdv.com/)
 * [Vegas Pro 脚本**论坛**](https://www.vegascreativesoftware.info/us/vegas-pro-forum/scripting/)
 * [Opulos 的**带有透明通道的颜色选取器**](https://sourceforge.net/projects/alpha-color-dialog/)
@@ -155,6 +155,7 @@ Vegas Pro 17、18、19、20、21、22、23、2026 测试**正常**。
 * [吴从周的 **Cutie** 提供了移动和复制轨道的原生 API](https://github.com/wcz123694578/Cutie)
 * [wtfsck 的 **iced** 用于修改内存](https://github.com/icedland/iced)
 * [Krasen M 的**脆鸣**](https://github.com/composition-cassidy/ChorusCrisp)
+* [Kera 的 **AutoRedZone** 中的 **kiritol**，一个自动化选取工具](https://molokheiya.stars.ne.jp/KDC/ARZv2Series/)*（仅限灵感）*
 
 <!-- ### 图标
 灵感来源于:

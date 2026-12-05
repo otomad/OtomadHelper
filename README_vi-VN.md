@@ -144,7 +144,7 @@ Nếu bạn dùng script này, script sẽ sử dụng các quyền sau.
 * [Script Otomad Helper **bản gốc** của Chaosinism](https://github.com/Chaosinism/vegas_scripts)
 * [**Vegas Scripts** của Evan Kale](https://github.com/evankale/VegasScripts)
 * [Thư viện âm thanh **NAudio** .NET của Mark Heath](https://github.com/naudio/NAudio)
-* [**YTP+** của Ben Brown, Kiwifruitdev, Nuppington](https://github.com/YTP-Plus)
+* [**YTP+** của Ben Brown, Kiwifruitdev, Nuppington](https://github.com/YTP-Plus) *(Chỉ mang tính chất gợi ý)*
 * [Script **JETDV** của Edward](https://www.jetdv.com/)
 * [**Diễn đàn** Vegas Pro Scripting](https://www.vegascreativesoftware.info/us/vegas-pro-forum/scripting/)
 * [**Alpha Color Dialog** của Opulos](https://sourceforge.net/projects/alpha-color-dialog/)
@@ -155,6 +155,7 @@ Nếu bạn dùng script này, script sẽ sử dụng các quyền sau.
 * [**Cutie** của Ngô Tòng Chu, cung cấp các API gốc để di chuyển và sao chép các bản nhạc](https://github.com/wcz123694578/Cutie)
 * [**iced** của wtfsck dùng để sửa đổi bộ nhớ](https://github.com/icedland/iced)
 * [**Điệp khúc giòn** của Krasen M](https://github.com/composition-cassidy/ChorusCrisp)
+* [**Kiritol** trong **AutoRedZone** của Kera, một công cụ lựa chọn tự động](https://molokheiya.stars.ne.jp/KDC/ARZv2Series/) *(Chỉ mang tính chất gợi ý)*
 
 <!-- ### Logo
 Lấy cảm hứng từ:

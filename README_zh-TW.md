@@ -144,7 +144,7 @@ Vegas Pro 17、18、19、20、21、22、23、2026 測試**正常**。
 * [Chaosinism 的**原版**音 MAD 助手腳本](https://github.com/Chaosinism/vegas_scripts)
 * [Evan Kale 的 **Vegas 腳本集**](https://github.com/evankale/VegasScripts)
 * [Mark Heath 的 **NAudio** .NET 音訊處理庫](https://github.com/naudio/NAudio)
-* [Ben Brown、Kiwifruitdev、Nuppington 的 **YTP+**](https://github.com/YTP-Plus)
+* [Ben Brown、Kiwifruitdev、Nuppington 的 **YTP+**](https://github.com/YTP-Plus)*（僅限靈感）*
 * [Edward 的 **JETDV** 腳本集](https://www.jetdv.com/)
 * [Vegas Pro 腳本**論壇**](https://www.vegascreativesoftware.info/us/vegas-pro-forum/scripting/)
 * [Opulos 的**帶有透明通道的顔色選取器**](https://sourceforge.net/projects/alpha-color-dialog/)
@@ -155,6 +155,7 @@ Vegas Pro 17、18、19、20、21、22、23、2026 測試**正常**。
 * [吳從周的 **Cutie** 提供了移動和複製軌道的原生 API](https://github.com/wcz123694578/Cutie)
 * [wtfsck 的 **iced** 用於修改記憶體](https://github.com/icedland/iced)
 * [Krasen M 的**脆鳴**](https://github.com/composition-cassidy/ChorusCrisp)
+* [Kera 的 **AutoRedZone** 中的 **kiritol**，一個自動化選取工具](https://molokheiya.stars.ne.jp/KDC/ARZv2Series/)*（僅限靈感）*
 
 <!-- ### 圖示
 靈感來源於:

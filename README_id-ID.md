@@ -143,7 +143,7 @@ Jika Kalian menggunakan skrip ini, skrip akan menggunakan izin berikut.
 * [Chaosinism's **Original** Otomad Helper Script](https://github.com/Chaosinism/vegas_scripts)
 * [Evan Kale's **Vegas Scripts**](https://github.com/evankale/VegasScripts)
 * [Mark Heath's **NAudio** .NET Audio Library](https://github.com/naudio/NAudio)
-* [Ben Brown, Kiwifruitdev, Nuppington's **YTP+**](https://github.com/YTP-Plus)
+* [Ben Brown, Kiwifruitdev, Nuppington's **YTP+**](https://github.com/YTP-Plus) *(Hanya sebagai inspirasi)*
 * [Edward's **JETDV** Scripts](https://www.jetdv.com/)
 * [Vegas Pro Scripting **Forum**](https://www.vegascreativesoftware.info/us/vegas-pro-forum/scripting/)
 * [Opulos's **Alpha Color Dialog**](https://sourceforge.net/projects/alpha-color-dialog/)
@@ -154,6 +154,7 @@ Jika Kalian menggunakan skrip ini, skrip akan menggunakan izin berikut.
 * [wcz's **Cutie** which provided move and duplicate tracks native APIs](https://github.com/wcz123694578/Cutie)
 * [wtfsck's **iced** which to modify memory](https://github.com/icedland/iced)
 * [Krasen M's **Chorus Crisp**](https://github.com/composition-cassidy/ChorusCrisp)
+* [**Kiritol** Kera di **AutoRedZone**, yang merupakan alat seleksi otomatis](https://molokheiya.stars.ne.jp/KDC/ARZv2Series/) *(Hanya sebagai inspirasi)*
 
 <!-- ### Logo
 Inspirasi oleh:

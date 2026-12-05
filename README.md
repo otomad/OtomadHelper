@@ -153,7 +153,7 @@ If you use this script, the script will use the following permissions.
 * [Chaosinism's **Original** Otomad Helper Script](https://github.com/Chaosinism/vegas_scripts)
 * [Evan Kale's **Vegas Scripts**](https://github.com/evankale/VegasScripts)
 * [Mark Heath's **NAudio** .NET Audio Library](https://github.com/naudio/NAudio)
-* [Ben Brown, Kiwifruitdev, Nuppington's **YTP+**](https://github.com/YTP-Plus)
+* [Ben Brown, Kiwifruitdev, Nuppington's **YTP+**](https://github.com/YTP-Plus) *(Inspiration only)*
 * [Edward's **JETDV** Scripts](https://www.jetdv.com/)
 * [BorisFX's Vegas Pro Scripting **Forum**](https://forum.borisfx.com/c/vegas-pro/vegas-scripting/60)
 * [Opulos's **Alpha Color Dialog**](https://sourceforge.net/projects/alpha-color-dialog/)
@@ -164,6 +164,7 @@ If you use this script, the script will use the following permissions.
 * [wcz's **Cutie** which provided move and duplicate tracks native APIs](https://github.com/wcz123694578/Cutie)
 * [wtfsck's **iced** which to modify memory](https://github.com/icedland/iced)
 * [Krasen M's **Chorus Crisp**](https://github.com/composition-cassidy/ChorusCrisp)
+* [Kera's **kiritol** in **AutoRedZone**, an automatic selection tool](https://molokheiya.stars.ne.jp/KDC/ARZv2Series/) *(Inspiration only)*
 
 <!-- ### Logo
 Inspired by:
