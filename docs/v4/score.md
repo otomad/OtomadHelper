@@ -3,8 +3,8 @@
 
 @en ## MIDI Configuration
 @zh ## MIDI配置
-@en *(THIS IS IMPORTANT)*
-@zh *（这很重要）*
+@en *```(THIS IS IMPORTANT)```*
+@zh *```这很重要```*
 
 @en ![Configuration](/img/v4/score/configuration.png)
 @zh ![配置](/img/v4/score/configuration_zh-CN.png)
@@ -100,7 +100,23 @@
 @zh 很遗憾，你无法使用具有变化速度或拍号的MIDI，而是仅使用第一个速度/拍号。使用 [VariableBPM](https://github.com/zzzzzz9125/VariableBPM) 实现可变速度。
 :::
 
-@en ### Restrict Note Length
+@en ### Insert Markers
+@zh ### 
+
+@en * **MIDI playlist markers**
+@zh * 
+@en   * Creates markers from the playlist in the MIDI
+@zh   * 
+@en * **Tempo changes**
+@zh * 
+@en   * Creates markers based on tempo changes in the MIDI
+@zh   * 
+@en * **Time signature changes**
+@zh * 
+@en   * Creates markers based on time signature changes in the MIDI
+@zh   * 
+
+@en ### Constrain Note Length
 @zh ### 限制音符长度
 
 @en _Controls the Note Output Length from the MIDI._
@@ -125,6 +141,12 @@
 @zh _*当音频/画面设置中的[填补间隙](./audio.md#legato)设置为“无限填补”时则可能和本设置冲突。*_
 :::
 
+@en ### Encoding
+@zh ###
+
+@en _Changes the encoding method used for metadata of MIDI files. This will default to your system locale encoding._
+@zh 
+
 @en ## Use MIDI track
 @zh ## 使用MIDI音轨
 
@@ -137,6 +159,14 @@
 @en ### Commands
 @zh ### 命令
 
+@en * **Play**
+@zh *
+@en   * Plays the selected MIDI track for preview.
+@zh   *
+@en * **Separate Drums**
+@zh *
+@en   * Separates the drum notes to different tracks to generate.
+@zh   * 
 @en * **Select all**
 @zh * **全选**
 @en   * Selects all tracks.
