@@ -1,7 +1,7 @@
 @en # Audio
 @zh # 音频
 
-@en **This setting can be toggled.** (If your clip has audios, this is enabled by default.)
+@en **This setting can be toggled.** (If your clip has audio, this is enabled by default.)
 @zh **该设置可开关。**（如果你的片段有音频，那么它将默认开启。）
 @en **You can right-click or middle-click any setting slider to reset it.**
 @zh **你可以右键或中键单击任意设置滑动条来重置它。**
@@ -227,6 +227,36 @@
 @zh * **粒子振荡器**
 @en   * Makes the sample super short and plays it, generating a pulse sequence corresponding to the pitch while creating a continuous pitch by exploiting the perception fusion effect of fast pulses.
 @zh   * 使采样变成超短并播放，产生与音高相对应的脉冲序列，同时利用快速脉冲的感知融合效应创建连续的音调。
+@en * **Unset**
+@zh * 
+@en   * No Tuning
+@zh   * 
+
+@en ### Stretch Methods
+@zh ###
+
+@en * **No Tuning and No Stretching**
+@zh *
+@en   * Don't use Vegas's time stretch/pitch shift.
+@zh   *
+@en * **Unset**
+@zh * 
+@en   * No Stretching
+@zh   * 
+@en * **Elastic Pitch Change**
+@zh * 
+@en   * Uses the Elastic Time Stretch Method
+@zh   * 
+@en * **Classic Pitch Change**
+@zh * 
+@en   * Uses the Classic Time Stretch Method
+@zh   * 
+
+@en ### Stretch Attributes
+@zh ###
+
+@en * **Uses the stretch attribute when Elastic or Classic Pitch Change is selected**
+@zh *
 
 @en ### If the pitch exceeds the range
 @zh ### 如果音高超出了音域
@@ -288,29 +318,39 @@
 @zh     *仅在粒子振荡器下使用。*
     :::
 
-@en ### Base Pitch
+@en ### Root Note
 @zh ### 原始音高
 
 @en _Controls the base pitch for previewing and adjusting the Audio Track Event._
 @zh _控制用于预览和调整音频轨道事件的基本音高。_
 
-@en * **Note Name**
+@en * **Root Note**
 @zh * **音名**
-@en   * Controls the note name used for the base pitch.
+@en   * Controls the note name used for the base pitch. (Default: C)
 @zh   * 控制基音所用的音名。
 @en * **Octave**
 @zh * **八度**
-@en   * Controls the note octave used for the base pitch.
+@en   * Controls the note octave used for the base pitch. (Default: 5)
 @zh   * 控制基音所用的八度。
+@en * **Autoset (Experimental)**
+@zh *
+@en   * Automatically sets the base pitch of the audio event [^1]
+@zh   * 
+@en [^1]: Sometimes you may need to shift the pitch as a whole, such as raising or lowering all notes by octaves simultaneously to avoid a too high or too low range for the source. Since the "root note" setting should not be modified after enabling "autoset", a new "overall shift" setting has been added.
+@zh
+@en * **Overall Shift**
+@zh *
+@en   * Shifts the root note in the generation
+@zh   * 
 
-@en ### Preview
+@en ### Prelisten
 @zh ### 预听
 
-@en * **Preview the Base Pitch**
+@en * **Prelisten the Base Pitch**
 @zh * **预听标准音高**
 @en   * Previews the base pitch.
 @zh   * 预听标准音高。
-@en * **Preview Audio**
+@en * **Prelisten Audio**
 @zh * **预听音频**
 @en   * Previews the track event audio.
 @zh   * 预听轨道事件音频。
@@ -334,6 +374,26 @@
 @en   *This is useful for older styles of remixes.*
 @zh   *这适用于旧式调音。*
   :::
+
+@en ### Drum kit CHs
+@zh ### 
+
+@en * **Tuning as Melodic**
+@zh * 
+@en   * Tunes the audio as if its a melodic instrument
+@zh   * 
+@en * **No Tuning**
+@zh * 
+@en   * Doesn't change the pitch
+@zh   * 
+@en * **Silent**
+@zh * 
+@en   * Disables generating the audio for drums
+@zh   * 
+@en * **Sound only under Enhanced Selection or Tartar Tactics**
+@zh * 
+@en   * Default setting. Uses the setting from Enhanced Selection or Tartar Tactics. Enhanced Selection will automatically optimize the logic based on the actual drum sound **(e.g. Detune the kick, increase fade out, etc)**
+@zh   * 
 
 @en ## Parameters
 @zh ## 参数
@@ -361,3 +421,24 @@
 @zh #### 渐出
 @en _Length and Fade Type of the Audio Fade out on the Track Event._
 @zh _轨道事件中音频渐出的长度和渐出类型。_
+
+@en ## Pluck (Chorus Crisp) [^2]
+@zh ##
+
+@en ![Parameters](/img/v4/audio/pluck.png)
+@zh 
+
+@en * **Splice Position**
+@zh * 
+@en   * Adjusts the attack in each clip. Lower amounts create tighter attack.
+@zh   * 
+@en * **Volume Duck**
+@zh *
+@en   * Adjusts how quieter the volume is in the second clip. Lower volumes creates more ducking.
+@zh   *
+@en * **Offset**
+@zh *
+@en   * Adjusts how much overlap in is the second clip. Higher amounts creates more overlap and layering
+@zh   *
+@en [^2]: Ported from https://github.com/composition-cassidy/ChorusCrisp
+@zh
