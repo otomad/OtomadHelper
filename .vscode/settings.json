@@ -24,5 +24,9 @@
 	"[vue]": {
 		"editor.defaultFormatter": "oxc.oxc-vscode",
 	},
+	"[markdown]": {
+		"editor.formatOnSave": false,
+		"editor.defaultFormatter": "oxc.oxc-vscode",
+	},
 	"js/ts.tsdk.path": "node_modules\\typescript\\lib",
 }

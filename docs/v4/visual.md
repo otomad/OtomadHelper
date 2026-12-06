@@ -23,7 +23,7 @@
 
 ::: info
 @en *The loop setting is used for setting looping media. If you want to set looping clips, please go to the "Truncate" options.*
-@zh 
+@zh **此循环设置仅用于设置循环媒体。如果你想设置循环剪辑，请转到“截断画面”选项。**
 :::
 
 @en ### Static Visual
@@ -35,17 +35,6 @@
 ::: important
 @en *This gives you a static visual.*
 @zh *这会呈现一个静态画面。*
-:::
-
-@en ### Truncate
-@zh ### 截断
-
-@en _Makes the clip freeze at the end of the clip._
-@zh _使剪辑冻结在简介的末尾处。_
-
-::: warning
-@en *Not at the end of the note.*
-@zh *不是在音符的末尾处。*
 :::
 
 @en ### Multitrack for Chords
@@ -155,61 +144,69 @@
 @en   * Extends Unlimitedly.
 @zh   * 无限延长。
 
-@en ### Trancate
-@zh ###
+@en ### Truncate
+@zh ### 截断
 
-@en _Settings for post visual generation properties_
-@zh 
+@en _Makes the clip freeze at the end of the clip._
+@zh _使剪辑冻结在简介的末尾处。_
 
-@en - **Lengthenable (off)**
-@zh - 
+@en _Settings for post visual generation properties._
+@zh 画面生成后属性的设置。
+
+::: warning
+@en *Not at the end of the note.*
+@zh *不是在音符的末尾处。*
+:::
+
+@en - **Lengthenable (Off)**
+@zh - **可延长（关）**
 @en   * If the note is longer than the clip, this will lengthen the duration. If toggled, this does nothing.
-@zh   * 
+@zh   * 当音符比剪辑更长时，延长时长。
 @en - **Freeze end frames**
-@zh - 
-@en   * If the note is longer than the clip, this will freeze the frame from the clip's out point. 
-@zh   *
+@zh - **冻结尾帧**
+@en   * If the note is longer than the clip, this will freeze the frame from the clip's out point.
+@zh   * 当音符比剪辑更长时，从剪辑的出点处开始冻结帧。
 @en - **Trim end frames**
-@zh - 
-@en   * If the note is longer than the clip, this will trim frames after the clip's out point. 
-@zh   * 
+@zh - **截断尾帧**
+@en   * If the note is longer than the clip, this will trim frames after the clip's out point.
+@zh   * 当音符比剪辑更长时，修剪掉剪辑出点处之后的帧。
 @en - **Split then freeze**
-@zh - 
+@zh - **分割后冻结**
 @en   * If the note is longer than the clip, this will split the clip from the out point, and then freezes the latter's in point.
-@zh   *
+@zh   * 当音符比剪辑更长时，从剪辑的出点处分割，然后将后者从入点处冻结。
 @en - **Split then resume**
-@zh - 
+@zh - **分割后续播**
 @en   * If the note is longer than the clip, this will split from the clip's out point, but does not freeze the latter's in point, and continue to play instead.
-@zh   * 
+@zh   * 当音符比剪辑更长时，从剪辑的出点处分割，但不冻结后者的入点，而是继续播放。
 @en - **Ping-pong without split**
-@zh - 
-@en   * If the note is longer than the clip‌, this will performs‌ping-pong playback‌ on the loop region of the clip and keep the clip intact on reversal.
-@zh   *
+@zh - **来回不分割**
+@en   * If the note is longer than the clip‌, this will perform ping-pong playback‌ on the loop region of the clip and keep the clip intact on reversal.
+@zh   * 当音符比剪辑更长时，来回播放循环区域，但在折返时保持剪辑不分割。
 @en - **Ping-pong with split**
-@zh - 
+@zh - **来回且分割**
 @en   * If the note is longer than the clip‌, this will perform ‌ping-pong playback‌ on the loop region of the clip and will split the clip the first time it reverses.
-@zh   * 
+@zh   * 当音符比剪辑更长时，来回播放循环区域，且首次折返时会分割剪辑。
 @en - **Loop with split**
-@zh - 
+@zh - **循环且分割**
 @en   * If the note is longer than the clip‌, this will perform ‌loop playback‌ on the loop region of the clip and will split the clip on each pass.
-@zh   *
+@zh   * 当音符比剪辑更长时，循环播放循环区域，且每次循环时都会分割剪辑。
 @en - **Proportion of loop region**
-@zh - 
-@en   * Specifies the proportion of the ping-ponged or looped playback duration throughout the entire clip, ending at the out point of the clip. 
-@zh   *
+@zh - **循环区域占比**
+@en   * Specifies the proportion of the ping-ponged or looped playback duration throughout the entire clip, ending at the out point of the clip.
+@zh   * 指定从剪辑出点处截止，要循环的时长在整段剪辑时长的占比。
     ::: important
 @en     *Applicable only for: Ping-pong without split, Ping-pong with split, Loop with split.*
-@zh     
+@zh     *仅适用于：来回不分割、来回且分割、循环且分割。*
     :::
 @en - **Idle effect**
-@zh - 
+@zh - **闲置效果**
 @en   * Applies effects to the latter of the split clips.
-@zh   *
-@en     * Effects being Monochrome, Fade and Negative Colors.
-@zh     *
+@zh   * 将效果应用于后一段分割剪辑。
+@en   * Effects being Monochrome, Fade and Negative Colors.
+@zh   * 效果为单色、褪色和反色。
     ::: important
 @en     *Applicable only for: Split then freeze, Split then resume, Ping-pong with split, Loop with split.*
-@zh     
+@zh     *仅适用于：分割后冻结、分割后续播、来回且分割、循环且分割。*
     :::
 
 @en ### Preferred Track
@@ -335,6 +332,10 @@
 @zh * **擦除类**
 @en   * Selects a Visual type from the *Wipe Class*.
 @zh   * 从*擦除类*中选择视觉效果类型。
+@en * **Random Class**
+@zh * **随机类**
+@en   * Selects a Visual type from the *Random Class*.
+@zh   * 从*随机类*中选择视觉效果类型。
 
 @en ## Parameters
 @zh ## 参数
@@ -504,19 +505,19 @@
 :::
 
 @en ## Transition
-@zh ##
+@zh ## 过渡
 
-@en ![Parameters](/img/v4/visual/transition.png)
-@zh
+@en ![Transition](/img/v4/visual/transition.png)
+@zh ![过渡](/img/v4/visual/transition.png)
 
-@en _Allows creating transitions between video clips_
-@zh 
+@en _Allows creating transitions between video clips._
+@zh _允许在视频剪辑之间创建过渡。_
 
 @en * **Alignment**
-@zh *
-@en   * Specifies the amount of crossfade between events
-@zh   *
+@zh * **对齐**
+@en   * Specifies the amount of crossfade between events.
+@zh   * 指定剪辑之间的交叉淡化数值。
 @en * **Duration**
-@zh *
-@en   * Specifics the maximum length of the crossfade
-@zh   *
+@zh * **时长**
+@en   * Specifies the maximum length of the crossfade.
+@zh   * 指定交叉淡化的最大长度。

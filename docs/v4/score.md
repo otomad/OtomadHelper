@@ -1,10 +1,8 @@
 @en # Score
 @zh # 乐曲
 
-@en ## MIDI Configuration
-@zh ## MIDI配置
-@en **```(THIS IS IMPORTANT)```**
-@zh **```这很重要```**
+@en ## MIDI Configuration <Badge type="important">THIS IS IMPORTANT</Badge>
+@zh ## MIDI配置 <Badge type="important">这很重要</Badge>
 
 @en ![Configuration](/img/v4/score/configuration.png)
 @zh ![配置](/img/v4/score/configuration_zh-CN.png)
@@ -15,7 +13,7 @@
 @zh * 你必须要从计算机选择一个MIDI文件以使脚本生成。
 
 ::: info
-@en * This also works with other DAWs that support MIDI exporting.
+@en * This also works with other DAWs *(Digital Audio Workstations)* that support MIDI exporting.
 @zh * 这也适用于其它支持MIDI导出的DAW*（数字音频工作站）*。
 @en * In FL Studio, make a copy of your project before you convert it to MIDI.
 @zh * 在FL Studio中，先将你的项目创建副本，然后再将其转换为MIDI。
@@ -103,20 +101,20 @@
 :::
 
 @en ### Insert Markers
-@zh ### 
+@zh ### 插入标记
 
 @en * **MIDI playlist markers**
-@zh * 
-@en   * Creates markers from the playlist in the MIDI
-@zh   * 
+@zh * **MIDI 播放列表标记**
+@en   * Creates markers from the playlist in the MIDI.
+@zh   * 从MIDI中的播放列表创建标记。
 @en * **Tempo changes**
-@zh * 
-@en   * Creates markers based on tempo changes in the MIDI
-@zh   * 
+@zh * **速度变化**
+@en   * Creates markers based on tempo changes in the MIDI.
+@zh   * 根据MIDI中的速度变化创建标记。
 @en * **Time signature changes**
-@zh * 
-@en   * Creates markers based on time signature changes in the MIDI
-@zh   * 
+@zh * **拍号变化**
+@en   * Creates markers based on time signature changes in the MIDI.
+@zh   * 根据MIDI中的拍号变化创建标记。
 
 @en ### Constrain Note Length
 @zh ### 限制音符长度
@@ -144,10 +142,10 @@
 :::
 
 @en ### Encoding
-@zh ###
+@zh ### 编码
 
 @en _Changes the encoding method used for reading the metadata of MIDI files. This will default to your system locale encoding._
-@zh 
+@zh _更改用于读取MIDI文件元数据的编码方法。这将默认为你的系统区域设置编码。_
 
 @en ## Use MIDI track
 @zh ## 使用MIDI音轨
@@ -162,13 +160,13 @@
 @zh ### 命令
 
 @en * **Play**
-@zh *
-@en   * Plays the selected MIDI track for preview.
-@zh   *
+@zh * **播放**
+@en   * Plays the selected MIDI track for prelisten.
+@zh   * 播放所选MIDI音轨进行预听。
 @en * **Separate Drums**
-@zh *
+@zh * **分离鼓声**
 @en   * Separates the drum notes to different tracks to generate.
-@zh   * 
+@zh   * 将鼓声分离到不同的轨道上以生成。
 @en * **Select all**
 @zh * **全选**
 @en   * Selects all tracks.
@@ -185,6 +183,11 @@
 @zh * **多选**
 @en   * Toggles selecting multiple tracks.
 @zh   * 切换选择多条音轨。
+
+::: tip
+@en You can click on the header to automatically sort the tracks, or drag and drop the tracks to manually sort them. For example, you can arrange them in descending order of the number of notes, which will change the order of the final generated tracks.
+@zh 你可以单击表头对音轨进行自动排序，也可以拖放音轨进行手动排序。例如，你可以按照音符数的递减排序它们，这将改变最终生成轨道的顺序。
+:::
 
 ::: important
 @en *Starting Pan is shown, and the letter attributes go as follows:*

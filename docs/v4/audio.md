@@ -75,7 +75,7 @@
 @zh _禁用剪辑的所有形式的时间重映射！起始时间不会重置，而是将从每个音符停止的位置继续。_
 
 @en ### Auto Pan
-@zh ### 自动声像。
+@zh ### 自动声像
 
 @en _Pans the Audio using Envelope Automation._
 @zh _使用包络线自动控制音频的声像。_
@@ -200,8 +200,8 @@
 @en ![Tuning](/img/v4/audio/tuning.png)
 @zh ![调音](/img/v4/audio/tuning_zh-CN.png)
 
-@en _Settings for tuning the audio of the audio clip(s) selected_
-@zh 
+@en _Settings for tuning the audio of the audio clip(s) selected._
+@zh _用于调整所选音频剪辑的音频设置。_
 
 @en ### Tuning Methods
 @zh ### 调音方法
@@ -231,35 +231,35 @@
 @en   * Makes the sample super short and plays it, generating a pulse sequence corresponding to the pitch while creating a continuous pitch by exploiting the perception fusion effect of fast pulses.
 @zh   * 使采样变成超短并播放，产生与音高相对应的脉冲序列，同时利用快速脉冲的感知融合效应创建连续的音调。
 @en * **Unset**
-@zh * 
-@en   * No Tuning
-@zh   * 
+@zh * **不改变**
+@en   * Use Vegas's *time stretch/pitch shift* method.
+@zh   * 使用Vegas的*时间拉伸/音调转换*方法。
 
 @en ### Stretch Methods
-@zh ###
+@zh ### 拉伸方法
 
 @en * **No Tuning and No Stretching**
-@zh *
+@zh * **不调音且不拉伸**
 @en   * Don't use Vegas's time stretch/pitch shift.
-@zh   *
+@zh   * 不使用Vegas的*时间拉伸/音调转换*方法。
 @en * **Unset**
-@zh * 
-@en   * No changes
-@zh   * 
+@zh * **不改变**
+@en   * Use Vegas's *time stretch/pitch shift* method.
+@zh   * 使用Vegas的*时间拉伸/音调转换*方法。
 @en * **Elastic Pitch Change**
-@zh * 
+@zh * **弹性音调更改**
 @en   * Uses the Elastic Time Stretch Method
-@zh   * 
+@zh   * 使用弹性时间拉伸方法。
 @en * **Classic Pitch Change**
-@zh * 
+@zh * **古典音调更改**
 @en   * Uses the Classic Time Stretch Method
-@zh   * 
+@zh   * 使用古典时间拉伸方法。
 
 @en ### Stretch Attributes
-@zh ###
+@zh ### 拉伸属性
 
-@en * **Uses the stretch attribute when Elastic or Classic Pitch Change is selected**
-@zh *
+@en * **Uses the stretch attribute when Elastic or Classic Pitch Change is selected.**
+@zh * **选择“弹性音调更改”或“古典音调更改”时使用拉伸属性。**
 
 @en ### If the pitch exceeds the range
 @zh ### 如果音高超出了音域
@@ -324,34 +324,34 @@
 @en ### Root Note
 @zh ### 原始音高
 
-@en _Controls the base pitch for previewing and adjusting the Audio Track Event._
-@zh _控制用于预览和调整音频轨道事件的基本音高。_
+@en _Controls the root note for previewing and adjusting the Audio Track Event._
+@zh _控制用于预览和调整音频轨道事件的原始音高。_
 
-@en * **Root Note**
+@en * **Note Name**
 @zh * **音名**
-@en   * Controls the note name used for the base pitch. (Default: C)
+@en   * Controls the note name used for the root note. (Default: C)
 @zh   * 控制基音所用的音名。
 @en * **Octave**
 @zh * **八度**
-@en   * Controls the note octave used for the base pitch. (Default: 5)
+@en   * Controls the note octave used for the root note. (Default: 5)
 @zh   * 控制基音所用的八度。
 @en * **Autoset (Experimental)**
-@zh *
-@en   * Automatically sets the base pitch of the audio event [^1]
-@zh   * 
+@zh * **自动校音（实验性）**
+@en   * Automatically sets the root note of the audio event. [^1]
+@zh   * 自动设置音频事件的原始音高。 [^1]
 @en [^1]: Sometimes you may need to shift the pitch as a whole, such as raising or lowering all notes by octaves simultaneously to avoid a too high or too low range for the source. Since the "root note" setting should not be modified after enabling "autoset", a new "overall shift" setting has been added.
-@zh
+@zh [^1]: 有时，你可能需要整体调整音高，例如同时将所有音符升高或降低八度，以避免素材的音域过高或过低。由于启用“自动校音”后不应修改“原始音高”设置，因此添加了一个新的“整体偏移”设置。
 @en * **Overall Shift**
-@zh *
-@en   * Shifts the root note in the generation
-@zh   * 
+@zh * **整体偏移**
+@en   * Shifts the root note in the generation.
+@zh   * 平移生成的原始音高。
 
 @en ### Prelisten
 @zh ### 预听
 
-@en * **Prelisten the Base Pitch**
+@en * **Prelisten the Root Note**
 @zh * **预听标准音高**
-@en   * Previews the base pitch.
+@en   * Previews the root note.
 @zh   * 预听标准音高。
 @en * **Prelisten Audio**
 @zh * **预听音频**
@@ -361,7 +361,7 @@
 @en ### Preview Attributes
 @zh ### 预听属性
 
-@en _Tune generating methods for previewing the base pitch._
+@en _Tune generating methods for previewing the root note._
 @zh _用于预听主音高的音调生成方法。_
 
 ::: important
@@ -371,32 +371,32 @@
 
 @en * **Adjust Audio to root note**
 @zh * **调整音频到主音高**
-@en   * Adjusts the clip track event's audio to the base pitch.
+@en   * Adjusts the clip track event's audio to the root note.
 @zh   * 调整剪辑轨道事件的音频到主音高。
   ::: info
 @en   *This is useful for older styles of remixes.*
 @zh   *这适用于旧式调音。*
   :::
 
-@en ### Drum kit CHs
-@zh ### 
+@en ### Drum kit channels
+@zh ### 鼓组通道
 
 @en * **Tuning as Melodic**
-@zh * 
-@en   * Tunes the audio as if its a melodic instrument
-@zh   * 
+@zh * **视为乐音而调音**
+@en   * Tunes the audio as if its a melodic instrument.
+@zh   * 把它当成一种旋律乐器来调音。
 @en * **No Tuning**
-@zh * 
-@en   * Doesn't change the pitch
-@zh   * 
+@zh * **不调音**
+@en   * Doesn't change the pitch.
+@zh   * 不改变音高。
 @en * **Silent**
-@zh * 
-@en   * Disables generating the audio for drums
-@zh   * 
+@zh * **不发声**
+@en   * Disables generating the audio for drums.
+@zh   * 不为鼓声生成音频。
 @en * **Sound only under Enhanced Selection or Tartar Tactics**
-@zh * 
-@en   * Default setting. Uses the setting from Enhanced Selection or Tartar Tactics. Enhanced Selection will automatically optimize the logic based on the actual drum sound **(e.g. Detune the kick, increase fade out, etc)**
-@zh   * 
+@zh * **仅强化选择或鞑靼战法下发声**
+@en   * Default setting. Uses the setting from Enhanced Selection or Tartar Tactics. Enhanced Selection will automatically optimize the logic based on the actual drum sound *(e.g. Detune the kick, increase fade out, etc)*.
+@zh   * 默认设置。使用强化选择或鞑靼战法中的设置。强化选择将根据实际鼓声自动优化逻辑*（例如：降低底鼓音调、增加淡出等）*。
 
 @en ## Parameters
 @zh ## 参数
@@ -426,25 +426,26 @@
 @zh _轨道事件中音频渐出的长度和渐出类型。_
 
 @en ## Pluck (Chorus Crisp) [^2]
-@zh ##
+@zh ## 弹拨（脆鸣）[^2]
 
-@en ![Parameters](/img/v4/audio/pluck.png)
-@zh 
+@en ![Pluck](/img/v4/audio/pluck.png)
+@zh ![弹拨](/img/v4/audio/pluck.png)
 
-@en _Settings for creating punchy audio clips_
-@zh
+@en _Settings for creating punchy audio clips._
+@zh _用于创建有力音频剪辑的设置。_
 
 @en * **Splice Position**
-@zh * 
+@zh * 分割位置
 @en   * Adjusts the attack in each clip. Lower amounts create tighter attack.
-@zh   * 
+@zh   * 调整每段剪辑的分割位置。值越小，音头越紧凑干脆。
 @en * **Volume Duck**
-@zh *
+@zh * 音量闪避
 @en   * Adjusts how quieter the volume is in the second clip. Lower volumes creates more ducking.
-@zh   *
-@en * **Offset**
-@zh *
-@en   * Adjusts how much overlap in is the second clip. Higher amounts creates more overlap and layering
-@zh   *
-@en [^2]: Ported from https://github.com/composition-cassidy/ChorusCrisp
-@zh
+@zh   * 调整分割后的第二段剪辑的音量应该压低到多少百分比。值越小，音量衰减越明显。
+@en * **Overlap Offset**
+@zh * 重叠偏移
+@en   * Adjusts how much overlap in is the second clip. Higher amounts creates more overlap and layering.
+@zh   * 调整分割后的第二段剪辑向回延伸的重叠幅度。值越大，重叠部分越多，声部的层次感越强。
+
+@en [^2]: Ported from [ChorusCrisp](https://github.com/composition-cassidy/ChorusCrisp)。
+@zh [^2]: 搬自[脆鸣](https://github.com/composition-cassidy/ChorusCrisp)。

@@ -149,9 +149,9 @@
 :::
 
 @en #### Reverse the order
-@zh ####
+@zh #### 反转顺序
 @en * Reverses the order of the layout generated.
-@zh 
+@zh * 反转生成的布局的顺序。
 
 
 @en ### Gradient Tracks
@@ -316,9 +316,13 @@
 @en   * Sets the opacity of the video.
 @zh   * 设置视频的不透明度。
 @en * Reset Fade settings
-@zh * 
-@en   * Reset the fade properties.
-@zh   *
+@zh * 重置淡化设置
+@en   * Reset the fade properties of the video.
+@zh   * 重置视频的淡化设置。
+@en * Fade settings
+@zh * 淡化设置。
+@en   * Sets the fade properties of the video.
+@zh   * 设置视频的淡化设置。
 
 @en ### Audio clips
 @zh ### 音频剪辑
@@ -351,9 +355,9 @@
 @en   * Sets the volume of the audio.
 @zh   * 设置音频的音量。
 @en * Fade settings
-@zh *
-@en   * Sets the fade properties
-@zh   *
+@zh * 淡化设置。
+@en   * Sets the fade properties of the video.
+@zh   * 设置音频的淡化设置。
 
 @en ## Replace Track Events
 @zh ## 替换轨道剪辑

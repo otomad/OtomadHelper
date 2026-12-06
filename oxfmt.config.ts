@@ -19,4 +19,5 @@ export default defineConfig({
 		newlinesBetween: false,
 	},
 	vueIndentScriptAndStyle: true,
+	ignorePatterns: ["*.md"],
 });
