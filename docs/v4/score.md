@@ -146,7 +146,7 @@
 @en ### Encoding
 @zh ###
 
-@en _Changes the encoding method used for metadata of MIDI files. This will default to your system locale encoding._
+@en _Changes the encoding method used for reading the metadata of MIDI files. This will default to your system locale encoding._
 @zh 
 
 @en ## Use MIDI track
@@ -155,7 +155,7 @@
 @en ![Track List View](/img/v4/score/track_list_view.png)
 @zh ![音轨列表视图](/img/v4/score/track_list_view_zh-CN.png)
 
-@en _This allows you to select what tracks you want to generate from your MIDI file._
+@en _Settings for selecting what tracks you want to generate from your MIDI file._
 @zh _这允许你选择要从 MIDI 文件生成的轨道。_
 
 @en ### Commands

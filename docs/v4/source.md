@@ -185,10 +185,10 @@
 @en _Automatically picks from a long source in unpredictable ways._
 @zh _以不可预测的方式自动从多个选定素材中选挑选。_
 
-@en Enhanced Selection (based on audio feature analysis)
-@zh 限制在所选素材
-@en * Analyzes the audio to find flat pitch regions (and drum regions) to select the randomly picked sources
-@zh * 仅使用在时间线/项目媒体中的所选素材。
+@en * Enhanced Selection (based on audio feature analysis)
+@zh * 限制在所选素材
+@en   * Analyzes the audio to find flat pitch regions (and drum regions) to select the randomly picked sources
+@zh   * 仅使用在时间线/项目媒体中的所选素材。
 @en * Lotion Bath Tactics
 @zh * 润肤浴战法（[ローション風呂戦法]{lang=ja}）
 @en   * Forces the source to sequentially change at your specified duration.
@@ -204,36 +204,36 @@
 @en _Applies sources in a patterned, musical way._
 @zh _以音乐模式应用素材。_
 
-@en Order
-@zh 次序
-@en - **Sequential**
-@zh - **顺序**
+@en **Order**
+@zh **次序**
+@en - Sequential
+@zh - 顺序
 @en   - Uses clips in the order they were selected.
 @zh   - 按所选顺序使用剪辑。
-@en - **Reversed**
-@zh - **逆序**
+@en - Reversed
+@zh - 逆序
 @en   - Uses clips in reverse order.
 @zh   - 以相反的顺序使用剪辑。
-@en - **Shuffled**
-@zh - **乱序**
+@en - Shuffled
+@zh - 乱序
 @en   - Shuffles the order of the generation.
 @zh   - 以打乱的顺序生成。
 
-@en Affix as Pitch
+@en **Affix as Pitch**
 @zh
-@en - **Off**
+@en - Off
 @zh
 @en   - Disables Affix as Pitch
 @zh
-@en  - Prefix
+@en - Prefix
 @zh
 @en    - Uses any and all events with the key note as the prefix to be used as the source for notes with that note in the MIDI (e.g. "C5-Track Event Name")
 @zh
-@en  - Suffix
+@en - Suffix
 @zh
 @en    - Uses any and all events with the key note as the suffix to be used as the source for notes with that note in the MIDI (e.g. "Track Event Name-C5")
 @zh
-@en  - First selection as first picked  ```(Unavailable)```
+@en - First selection as first picked  ```(Unavailable)```
 @zh
 @en    - Uses the first source in the selected events as the first one used.
 @zh
@@ -355,7 +355,7 @@
 @en > Coming Soon
 @zh
 
-@en ### _Tartar Tactics_
+@en ### Tartar Tactics
 @zh
 
 @en _Assigns source clips to the melody by synchronizing the clips with the beat by chopping them_
