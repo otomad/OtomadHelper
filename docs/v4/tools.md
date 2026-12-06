@@ -150,7 +150,7 @@
 
 @en #### Reverse the order
 @zh ####
-@en * Reverses the order the layout generated.
+@en * Reverses the order of the layout generated.
 @zh 
 
 
