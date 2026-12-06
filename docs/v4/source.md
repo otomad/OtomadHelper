@@ -168,7 +168,10 @@
 @en ### **Picker**
 @zh
 
----
+::: important
+@en *As of Version 4.72.5.0. The picker now handles how the sources are used instead of selecting which option you wanna use in the organizer settings*
+@zh 
+:::
 
 @en ### Off
 @zh ### 关
@@ -240,12 +243,7 @@
 @en ### Organizer
 @zh
 
-::: info
-@en *As of Version 4.72.5.0. The picker now handles how the sources are used instead of selecting which option you wanna use in the organizer settings*
-@zh 
-:::
-
-@en ### _Mystery Box_
+@en ### Mystery Box
 @zh ### 素材盲盒
 
 @en _Automatically picks from a long source in unpredictable ways._
@@ -264,7 +262,7 @@
 @en   * Changes the source when a beat or bar has passed.
 @zh   * 通过拍或小节时更换素材。
 
-@en ### _Source Syncopator_
+@en ### Source Syncopator
 @zh ### 踩点
 
 @en _Applies sources in a patterned, musical way._

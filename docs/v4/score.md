@@ -3,8 +3,8 @@
 
 @en ## MIDI Configuration
 @zh ## MIDI配置
-@en *```(THIS IS IMPORTANT)```*
-@zh *```这很重要```*
+@en **```(THIS IS IMPORTANT)```**
+@zh **```这很重要```**
 
 @en ![Configuration](/img/v4/score/configuration.png)
 @zh ![配置](/img/v4/score/configuration_zh-CN.png)
@@ -55,8 +55,10 @@
 @en   * Uses the Custom Setting.
 @zh   * 使用自定义设置。
 
-@en **If the MIDI has changing tempos, the script will adapt and let you select what options you want to do with them.**
-@zh **如果MIDI的速度会发生变化，脚本将进行自适应并让你选择要对其执行的选项。**
+::: info
+@en If the MIDI has changing tempos, the script will adapt and let you select what options you want to do with them.
+@zh 如果MIDI的速度会发生变化，脚本将进行自适应并让你选择要对其执行的选项。
+:::
 
 @en * **Variable MIDI tempo**
 @zh * **可变MIDI速度**

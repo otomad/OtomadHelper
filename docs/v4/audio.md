@@ -200,6 +200,9 @@
 @en ![Tuning](/img/v4/audio/tuning.png)
 @zh ![调音](/img/v4/audio/tuning_zh-CN.png)
 
+@en _Settings for tuning the audio of the audio clip(s) selected_
+@zh 
+
 @en ### Tuning Methods
 @zh ### 调音方法
 
@@ -241,7 +244,7 @@
 @zh   *
 @en * **Unset**
 @zh * 
-@en   * No Stretching
+@en   * No changes
 @zh   * 
 @en * **Elastic Pitch Change**
 @zh * 
@@ -427,6 +430,9 @@
 
 @en ![Parameters](/img/v4/audio/pluck.png)
 @zh 
+
+@en _Settings for creating punchy audio clips_
+@zh
 
 @en * **Splice Position**
 @zh * 

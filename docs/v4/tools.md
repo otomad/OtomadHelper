@@ -140,13 +140,19 @@
 @en #### Use Longer Side of Edge Length
 @zh #### 使用视频的长边作为立方体的棱长
 
-@en _This may make the cube more natural._
-@zh _这可能使得立方体更加自然。_
+@en * This may make the cube more natural.
+@zh * 这可能使得立方体更加自然。
 
 ::: important
 @en *This scales with the video project or media file in the track.*
 @zh *这会随着轨道中的视频项目或媒体文件而缩放。*
 :::
+
+@en #### Reverse the order
+@zh ####
+@en * Reverses the order the layout generated.
+@zh 
+
 
 @en ### Gradient Tracks
 @zh ### 渐变轨道

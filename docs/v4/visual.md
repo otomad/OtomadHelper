@@ -158,12 +158,12 @@
 @en ### Trancate
 @zh ###
 
-@en _Changes post visual generation properties_
+@en _Settings for post visual generation properties_
 @zh 
 
 @en - **Lengthenable (off)**
 @zh - 
-@en   * If the note is longer than the clip, this will lengthen the duration. 
+@en   * If the note is longer than the clip, this will lengthen the duration. If toggled, this does nothing.
 @zh   * 
 @en - **Freeze end frames**
 @zh - 
