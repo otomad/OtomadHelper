@@ -190,9 +190,9 @@
 @zh * 润肤浴战法（[ローション風呂戦法]{lang=ja}）
 @en   * Forces the source to sequentially change at your specified duration.
 @zh   * 强制素材在指定的持续时间内顺序更改。
-@en * ##### First selection as first picked  ```(Unavailable)```
+@en - First selection as first picked  ```(Unavailable)```
 @zh
-@en   * Uses the first source in the selected events as the first one used.
+@en   - Uses the first source in the selected events as the first one used.
 @zh
 
 @en ### Source Syncopator
@@ -230,9 +230,9 @@
 @zh
 @en    - Uses any and all events with the key note as the suffix to be used as the source for notes with that note in the MIDI (e.g. "Track Event Name-C5")
 @zh
-@en First selection as first picked  ```(Unavailable)```
+@en  - First selection as first picked  ```(Unavailable)```
 @zh
-@en * Uses the first source in the selected events as the first one used.
+@en    - Uses the first source in the selected events as the first one used.
 @zh
 
 --- 
