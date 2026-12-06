@@ -25,8 +25,13 @@
 @zh [文档](./introduction.md)详细阐述并指出了每个功能的作用及其各自的功能。如果你对什么功能是做什么用的以及它们是如何工作感到困惑，你应该阅读它。
 :::
 
-@en ::: details ### My MIDI File isn't working.
-@zh ::: details ### 我的MIDI文件不能工作。
+@en :::: details ### ~~My MIDI File isn't working.~~
+@zh :::: details ### ~~我的MIDI文件不能工作。~~
+::: important
+@en *This is fixed in Version 4.72.4.0, so it should not be reproduced in the latest version.*
+@zh *此问题已在版本4.72.4.0中修复，因此不应在最新版本中重现。*
+:::
+
 @en Make sure you have exported the MIDI file with a compatible program (e.g. FL Studio) and it has MIDI Channels/Tracks. A MIDI file that has no channels or tracks in it will not load or not correctly work with the script. If the MIDI is the MIDI file itself, try re-exporting the MIDI by re-importing it into the same program it was exported from and exporting it again.
 @zh 确保您已使用兼容的程序（例如FL Studio）导出MIDI文件，并且该文件具有MIDI通道/音轨。没有通道或音轨的MIDI文件将无法加载或无法正确使用脚本。如果MIDI就是MIDI文件本身，请尝试将MIDI重新导入导出的程序中，然后再次导出。
 
@@ -36,9 +41,9 @@
 @en If the MIDI file is from Reaper. When you're done with the project, go to `Export Project MIDI`, select your `input` tracks to **`Entire Project`** and **`All Tracks`**. Set the `output` to **`Multitrack MIDI file (type 1)`** and hit [[OK]].
 @zh 如果MIDI文件来自于Reaper，完成项目后，请转到 `导出项目MIDI`，选择 `输入` 轨道为 **`整个工程`** 和 **`全部轨道`**。将 `输出` 设置为 **`多轨道MIDI文件（MIDI1格式）`**，然后单击 [[确定]]。
 
-@en If it still doesn't work, it may likely be [`Velocity Error!`](#velocity-error) or [`Could not load file or assembly "NAudio"`](#could-not-load-file-or-assembly-naudio-operation-is-not-supported).
-@zh 如果它还是不能工作，这很有可能是 [`力度错误！`](#力度错误) 或 [`无法加载文件或程序集“NAudio”`](#无法加载文件或程序集-naudio-操作不支持)。
-:::
+@en If it still doesn't work, it may likely be [`Velocity Error!`](#velocity-error) or [`Could not load file or assembly "NAudio"`](#could-not-load-assembly-naudio).
+@zh 如果它还是不能工作，这很有可能是 [`力度错误！`](#velocity-error) 或 [`无法加载文件或程序集“NAudio”`](#could-not-load-assembly-naudio)。
+::::
 
 @en ::: details ### I'm seeing white shapes and not the visual. / Can't create drums.
 @zh ::: details ### 我看到的是白色的形状而不是素材。 / 不能创建鼓组。
@@ -67,14 +72,19 @@
 @zh **你不能同时拥有两者。**如果您使用脚本的 `.dll` 版本，则必须删除 `.cs` 和 `.cs.config` 版本，反之亦然！
 :::
 
-@en ::: details ### Could not load file or assembly "NAudio" / Operation is not supported.
-@zh ::: details ### 无法加载文件或程序集 “NAudio” / 操作不支持。
+@en ::: details ### Could not load file or assembly "NAudio" / Operation is not supported. {#could-not-load-assembly-naudio}
+@zh ::: details ### 无法加载文件或程序集 “NAudio” / 操作不支持。 {#could-not-load-assembly-naudio}
 @en Make sure you have unblocked the NAudio DLLs. Go to the `dll` Folder, right-click the `dll`, go to properties. if you see it says it's blocked, unblock it.
 @zh 请确保已解锁 `NAudio` 的DLL。转到 `dll` 文件夹，右键单击 `dll`，选择属性。如果你看到它说它被锁定了，就请解除锁定它。
 :::
 
-@en ::: details ### Velocity Error!
-@zh ::: details ### 力度错误！
+@en :::: details ### ~~Velocity Error!~~
+@zh :::: details ### ~~力度错误！~~
+::: important
+@en *This is fixed in Version 4.72.4.0, so it should not be reproduced in the latest version.*
+@zh *此问题已在版本4.72.4.0中修复，因此不应在最新版本中重现。*
+:::
+
 ```
 System.DivideByZeroException: Attempted to divide by zero.
 ```
@@ -97,7 +107,7 @@ System.FormatException: Got an off without an on 0 NoteOn
 
 @en [How to find the offending note?](#how-to-find-the-offending-note){.vp-external-link-icon}
 @zh [如何找到有问题的音符？](#how-to-find-the-offending-note){.vp-external-link-icon}
-:::
+::::
 
 @en :::: details ### ~~Specified argument was out of the range of valid values.~~
 @zh :::: details ### ~~指定的参数超出了有效值范围。~~
@@ -224,8 +234,13 @@ new Dictionary<string, int>()
 @zh **补充说明：**请参阅[安装](./installation.md)方法的说明。[NAudio](https://github.com/naudio/NAudio)是一个用于处理音频文件的库，我调用它来读取MIDI文件，因此 `NAudio.dll` 这个文件是必不可少的。
 :::
 
-@en :::: details ### Unable to read MIDI file
-@zh :::: details ### 无法读取MIDI文件
+@en :::: details ### ~~Unable to read MIDI file~~
+@zh :::: details ### ~~无法读取MIDI文件~~
+::: important
+@en *This is fixed in Version 4.72.4.0, so it should not be reproduced in the latest version.*
+@zh *此问题已在版本4.72.4.0中修复，因此不应在最新版本中重现。*
+:::
+
 @en **Error Type:** Read MIDI file failed.
 @zh **错误类型：**无法读取MIDI文件，读取MIDI失败的报错。
 
@@ -235,11 +250,11 @@ new Dictionary<string, int>()
 @en **Error Info:**
 @zh **错误信息：**
 ::: code-group
-@en ```[报错1]
-@zh ```[Error 1]
+@en ```[Error 1]
+@zh ```[报错1]
 @en System.Reflection.TargetInvocationException: Exception has been thrown by the target of an invocation. ---> System.FormatException: Not a MIDI file - header chunk missing
 @zh System.Reflection.TargetInvocationException: 调用的目标发生了异常。 ---> System.FormatException: Not a MIDI file - header chunk missing
-  at NAudio.Midi.MidiFile ..ctor(Stream inputStream, Boolean strictChecking, Boolean ownInputStream)
+  at NAudio.Midi.MidiFile..ctor(Stream inputStream, Boolean strictChecking, Boolean ownInputStream)
   at EntryPoint.FromVegas(Vegas vegas)
 @en  --- End of inner exception stack trace ---
 @zh  --- 内部异常堆栈跟踪的结尾 ---
@@ -249,8 +264,8 @@ new Dictionary<string, int>()
   at ScriptPortal.Vegas.ScriptHost.ScriptManager.Run(Assembly asm, String className, String methodName)
   at ScriptPortal.Vegas.ScriptHost.RunScript(Boolean fCompileOnly)
 ```
-@en ```[报错2]
-@zh ```[Error 2]
+@en ```[Error 2]
+@zh ```[报错2]
 System.Reflection.TargetInvocationException: Exception has been thrown by the target of an invocation. ---> System.NullReferenceException: Object reference not set to an instance of an object.
   at EntryPoint.FromVegas(Vegas vegas)
   --- End of inner exception stack trace ---
@@ -415,15 +430,20 @@ System.ArgumentException: Media stream not specified.
 @zh 这将用你选择的替换片段进行替换。
 :::
 
-@en ::: details ### Got an off without an on 0 NoteOn (How to find the offending note?) {#how-to-find-the-offending-note}
-@zh ::: details ### 得到一个“音符关”而没有“音符开”（如何找到有问题的音符？） {#how-to-find-the-offending-note}
+@en :::: details ### ~~Got an off without an on 0 NoteOn (How to find the offending note?)~~ {#how-to-find-the-offending-note}
+@zh :::: details ### ~~得到一个“音符关”而没有“音符开”（如何找到有问题的音符？）~~ {#how-to-find-the-offending-note}
+::: important
+@en *This is fixed in Version 4.72.4.0, so it should not be reproduced in the latest version.*
+@zh *此问题已在版本4.72.4.0中修复，因此不应在最新版本中重现。*
+:::
+
 @en * Value of $\frac{\text{Offending Note}}{\text{Timebase}}$ (PPQ).
 @zh * $\frac{\text{有问题的音符}}{\text{时基}}$ (PPQ) 的值。
 @en * Answer is $\text{Value}+1$ in `Bar:Beat:Tick` is where the off value note is.
 @zh * 答案是 `节:拍:刻` 中的 $\text{值}+1$，这是音符关所在的位置。
 @en * Or the beat it is on (e.g. $1536\div96=16=5:01:00$ in `Bar:Beat:Tick`).
 @zh * 或者它的拍是音符开［例如：$1536\div96=16=5:01:00$（`节:拍:刻`）］。
-:::
+::::
 
 @en :::: details ### Mapping Velocity Explanation
 @zh :::: details ### 映射力度解释

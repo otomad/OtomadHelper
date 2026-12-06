@@ -12,19 +12,25 @@
 @en > **Note:** The asset with word `.dll` is a precompiled script, which can start up twice as fast as the source code `.cs` script. You can choose to download according to your needs.
 @zh > **注：**带有 `.dll` 字样的资源是预编译的脚本，它的启动速度可以比普通源代码 `.cs` 脚本快一倍。你可根据需要自行选择下载。
 
-0. **`0_otomad_helper_v4.x.x.x_vegas16-2026.cs.zip`**
-@en    * The source code script for *MAGIX VEGAS Pro 16*, *MAGIX VEGAS Pro 17*, *MAGIX VEGAS Pro 18*, *MAGIX VEGAS Pro 19*, *MAGIX VEGAS Pro 20*, *MAGIX VEGAS Pro 21*, *MAGIX VEGAS Pro 22*, *MAGIX VEGAS Pro 23*, *BorisFX Vegas Pro 2026* and later versions (if possible).
-@zh    * 适用于 *MAGIX VEGAS Pro 16*、*MAGIX VEGAS Pro 17*、*MAGIX VEGAS Pro 18*、*MAGIX VEGAS Pro 19*、*MAGIX VEGAS Pro 20*、*MAGIX VEGAS Pro 21*、*MAGIX VEGAS Pro 22*、*MAGIX VEGAS Pro 23*、*BorisFX Vegas Pro 2026* 及更新版本（如果可能）的普通源代码脚本。
-1. **`1_otomad_helper_v4.x.x.x_vegas1415.cs.zip`**
+0. **`0_otomad_helper_v4.x.x.x_vegas23-2027.cs.zip`**
+@en    * The source code script for *MAGIX VEGAS Pro 23*, *BorisFX Vegas Pro 2026*, *BorisFX Vegas Pro 2027* and later versions (if possible).
+@zh    * 适用于 *MAGIX VEGAS Pro 23*、*BorisFX Vegas Pro 2026*、*BorisFX Vegas Pro 2027* 及更新版本（如果可能）的普通源代码脚本。
+1. **`1_otomad_helper_v4.x.x.x_vegas16171819202122.cs.zip`**
+@en    * The source code script for *MAGIX VEGAS Pro 16*, *MAGIX VEGAS Pro 17*, *MAGIX VEGAS Pro 18*, *MAGIX VEGAS Pro 19*, *MAGIX VEGAS Pro 20*, *MAGIX VEGAS Pro 21*, *MAGIX VEGAS Pro 22*.
+@zh    * 适用于 *MAGIX VEGAS Pro 16*、*MAGIX VEGAS Pro 17*、*MAGIX VEGAS Pro 18*、*MAGIX VEGAS Pro 19*、*MAGIX VEGAS Pro 20*、*MAGIX VEGAS Pro 21*、*MAGIX VEGAS Pro 22* 的普通源代码脚本。
+2. **`2_otomad_helper_v4.x.x.x_vegas1415.cs.zip`**
 @en    * The source code script for *MAGIX VEGAS Pro 14*, *MAGIX VEGAS Pro 15*.
 @zh    * 适用于 *MAGIX VEGAS Pro 14*、*MAGIX VEGAS Pro 15* 的普通源代码脚本。
-2. **`2_otomad_helper_v4.x.x.x_vegas13.cs.zip`**
+3. **`3_otomad_helper_v4.x.x.x_vegas13.cs.zip`**
 @en    * The source code script for *Sony Vegas Pro 13*.
 @zh    * 适用于 *Sony Vegas Pro 13* 的普通源代码脚本。
-3. **`3_otomad_helper_v4.x.x.x_vegas16-2026.dll.zip`**
-@en    * The precompiled script for *MAGIX VEGAS Pro 16*, *MAGIX VEGAS Pro 17*, *MAGIX VEGAS Pro 18*, *MAGIX VEGAS Pro 19*, *MAGIX VEGAS Pro 20*, *MAGIX VEGAS Pro 21*, *MAGIX VEGAS Pro 22*, *MAGIX VEGAS Pro 23*, *BorisFX Vegas Pro 2026* and later versions (if possible).
-@zh    * 适用于 *MAGIX VEGAS Pro 16*、*MAGIX VEGAS Pro 17*、*MAGIX VEGAS Pro 18*、*MAGIX VEGAS Pro 19*、*MAGIX VEGAS Pro 20*、*MAGIX VEGAS Pro 21*、*MAGIX VEGAS Pro 22*、*MAGIX VEGAS Pro 23*、*BorisFX Vegas Pro 2026* 及更新版本（如果可能）的预编译脚本。
-4. **`4_otomad_helper_v4.x.x.x_vegas1415.dll.zip`**
+4. **`4_otomad_helper_v4.x.x.x_vegas23-2027.dll.zip`**
+@en    * The precompiled script for *MAGIX VEGAS Pro 23*, *BorisFX Vegas Pro 2026*, *BorisFX Vegas Pro 2027* and later versions (if possible).
+@zh    * 适用于 *MAGIX VEGAS Pro 23*、*BorisFX Vegas Pro 2026*、*BorisFX Vegas Pro 2027* 及更新版本（如果可能）的预编译脚本。
+5. **`5_otomad_helper_v4.x.x.x_vegas16171819202122.dll.zip`**
+@en    * The precompiled script for *MAGIX VEGAS Pro 16*, *MAGIX VEGAS Pro 17*, *MAGIX VEGAS Pro 18*, *MAGIX VEGAS Pro 19*, *MAGIX VEGAS Pro 20*, *MAGIX VEGAS Pro 21*, *MAGIX VEGAS Pro 22*.
+@zh    * 适用于 *MAGIX VEGAS Pro 16*、*MAGIX VEGAS Pro 17*、*MAGIX VEGAS Pro 18*、*MAGIX VEGAS Pro 19*、*MAGIX VEGAS Pro 20*、*MAGIX VEGAS Pro 21*、*MAGIX VEGAS Pro 22* 的预编译脚本。
+6. **`6_otomad_helper_v4.x.x.x_vegas1415.dll.zip`**
 @en    * The precompiled script for *MAGIX VEGAS Pro 14*, *MAGIX VEGAS Pro 15*
 @zh    * 适用于 *MAGIX VEGAS Pro 14*、*MAGIX VEGAS Pro 15* 的预编译脚本。
 :::
@@ -40,6 +46,9 @@
 @en If you want to install the script only for a specific installed Vegas version, please install into the `Script Menu` folder in the Vegas Pro directory.
 @zh 如果你想仅为已安装的特定Vegas版本下安装脚本，请安装到Vegas Pro目录下的 `Script Menu` 文件夹中。
 ::: code-group
+```[Vegas Pro 2027]
+C:\Program Files\BorisFX\Vegas Pro 2027\Script Menu
+```
 ```[Vegas Pro 2026]
 C:\Program Files\BorisFX\Vegas Pro 2026\Script Menu
 ```
@@ -109,8 +118,8 @@ C:\Program Files\Sony\Vegas Pro 13.0\Script Menu
 :::
 
 ::: danger
-@en Vegas Pro 13, VEGAS Pro 14~15, VEGAS Pro 16+ each use different kinds of script. If install it for all installed Vegas versions, non corresponding Vegas versions will not recognize the correct script, which will still raise an error.
-@zh Vegas Pro 13、VEGAS Pro 14~15、VEGAS Pro 16+ 各自分别使用不同的脚本。将其为已安装的所有Vegas版本安装，则不相对应的Vegas版本不会识别正确的脚本，此时依旧会导致报错。
+@en Vegas Pro 13, VEGAS Pro 14–15, VEGAS Pro 16, VEGAS Pro 23+ each use different kinds of script. If install it for all installed Vegas versions, non corresponding Vegas versions will not recognize the correct script, which will still raise an error.
+@zh Vegas Pro 13、VEGAS Pro 14~15、VEGAS Pro 16、VEGAS Pro 23+ 各自分别使用不同的脚本。将其为已安装的所有Vegas版本安装，则不相对应的Vegas版本不会识别正确的脚本，此时依旧会导致报错。
 
 @en If you have installed multiple versions of Vegas Pro simultaneously, please try to use other solutions, such as renaming the script.
 @zh 如果你同时安装了多个版本的Vegas Pro，请尝试使用其它解决办法，例如重命名脚本。
@@ -158,6 +167,8 @@ C:\Program Files\Sony\Vegas Pro 13.0\Script Menu
 @zh 1. <Button href="https://github.com/otomad/OtomadHelper/releases/tag/v1.0-datamosh"><b>下载</b>数据抹失扩展包</Button>
 @en 2. Unzip the 7Z file and move the `_internal` folder to the same directory as the script `Otomad Helper.{cs,dll}`.
 @zh 2. 解压7z文件并将 `_internal` 文件夹移动到脚本 `Otomad Helper.{cs,dll}` 所在的相同目录下。
+@en 3. Or move it to any location and select [[File > Datamosh Extension Pack folder path > Change to custom path]] from the menu of the script configuration form to specify your custom path.
+@zh 3. 或者移动到任意位置，然后从脚本配置菜单中选择 [[文件 > 数据抹失扩展包文件夹路径 > 更改为自定义路径]] 来指定自定义的路径。
 
 @en ## Quick Launch
 @zh ## 快速启动

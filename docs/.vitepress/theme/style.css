@@ -47,7 +47,8 @@ body {
 	}
 }
 
-html {
+html,
+body {
 	overflow-inline: hidden;
 }
 
@@ -339,6 +340,10 @@ readthedocs-flyout {
 
 	html.dark & {
 		--color-scheme: dark;
+	}
+
+	@media print {
+		display: none !important;
 	}
 }
 

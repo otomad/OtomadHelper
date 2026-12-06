@@ -20,7 +20,6 @@
 		"markdown-it-bracketed-spans": "^1.0.3",
 		"markdown-it-container": "^4.0.0",
 		"markdown-it-container-details-heading": "^1.0.2",
-		"markdown-it-footnote": "^4.0.0",
 		"markdown-it-i18n": "^2.1.0",
 		"markdown-it-smartypants": "^1.0.0",
 		"markdown-it-underline-cjk-friendly": "^1.0.3",
