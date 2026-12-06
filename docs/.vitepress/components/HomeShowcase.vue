@@ -342,6 +342,7 @@
 		height: auto;
 		max-height: none;
 		border-radius: 0;
+		margin: 0;
 	}
 
 	.home-showcase .tag {

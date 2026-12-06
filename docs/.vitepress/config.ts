@@ -192,8 +192,8 @@ export default defineConfig({
 				},
 				nav: [
 					{ text: "Home", link: "/" },
-					{ text: "New Docs (v8)", link: "/introduction", activeMatch: "^/[^/]+$" },
-					{ text: "Old Docs (v4)", link: "/v4/introduction", activeMatch: "/v4/" },
+					{ text: "Docs (v4)", link: "/v4/introduction", activeMatch: "/v4/" },
+					{ text: "Next Docs (v8)", link: "/introduction", activeMatch: "^/[^/]+$" },
 				],
 				sidebar: sidebar("en"),
 			},
@@ -210,8 +210,8 @@ export default defineConfig({
 				},
 				nav: [
 					{ text: "主页", link: "/zh-CN/" },
-					{ text: "新版文档 (v8)", link: "/zh-CN/introduction", activeMatch: "^/zh-CN/[^/]+$" },
-					{ text: "旧版文档 (v4)", link: "/zh-CN/v4/introduction", activeMatch: "/zh-CN/v4/" },
+					{ text: "文档 (v4)", link: "/zh-CN/v4/introduction", activeMatch: "/zh-CN/v4/" },
+					{ text: "未来文档 (v8)", link: "/zh-CN/introduction", activeMatch: "^/zh-CN/[^/]+$" },
 				],
 				sidebar: sidebar("zh"),
 			},

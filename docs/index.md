@@ -13,11 +13,11 @@ hero:
       text: Download Now!
       link: https://github.com/otomad/OtomadHelper/releases/latest
     - theme: alt
-      text: New Documentations (v8)
-      link: ./introduction
-    - theme: alt
-      text: Old Documentations (v4)
+      text: Documentations (v4)
       link: ./v4/introduction
+    - theme: alt
+      text: Next Documentations (v8, unfinished)
+      link: ./introduction
 
 features:
   - icon: 🎼

@@ -13,11 +13,11 @@ hero:
       text: 立即下载！
       link: https://github.com/otomad/OtomadHelper/releases/latest
     - theme: alt
-      text: 新版文档 (v8)
-      link: ./introduction
-    - theme: alt
-      text: 旧版文档 (v4)
+      text: 文档 (v4)
       link: ./v4/introduction
+    - theme: alt
+      text: 未来文档 (v8, 未完成)
+      link: ./introduction
 
 features:
   - icon: 🎼
