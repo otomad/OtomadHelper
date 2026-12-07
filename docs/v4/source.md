@@ -189,8 +189,8 @@
 @zh * 强化选择（基于音频特征分析）
 @en   * Analyzes the audio to find flat pitch regions and drum regions to select the randomly picked sources.
 @zh   * 分析音频以找到平直音高区域以及鼓声区域，从而选用随机挑取的素材。
-@en * Lotion Bath Tactics
-@zh * 润肤浴战法（[ローション風呂戦法]{lang=ja}）
+@en * Lotion Bath Tactics [（ローション風呂戦法）]{lang=ja}
+@zh * 润肤浴战法[（ローション風呂戦法）]{lang=ja}
 @en   * Forces the source to sequentially change at your specified duration.
 @zh   * 强制素材在指定的持续时间内顺序更改。
 
@@ -317,8 +317,8 @@
 @en   * Allows the same clips to be used across different MIDI tracks multiple tracks.
 @zh   * 允许在不同的MIDI多轨道中使用相同的剪辑。
 
-@en #### Shupelunker Tactics
-@zh #### 原音系战法
+@en #### Shupelunker Tactics [（シュペランカー戦法）]{lang=ja}
+@zh #### 原音系战法[（シュペランカー戦法）]{lang=ja}
 
 @en _Assigns source clips that have the same pitch to the melody, without tuning._
 @zh _将具有相同音高的素材片段分配给旋律，而不进行调音。_
@@ -362,8 +362,8 @@
 @en Ensure that each clip of the source remains in the same position.
 @zh 确保素材中各剪辑均保持同一位置。
 
-@en #### Tartar Tactics
-@zh #### 鞑靼战法
+@en #### Tartar Tactics [（韃靼戦法）]{lang=ja}
+@zh #### 鞑靼战法[（韃靼戦法）]{lang=ja}
 
 @en _Assigns source clips to the beat by chopping and synchronizing them, without tuning._
 @zh _通过剪辑和同步将素材剪辑匹配到节奏，而不进行调音。_
@@ -377,7 +377,7 @@
 @en Ensure that each clip of the source remains in the same position.
 @zh 确保素材中各剪辑均保持同一位置。
 
-@en #### Consonant Time <Badge type="warning">暂不可用</Badge>
+@en #### Consonant Time <Badge type="warning">Unavailable</Badge>
 @zh #### 辅音时间 <Badge type="warning">暂不可用</Badge>
 
 @en _To prevent consonants from being stretched or delayed, you can separate the consonant and vowel parts of the same audio or video source so that special optimization can be applied to the consonant part of the source._

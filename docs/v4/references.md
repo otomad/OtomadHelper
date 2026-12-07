@@ -70,22 +70,47 @@ Project | Authors | License | Notes
 [**Otomad Helper**][this-repo] | | GPL 3.0 | *Current project*
 [otomad\_helper][chaosinism-scripts] | Chaosinism | LGPL 3.0 | *The original project this is based on*
 [VegasScripts][evankale-scripts] | Evan Kale | GPL 3.0 | *The project Chaosinism’s referenced*
-[NAudio][naudio] | Mark Heath | MIT | *MIDI read/write<br>Waveform sound*
-[YTP+][ytp-plus] | Ben Brown<br>Kiwifruitdev<br>Nuppington | GPL 3.0 | *YTP feature reference*
+[NAudio][naudio] | Mark Heath | MIT | *MIDI read/write<br>Waveform sound<br>Read audio format*
 [Alpha Color Dialog][alpha-color-dialog] | Opulos | BSD | *Color picker with alpha*
-[Ookii Dialogs WinForms][ookii-dialogs] | C. Augusto Proiete | BSD 3-Clause | *Vista-style progress dialog<br>Vista-style folder dialog*
+[Ookii Dialogs WinForms][ookii-dialogs] | C. Augusto Proiete | BSD 3-Clause | *Vista-style progress dialog<br>Vista-style folder dialog<br>Vista-style task dialog<br>Vista-style input box*
 [Vegas Camera Shake Script][camera-shake] | Tommy Marplatt | None | *Camera shake effect*
+[NWaves][nwaves] | Tim Sharii | MIT | *Audio pitch and feature analysis*
+[Cutie][cutie] | wcz | None | *Move and duplicate tracks native APIs*
+[iced][iced] | wtfsck | MIT | *Modify memory*
+[ChorusCrisp][chorus-crisp] | Krasen M | Custom License | *Plucky sound*
 @@@zh
 项目 | 作者 | 协议 | 备注
 ---- | ---- | ---- | ----
 [**Otomad Helper**][this-repo] | 兰音 | GPL 3.0 | *当前项目*
 [otomad\_helper][chaosinism-scripts] | Chaosinism | LGPL 3.0 | *基于的原始项目*
 [VegasScripts][evankale-scripts] | Evan Kale | GPL 3.0 | *Chaosinism参考的项目*
-[NAudio][naudio] | Mark Heath | MIT | *MIDI读写<br>波形发声*
-[YTP+][ytp-plus] | Ben Brown<br>Kiwifruitdev<br>Nuppington | GPL 3.0 | *YTP功能参考*
+[NAudio][naudio] | Mark Heath | MIT | *MIDI读写<br>波形发声<br>读取音频格式*
 [Alpha Color Dialog][alpha-color-dialog] | Opulos | BSD | *带透明度的取色器*
-[Ookii Dialogs WinForms][ookii-dialogs] | C. Augusto Proiete | BSD 3 Clause | *Vista风格的进度对话框<br>Vista风格的文件夹对话框*
+[Ookii Dialogs WinForms][ookii-dialogs] | C. Augusto Proiete | BSD 3 Clause | *Vista风格的进度对话框<br>Vista风格的文件夹对话框<br>Vista风格的任务对话框<br>Vista风格的输入框*
 [Vegas Camera Shake Script][camera-shake] | Tommy Marplatt | None | *镜头摇晃效果*
+[NWaves][nwaves] | Tim Sharii | MIT | *音频音高与特征分析*
+[Cutie][cutie] | 吴从周 | None | *移动和复制轨道的原生API*
+[iced][iced] | wtfsck | MIT | *修改内存*
+[ChorusCrisp][chorus-crisp] | Krasen M | Custom License | *弹拨效果*
+@@@
+
+@en ### Inspiration only, cleanroom implementation
+@zh ### 仅限灵感，净室实现
+
+@en Independently implemented in a cleanroom manner: without reading the source code of the project, without decompiling, only by observing its external functional behavior and parameter interface design during runtime, independently completed the development of functional and configuration interfaces.
+@zh 以净室方式独立实现：未阅读该项目源码、未进行反编译，仅通过观察其运行时的外部功能行为与参数界面设计，独立完成功能与配置界面开发。
+
+@@@en
+Project | Authors | License | Notes
+---- | ---- | ---- | ----
+[YTP+][ytp-plus] | Ben Brown<br>Kiwifruitdev<br>Nuppington | GPL 3.0 | *YTP feature reference*
+[AutoRedZone][auto-red-zone] - kiritol | Kera | Custom License | *Audio automatic selection tool*
+
+@@@zh
+项目 | 作者 | 协议 | 备注
+---- | ---- | ---- | ----
+[YTP+][ytp-plus] | Ben Brown<br>Kiwifruitdev<br>Nuppington | GPL 3.0 | *YTP功能参考*
+[AutoRedZone][auto-red-zone] - kiritol | Kera | Custom License | *音频自动化选取工具*
 @@@
 
 @en ### Vegas Datamosh Libs
@@ -162,6 +187,11 @@ Post | Author | Language | Kind | Last Updated
 [ffmpeg]: https://github.com/FFmpeg/FFmpeg
 [avidemux]: https://github.com/mean00/avidemux2
 [xvid-codec]: http://websvn.xvid.org/
+[nwaves]: https://github.com/naudio/NAudio
+[cutie]: https://github.com/wcz123694578/Cutie
+[iced]: https://github.com/icedland/iced
+[chorus-crisp]: https://github.com/composition-cassidy/ChorusCrisp
+[auto-red-zone]: https://molokheiya.stars.ne.jp/KDC/ARZv2Series/
 
 [ffmpeg-authors]: https://github.com/FFmpeg/FFmpeg/blob/master/MAINTAINERS
 [avidemux-authors]: https://github.com/mean00/avidemux2/blob/master/AUTHORS

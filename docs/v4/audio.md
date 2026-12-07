@@ -312,8 +312,8 @@
 @en     *This locks formant so you get that "monophonic" effect.*
 @zh     *这锁定了共振峰因此你可以得到所谓的“单声道”效果。*
     :::
-@en * **Vocal Fry**
-@zh * **气泡音**
+@en * **Vocal Fry (1tick mode)**
+@zh * **气泡音（1刻模式）**
 @en   * Forces the sample to be 1 tick long.
 @zh   * 强制采样1刻长度。
     ::: info
